@@ -1,0 +1,119 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lpb/testimonials",
+	"version": "0.1.0",
+	"title": "Testimonials",
+	"category": "landing-page-blocks-wpbean",
+	"description": "Testimonial card grid with star ratings, quotes, and author info. Styled to the Vercel design system.",
+	"keywords": [ "testimonials", "reviews", "grid", "cards", "social proof", "landing" ],
+	"textdomain": "landing-page-blocks",
+	"attributes": {
+		"sectionId": { "type": "string", "default": "" },
+		"sectionTitleShow":  { "type": "boolean", "default": false },
+		"sectionTitle":      { "type": "string",  "default": "What our users are saying." },
+		"sectionTitleColor": { "type": "string",  "default": "#171717" },
+		"sectionDescShow":   { "type": "boolean", "default": false },
+		"sectionDesc":       { "type": "string",  "default": "Real feedback from people who use our product every day." },
+		"sectionDescColor":  { "type": "string",  "default": "#4d4d4d" },
+
+		"sectionBgColor": { "type": "string", "default": "#fafafa" },
+		"paddingTop":     { "type": "number", "default": 64 },
+		"paddingBottom":  { "type": "number", "default": 64 },
+		"paddingLeft":    { "type": "number", "default": 24 },
+		"paddingRight":   { "type": "number", "default": 24 },
+
+		"columns":   { "type": "number", "default": 3 },
+		"columnGap": { "type": "number", "default": 24 },
+		"rowGap":    { "type": "number", "default": 24 },
+
+		"cardBgColor":       { "type": "string", "default": "#ffffff" },
+		"cardBorderRadius":  { "type": "number", "default": 8 },
+		"cardPaddingTop":    { "type": "number", "default": 24 },
+		"cardPaddingBottom": { "type": "number", "default": 24 },
+		"cardPaddingLeft":   { "type": "number", "default": 24 },
+		"cardPaddingRight":  { "type": "number", "default": 24 },
+		"cardShadowLevel":   { "type": "string", "default": "medium" },
+
+		"items": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{
+					"id": "t-1",
+					"rating": 5,
+					"quote": "\"The product is stable and does not affect performance, which is a significant advantage.\"",
+					"authorName": "@username",
+					"authorSource": "WordPress.org",
+					"avatarUrl": "",
+					"avatarId": 0
+				},
+				{
+					"id": "t-2",
+					"rating": 5,
+					"quote": "\"This is very great: works fine, gives a very nice look to the dashboard and the whole experience.\"",
+					"authorName": "@peopleinside",
+					"authorSource": "WordPress.org",
+					"avatarUrl": "",
+					"avatarId": 0
+				},
+				{
+					"id": "t-3",
+					"rating": 5,
+					"quote": "\"This lets me transform the UI — user-friendly and fast. Essential for a modern website backend.\"",
+					"authorName": "Sascha Donelasci",
+					"authorSource": "Web Design Agency",
+					"avatarUrl": "",
+					"avatarId": 0
+				},
+				{
+					"id": "t-4",
+					"rating": 5,
+					"quote": "\"Support has been responsive and helpful, truly putting the customer first — a rare quality these days.\"",
+					"authorName": "Louis J Gleason",
+					"authorSource": "Developer & Creator",
+					"avatarUrl": "",
+					"avatarId": 0
+				},
+				{
+					"id": "t-5",
+					"rating": 5,
+					"quote": "\"I am totally blown away with all that this product can do. Already way beyond my expectations.\"",
+					"authorName": "@shezoom",
+					"authorSource": "Startup",
+					"avatarUrl": "",
+					"avatarId": 0
+				},
+				{
+					"id": "t-6",
+					"rating": 5,
+					"quote": "\"Lot of functionalities and ability to customise. Active support and updates keep it getting better.\"",
+					"authorName": "@Myllio",
+					"authorSource": "WordPress.org",
+					"avatarUrl": "",
+					"avatarId": 0
+				}
+			]
+		},
+
+		"ctaShow":        { "type": "boolean", "default": true },
+		"ctaSize":        { "type": "string",  "default": "lg" },
+		"ctaShadow":      { "type": "boolean", "default": false },
+		"ctaBorderStyle": { "type": "string",  "default": "solid" },
+		"ctaText":      { "type": "string",  "default": "View all testimonials →" },
+		"ctaUrl":       { "type": "string",  "default": "" },
+		"ctaNewTab":    { "type": "boolean", "default": false },
+		"ctaNofollow":  { "type": "boolean", "default": false },
+		"ctaBgColor":   { "type": "string",  "default": "#ffffff" },
+		"ctaTextColor": { "type": "string",  "default": "#171717" },
+		"ctaBorderColor": { "type": "string", "default": "#ebebeb" },
+		"ctaRadius":    { "type": "number",  "default": 100 },
+		"ctaArrow":     { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

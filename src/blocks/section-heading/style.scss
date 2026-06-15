@@ -1,0 +1,112 @@
+// Section Heading — Vercel design system
+
+.lpb-section-heading {
+	// ── CSS custom property defaults (overridden by inline style from JS) ──
+	--lsh-bg:              #ffffff;
+	--lsh-pt:              64px;
+	--lsh-pb:              64px;
+	--lsh-pl:              24px;
+	--lsh-pr:              24px;
+	--lsh-align:           center;
+	--lsh-max-width:       800px;
+	--lsh-heading-color:   #171717;
+	--lsh-heading-size:    32px;
+	--lsh-heading-spacing: -1.28px;
+	--lsh-heading-lh:      1.25;
+	--lsh-heading-weight:  600;
+	--lsh-desc-color:      #4d4d4d;
+	--lsh-desc-size:       18px;
+	--lsh-desc-max-width:  640px;
+	--lsh-eyebrow-color:   #888888;
+	--lsh-long-color:      #4d4d4d;
+	--lsh-long-size:       16px;
+	--lsh-long-max-width:  720px;
+
+	// ── Base ─────────────────────────────────────────────────────────────
+	background-color: var(--lsh-bg);
+	padding: var(--lsh-pt) var(--lsh-pr) var(--lsh-pb) var(--lsh-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Inner container ───────────────────────────────────────────────────
+	&__inner {
+		max-width: var(--lsh-max-width);
+		margin-inline: auto;
+		text-align: var(--lsh-align);
+	}
+
+	// ── Eyebrow ───────────────────────────────────────────────────────────
+	&__eyebrow {
+		font-size: 12px;
+		font-weight: 400;
+		line-height: 1.33;
+		letter-spacing: 0;
+		color: var(--lsh-eyebrow-color);
+		margin: 0 0 12px;
+		text-transform: uppercase;
+
+		&.is-mono {
+			font-family: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, monospace;
+		}
+	}
+
+	// ── Heading ───────────────────────────────────────────────────────────
+	&__heading {
+		font-size: var(--lsh-heading-size);
+		font-weight: var(--lsh-heading-weight);
+		line-height: var(--lsh-heading-lh);
+		letter-spacing: var(--lsh-heading-spacing);
+		color: var(--lsh-heading-color);
+		margin: 0 0 16px;
+
+		// Ensure heading level elements reset browser margins
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	// ── Description ───────────────────────────────────────────────────────
+	&__description {
+		font-size: var(--lsh-desc-size);
+		font-weight: 400;
+		line-height: 1.55;
+		color: var(--lsh-desc-color);
+		margin: 0 auto;
+		max-width: var(--lsh-desc-max-width);
+
+		// left-aligned: don't auto-center the description
+		.lpb-section-heading__inner[style*="--lsh-align: left"] & {
+			margin-inline-start: 0;
+		}
+
+		a {
+			color: #0070f3;
+			text-decoration: underline;
+		}
+	}
+
+	// ── Long description ─────────────────────────────────────────────────
+	&__long-content {
+		font-size: var(--lsh-long-size);
+		font-weight: 400;
+		line-height: 1.5;
+		color: var(--lsh-long-color);
+		margin: 16px auto 0;
+		max-width: var(--lsh-long-max-width);
+
+		.lpb-section-heading__inner[style*="--lsh-align: left"] & {
+			margin-inline-start: 0;
+		}
+
+		a {
+			color: #0070f3;
+			text-decoration: underline;
+		}
+	}
+
+	// ── Responsive ───────────────────────────────────────────────────────
+	@media (max-width: 599px) {
+		--lsh-pl: 16px;
+		--lsh-pr: 16px;
+	}
+}

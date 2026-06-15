@@ -1,0 +1,266 @@
+// Testimonials — Vercel design system
+// Layout: N-column grid of testimonial cards — stars, quote, author row.
+
+.lpb-testimonials {
+	// ── CSS custom property defaults (overridden by inline style from JS) ──────
+	--lt-bg:          #fafafa;
+	--lt-pt:          64px;
+	--lt-pb:          64px;
+	--lt-pl:          24px;
+	--lt-pr:          24px;
+	--lt-cols:        3;
+	--lt-col-gap:     24px;
+	--lt-row-gap:     24px;
+	--lt-card-bg:     #ffffff;
+	--lt-card-radius: 8px;
+	--lt-card-pt:     24px;
+	--lt-card-pb:     24px;
+	--lt-card-pl:     24px;
+	--lt-card-pr:     24px;
+	--lt-card-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a;
+	--lt-cta-bg:           #ffffff;
+	--lt-cta-color:        #171717;
+	--lt-cta-border:       #ebebeb;
+	--lt-cta-radius:       100px;
+	--lt-cta-shadow:       none;
+	--lt-cta-border-style: solid;
+
+	// ── Base ─────────────────────────────────────────────────────────────────────
+	background-color: var(--lt-bg);
+	padding: var(--lt-pt) var(--lt-pr) var(--lt-pb) var(--lt-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Inner container ───────────────────────────────────────────────────────────
+	&__inner {
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin-inline: auto;
+	}
+
+	// ── Optional section header ───────────────────────────────────────────────────
+	&__header {
+		text-align: center;
+		margin-bottom: 48px;
+	}
+
+	// display-lg: 32px / 600 / -1.28px
+	&__heading {
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 40px;
+		letter-spacing: -1.28px;
+		color: #171717;
+		margin: 0 0 16px;
+	}
+
+	// body-lg: 18px / 400
+	&__section-desc {
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 28px;
+		color: #4d4d4d;
+		margin: 0 auto;
+		max-width: 640px;
+	}
+
+	// ── Grid ──────────────────────────────────────────────────────────────────────
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(var(--lt-cols), 1fr);
+		column-gap: var(--lt-col-gap);
+		row-gap: var(--lt-row-gap);
+		align-items: stretch;
+
+		@media (max-width: 599px) {
+			grid-template-columns: 1fr;
+		}
+
+		@media (min-width: 600px) and (max-width: 959px) {
+			grid-template-columns: repeat(min(var(--lt-cols), 2), 1fr);
+		}
+
+		@media (min-width: 960px) and (max-width: 1199px) {
+			grid-template-columns: repeat(min(var(--lt-cols), 3), 1fr);
+		}
+	}
+
+	// ── Card ─────────────────────────────────────────────────────────────────────
+	&__card {
+		display: flex;
+		flex-direction: column;
+		background-color: var(--lt-card-bg);
+		border-radius: var(--lt-card-radius);
+		padding: var(--lt-card-pt) var(--lt-card-pr) var(--lt-card-pb) var(--lt-card-pl);
+		box-shadow: var(--lt-card-shadow);
+	}
+
+	// ── Stars ─────────────────────────────────────────────────────────────────────
+	&__stars {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		margin-bottom: 16px;
+		line-height: 1;
+	}
+
+	&__star {
+		font-size: 18px;
+		line-height: 1;
+		color: #e5e5e5;
+
+		&--filled {
+			color: #f5a623;
+		}
+	}
+
+	// ── Quote ─────────────────────────────────────────────────────────────────────
+	// body-md: 16px / 400 — grows to push author to card bottom
+	&__quote {
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 24px;
+		color: #171717;
+		margin: 0;
+		flex-grow: 1;
+		padding-bottom: 20px;
+	}
+
+	// ── Author row ────────────────────────────────────────────────────────────────
+	&__author {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding-top: 16px;
+		border-top: 1px solid #ebebeb;
+		margin-top: auto;
+	}
+
+	// ── Avatar ────────────────────────────────────────────────────────────────────
+	&__avatar {
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		border-radius: 9999px;
+		overflow: hidden;
+		background-color: #ebebeb;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	&__avatar-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	// caption-mono: 12px initials placeholder
+	&__avatar-placeholder {
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1;
+		color: #888888;
+		text-transform: uppercase;
+		user-select: none;
+	}
+
+	// ── Author info ───────────────────────────────────────────────────────────────
+	&__author-info {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		min-width: 0;
+	}
+
+	// body-sm-strong: 14px / 500 / -0.28px
+	&__author-name {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+		letter-spacing: -0.28px;
+		color: #171717;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	// body-sm: 14px / 400 / -0.28px
+	&__author-source {
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 20px;
+		letter-spacing: -0.28px;
+		color: #888888;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	// ── CTA button ────────────────────────────────────────────────────────────────
+	&__cta-wrap {
+		display: flex;
+		justify-content: center;
+		margin-top: 48px;
+	}
+
+	// button-secondary (marketing scale): white bg, ink text, pill radius
+	&__cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background-color: var(--lt-cta-bg);
+		color: var(--lt-cta-color);
+		border: 1px var(--lt-cta-border-style) var(--lt-cta-border);
+		border-radius: var(--lt-cta-radius);
+		box-shadow: var(--lt-cta-shadow);
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		font-weight: 500;
+		text-decoration: none;
+		cursor: pointer;
+		transition: opacity 0.15s ease, background-color 0.15s ease;
+		white-space: nowrap;
+
+		&:hover { 
+			opacity: 0.8;
+			color: var(--lt-cta-color); 
+		}
+
+		&:focus-visible {
+			outline: 2px solid #171717;
+			outline-offset: 2px;
+		}
+
+		// ── Arrow icon ───────────────────────────────────────────────────
+		&.has-arrow {
+			gap: 6px;
+
+			.lpb-btn-arrow {
+				display: inline-flex;
+				align-items: center;
+				flex-shrink: 0;
+				transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+				will-change: transform;
+			}
+		}
+
+		&.has-arrow:hover .lpb-btn-arrow,
+		&.has-arrow:focus-visible .lpb-btn-arrow {
+			transform: translateX(4px);
+		}
+	}
+
+	&__cta-wrap.is-lg &__cta {
+		font-size: 16px;
+		line-height: 24px;
+		padding: 0 28px;
+		height: 48px;
+	}
+
+	&__cta-wrap.is-md &__cta {
+		font-size: 14px;
+		line-height: 20px;
+		padding: 0 20px;
+		height: 40px;
+	}
+}

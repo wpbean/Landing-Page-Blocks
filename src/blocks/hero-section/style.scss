@@ -1,0 +1,488 @@
+// Hero Section — Vercel design system
+@keyframes lph-play-wave {
+	0% {
+		transform: scale(1);
+		opacity: 0.6;
+	}
+	80%, 100% {
+		transform: scale(2.4);
+		opacity: 0;
+	}
+}
+// Dynamic values are driven by CSS custom properties set inline by JS (utils.js).
+// Fallback values here match the block.json attribute defaults.
+
+.lpb-hero {
+	// ── CSS custom property defaults (overridden by inline style from JS) ──────
+	--lph-pt: 96px;
+	--lph-pb: 96px;
+	--lph-pl: 24px;
+	--lph-pr: 24px;
+	--lph-h-color: #171717;
+	--lph-h-size: 48px;
+	--lph-h-ls: -2.4px;
+	--lph-h-lh: 1;
+	--lph-d-color: #4d4d4d;
+	--lph-d-size: 18px;
+	--lph-d-maxw: 620px;
+	--lph-badge-bg: #ffffff;
+	--lph-badge-label: #4d4d4d;
+	--lph-badge-cta: #171717;
+	--lph-badge-border-color: #ebebeb;
+	--lph-badge-border-width: 1px;
+	--lph-badge-border-style: solid;
+	--lph-badge-radius: 9999px;
+	--lph-badge-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) inset, 0 1px 2px rgba(0, 0, 0, 0.04);
+	--lph-p1-bg: #171717;
+	--lph-p1-color: #ffffff;
+	--lph-p2-bg: #ffffff;
+	--lph-p2-color: #171717;
+	--lph-p2-border-color: #ebebeb;
+	--lph-p2-border-width: 1px;
+	--lph-p2-border-style: solid;
+	--lph-p2-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) inset, 0 1px 1px rgba(0, 0, 0, 0.03), 0 2px 2px rgba(0, 0, 0, 0.06);
+	--lph-media-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) inset, 0 2px 2px rgba(0, 0, 0, 0.06), 0 8px 16px -4px rgba(0, 0, 0, 0.12);
+
+	// ── Base ────────────────────────────────────────────────────────────────────
+	position: relative;
+	background-color: #fafafa; // canvas-soft fallback
+	// Mesh gradient — hero scale, multi-stop atmospheric backdrop (Vercel brand)
+	// Overridden by inline backgroundImage when type ≠ 'mesh'
+	background-image:
+		radial-gradient(ellipse 90% 60% at 50% -15%, rgba(0, 124, 240, 0.11) 0%, transparent 100%),
+		radial-gradient(ellipse 50% 35% at 8% 55%, rgba(121, 40, 202, 0.07) 0%, transparent 100%),
+		radial-gradient(ellipse 50% 35% at 92% 40%, rgba(0, 223, 216, 0.07) 0%, transparent 100%),
+		radial-gradient(ellipse 35% 25% at 75% 85%, rgba(255, 77, 77, 0.05) 0%, transparent 100%);
+	padding: var(--lph-pt) var(--lph-pr) var(--lph-pb) var(--lph-pl);
+	text-align: center;
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Overlay ─────────────────────────────────────────────────────────────────
+	&__overlay {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	// ── Container ───────────────────────────────────────────────────────────────
+	&__inner {
+		position: relative;
+		z-index: 1;
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin: 0 auto;
+	}
+
+	// ── Announcement badge (banner-marketing + caption-mono voice) ───────────────
+	&__badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		background-color: var(--lph-badge-bg);
+		border-width: var(--lph-badge-border-width);
+		border-style: var(--lph-badge-border-style);
+		border-color: var(--lph-badge-border-color);
+		box-shadow: var(--lph-badge-shadow);
+		border-radius: var(--lph-badge-radius);
+		padding: 5px 14px;
+		margin-bottom: 32px;
+		font-family: Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	&__badge-label {
+		color: var(--lph-badge-label);
+		font-weight: 400;
+	}
+
+	&__badge-divider {
+		display: block;
+		width: 1px;
+		height: 12px;
+		background-color: #ebebeb;
+		flex-shrink: 0;
+	}
+
+	&__badge-cta {
+		color: var(--lph-badge-cta);
+		font-weight: 500;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--lph-badge-cta);
+			text-decoration: underline;
+		}
+	}
+
+	// ── Headline (display-xl) ────────────────────────────────────────────────────
+	&__heading {
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		font-size: var(--lph-h-size);
+		font-weight: 600; // display ceiling per Vercel design system
+		line-height: var(--lph-h-lh);
+		letter-spacing: var(--lph-h-ls);
+		color: var(--lph-h-color);
+		margin: 0 0 24px;
+
+		// Clamp prevents overflow on very small screens even if user sets a large size
+		max-width: 100%;
+	}
+
+	// ── Description (body-lg) ───────────────────────────────────────────────────
+	&__description {
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		font-size: var(--lph-d-size);
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--lph-d-color);
+		max-width: var(--lph-d-maxw);
+		margin: 0 auto 40px;
+	}
+
+	// ── CTA row ─────────────────────────────────────────────────────────────────
+	&__cta-row {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	// ── Buttons (pill 100px — marketing scale) ───────────────────────────────────
+	&__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 48px;
+		padding: 0 24px;
+		border-radius: 100px; // rounded.pill
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		font-size: 16px; // button-lg
+		font-weight: 500;
+		line-height: 1;
+		text-decoration: none;
+		cursor: pointer;
+		transition: opacity 0.15s ease;
+		white-space: nowrap;
+		-webkit-user-select: none;
+		user-select: none;
+
+		&--primary {
+			background-color: var(--lph-p1-bg);
+			color: var(--lph-p1-color);
+
+			&:hover,
+			&:focus,
+			&:focus-visible {
+				opacity: 0.85;
+				background-color: var(--lph-p1-bg);
+				color: var(--lph-p1-color);
+				text-decoration: none;
+			}
+		}
+
+		&--secondary {
+			background-color: var(--lph-p2-bg);
+			color: var(--lph-p2-color);
+			border-width: var(--lph-p2-border-width);
+			border-style: var(--lph-p2-border-style);
+			border-color: var(--lph-p2-border-color);
+			box-shadow: var(--lph-p2-shadow);
+
+			&:hover,
+			&:focus-visible {
+				opacity: 0.8;
+				color: var(--lph-p2-color);
+				text-decoration: none;
+			}
+		}
+
+		// ── Arrow icon ───────────────────────────────────────────────────────
+		&.has-arrow {
+			gap: 6px;
+
+			.lpb-btn-arrow {
+				display: inline-flex;
+				align-items: center;
+				flex-shrink: 0;
+				transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+				will-change: transform;
+			}
+		}
+
+		&.has-arrow:hover .lpb-btn-arrow,
+		&.has-arrow:focus-visible .lpb-btn-arrow {
+			transform: translateX(4px);
+		}
+	}
+
+	// ── Social proof strip ───────────────────────────────────────────────────────
+	&__social-proof {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		row-gap: 16px;
+		margin-top: 40px; // spacing.2xl — breathing room below buttons
+	}
+
+	&__sp-item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 0 24px; // spacing.lg side gutters
+	}
+
+	&__sp-divider {
+		display: block;
+		width: 1px;
+		height: 36px;
+		background-color: #ebebeb; // hairline
+		flex-shrink: 0;
+	}
+
+	&__sp-icon {
+		font-size: 22px;
+		line-height: 1;
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
+	&__sp-icon-img {
+		height: 28px;
+		width: auto;
+		max-width: 80px;
+		object-fit: contain;
+		display: block;
+	}
+
+	&__sp-content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2px;
+		text-align: left;
+	}
+
+	&__sp-count {
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		font-size: 16px; // body-md-strong
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.2px;
+		// color set per-item via inline style (accentColor)
+	}
+
+	&__sp-label {
+		font-family: Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+		font-size: 12px; // caption-mono — technical voice
+		font-weight: 400;
+		line-height: 16px;
+		color: #888888; // muted
+		white-space: nowrap;
+	}
+
+	// ── Hero media (image / video thumbnail) ────────────────────────────────────
+	&__media-wrap {
+		// margin-top and max-width set via inline style (user-controlled)
+		margin-left: auto;
+		margin-right: auto;
+		position: relative;
+	}
+
+	&__media {
+		position: relative;
+		// border-radius set via inline style
+		overflow: hidden;
+		box-shadow: var(--lph-media-shadow);
+
+		&--video {
+			cursor: pointer;
+
+			&:hover .lpb-hero__media-play {
+				background: #ffffff;
+				transform: translate(-50%, -50%) scale(1.06);
+			}
+		}
+
+		// Hide thumbnail + button once video is playing
+		&.is-playing {
+			.lpb-hero__media-img,
+			.lpb-hero__media-play {
+				display: none;
+			}
+		}
+	}
+
+	&__media-img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		position: relative;
+		z-index: 0;
+	}
+
+	&__media-overlay {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		border-radius: inherit;
+	}
+
+	&__media-play {
+		z-index: 2;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 72px;
+		height: 72px;
+		border-radius: 50%;
+		background: #ffffff;
+		border: 2.5px solid rgba(255, 255, 255, 0.55);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		transition: transform 0.18s ease, background 0.18s ease;
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+		padding: 0;
+		appearance: none;
+
+		svg {
+			width: 28px;
+			height: 28px;
+			fill: #171717;
+		}
+
+		// Wave rings — two staggered pseudo-elements
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: 50%;
+			border: 2px solid rgba(255, 255, 255, 0.45);
+			animation: lph-play-wave 2.4s ease-out infinite;
+			pointer-events: none;
+		}
+
+		&::after {
+			animation-delay: 1.2s;
+		}
+	}
+
+	&__media-iframe {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: none;
+	}
+
+	// ── Responsive ──────────────────────────────────────────────────────────────
+	@media ( max-width: 599px ) {
+		// Override padding custom properties at mobile
+		--lph-pt: 64px;
+		--lph-pb: 64px;
+		--lph-pl: 16px;
+		--lph-pr: 16px;
+		// Override heading size — keep readable even if user set a large value
+		--lph-h-size: min(var(--lph-h-size), 32px);
+		--lph-h-ls: -1.28px;
+
+		&__cta-row {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		&__btn {
+			width: 100%;
+			justify-content: center;
+		}
+
+		&__sp-item {
+			padding: 0 16px;
+		}
+
+		&__sp-divider {
+			width: 48px;
+			height: 1px; // flip to horizontal divider on mobile
+		}
+	}
+
+	@media ( min-width: 600px ) and ( max-width: 959px ) {
+		--lph-pt: max(var(--lph-pt), 80px); // at least 80px on tablet
+		--lph-pb: max(var(--lph-pb), 80px);
+	}
+}
+
+// ── Video modal lightbox ─────────────────────────────────────────────────────
+.lpb-video-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	background: rgba(0, 0, 0, 0.88);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity 0.22s ease;
+
+	&.is-open {
+		opacity: 1;
+	}
+
+	&__inner {
+		position: relative;
+		width: min(92vw, 960px);
+		aspect-ratio: 16 / 9;
+	}
+
+	&__close {
+		position: absolute;
+		top: -48px;
+		right: 0;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.15);
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		color: #ffffff;
+		font-size: 22px;
+		line-height: 1;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: background 0.15s ease;
+		padding: 0;
+		appearance: none;
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+
+		&:hover {
+			background: rgba(255, 255, 255, 0.28);
+		}
+	}
+
+	iframe {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: none;
+		border-radius: 8px;
+	}
+
+	@media ( max-width: 599px ) {
+		&__close {
+			top: -42px;
+		}
+	}
+}

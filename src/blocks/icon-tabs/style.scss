@@ -1,0 +1,890 @@
+// Icon Tabs — Vercel design system
+// Tab nav: icon-above-label pills on a soft-canvas rail.
+// Panels: side-by-side / content-only / image-only layouts.
+
+.lpb-icon-tabs {
+	// ── CSS custom property defaults (overridden inline by JS) ──────────────────
+	--lit-bg:            #ffffff;
+	--lit-pt:            64px;
+	--lit-pb:            64px;
+	--lit-pl:            24px;
+	--lit-pr:            24px;
+	--lit-nav-bg:        #fafafa;
+	--lit-active-bg:     #ffffff;
+	--lit-active-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a;
+	--lit-icon-size:     40px;
+	--lit-nav-gap:            4px;
+	--lit-nav-padding:        6px;
+	--lit-nav-item-min-width: 80px;
+	--lit-nav-cols:           repeat(auto-fill, minmax(80px, 1fr));
+	--lit-cta-bg:           #ffffff;
+	--lit-cta-color:        #171717;
+	--lit-cta-border:       #ebebeb;
+	--lit-cta-radius:       100px;
+	--lit-cta-shadow:       none;
+	--lit-cta-border-style: solid;
+
+	// ── Responsive icon-size overrides ──────────────────────────────────────────
+	@media (max-width: 768px) { --lit-icon-size: 32px; }
+	@media (max-width: 599px) { --lit-icon-size: 26px; }
+	@media (max-width: 430px) { --lit-icon-size: 22px; }
+
+	background-color: var(--lit-bg);
+	padding: var(--lit-pt) var(--lit-pr) var(--lit-pb) var(--lit-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+	box-sizing: border-box;
+
+	*,
+	*::before,
+	*::after { box-sizing: inherit; }
+
+	// ── Inner container ──────────────────────────────────────────────────────────
+	&__inner {
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin-inline: auto;
+	}
+
+	// ── Section header ───────────────────────────────────────────────────────────
+	&__header {
+		text-align: center;
+		margin-bottom: 48px;
+	}
+
+	&__heading {
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -1.28px;
+		color: #171717;
+		margin: 0 0 16px;
+	}
+
+	&__section-desc {
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 1.55;
+		color: #4d4d4d;
+		margin: 0 auto;
+		max-width: 640px;
+	}
+
+	// ─────────────────────────────────────────────────────────────────────────────
+	// TAB NAVIGATION
+	// ─────────────────────────────────────────────────────────────────────────────
+
+	&__nav {
+		display: grid;
+		grid-template-columns: var(--lit-nav-cols);
+		gap: var(--lit-nav-gap);
+		align-items: stretch;
+		background: var(--lit-nav-bg);
+		border-radius: 12px;
+		border: 1px solid #ebebeb;
+		padding: var(--lit-nav-padding);
+		margin-bottom: 24px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+
+		&::-webkit-scrollbar { display: none; }
+
+		// Tablet: let items wrap naturally at a comfortable minimum
+		@media (max-width: 820px) {
+			grid-template-columns: repeat(5, 1fr) !important;
+			gap: 3px;
+			padding: 5px;
+			border-radius: 10px;
+		}
+
+		// Large phone: tighter wrap
+		@media (max-width: 599px) {
+			grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)) !important;
+			gap: 3px;
+			padding: 4px;
+			border-radius: 9px;
+		}
+
+		// Small phone: fixed 3-column grid
+		@media (max-width: 430px) {
+			grid-template-columns: repeat(3, 1fr) !important;
+			gap: 2px;
+			padding: 3px;
+			border-radius: 8px;
+		}
+	}
+
+	// ── Editor nav: wrapper div per tab for drag + content ───────────────────────
+	&__tab-item {
+		display: flex;
+		align-items: stretch;
+		min-width: 0;
+		border-radius: 8px;
+		position: relative;
+		transition: opacity 0.15s;
+
+		&.is-dragging  { opacity: 0.35; }
+		&.is-drag-over { box-shadow: inset 3px 0 0 #0070f3; }
+
+		// The tab div inside the item fills the remaining width
+		.lpb-icon-tabs__tab { flex: 1; min-width: 0; }
+	}
+
+	// ── Editor nav: always a scrollable flex row (never grid-wraps) ─────────────
+	&__nav--editing {
+		display: flex !important;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: thin;
+		scrollbar-color: #d0d0d0 transparent;
+
+		&::-webkit-scrollbar {
+			display: block;
+			height: 4px;
+		}
+
+		&::-webkit-scrollbar-track { background: transparent; }
+		&::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 9999px; }
+
+		.lpb-icon-tabs__tab-item,
+		.lpb-icon-tabs__tab {
+			flex: 0 0 auto;
+			min-width: 80px;
+			width: auto !important;
+		}
+	}
+
+	// Suppress text selection + set grabbing cursor while reordering
+	&__nav--editing.is-reordering {
+		cursor: grabbing;
+		user-select: none;
+	}
+
+	// Drag grip handle — pointer events only (no HTML5 drag API)
+	&__drag-handle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		flex-shrink: 0;
+		cursor: grab;
+		color: #c0c0c0;
+		border-radius: 6px 0 0 6px;
+		transition: color 0.15s, background 0.15s;
+		touch-action: none; // prevent browser touch scroll intercepting pointer events
+
+		&:hover {
+			color: #555;
+			background: rgba(0, 0, 0, 0.05);
+		}
+
+		.is-reordering & { cursor: grabbing; }
+	}
+
+	// ── Tab button (div[role=tab] in editor, button in frontend) ─────────────────
+	&__tab {
+		width: 100%;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		padding: 16px 12px 14px;
+		background: transparent;
+		border: none;
+		border-radius: 8px;
+		cursor: pointer;
+		transition: background 0.15s, box-shadow 0.15s;
+		font-family: inherit;
+		color: #888;
+		text-align: center;
+		outline-offset: 2px;
+
+		&:hover:not(.lpb-icon-tabs__tab--active) {
+			background: rgba(0, 0, 0, 0.04);
+			color: #4d4d4d;
+
+			.lpb-icon-tabs__tab-svg svg { stroke: #4d4d4d; }
+		}
+
+		&--active,
+		&:focus {
+			background: var(--lit-active-bg) !important;
+			box-shadow: var(--lit-active-shadow);
+			color: #171717;
+
+			.lpb-icon-tabs__tab-label,
+			.lpb-icon-tabs__tab-label-input { color: #171717; }
+		}
+
+		@media (max-width: 768px) {
+			padding: 14px 10px 12px;
+			gap: 6px;
+		}
+
+		@media (max-width: 599px) {
+			padding: 10px 6px 9px;
+			gap: 5px;
+		}
+
+		@media (max-width: 430px) {
+			padding: 8px 4px 7px;
+			gap: 4px;
+		}
+	}
+
+	// ── Tab icon wrap ────────────────────────────────────────────────────────────
+	&__tab-icon-wrap {
+		width: var(--lit-icon-size);
+		height: var(--lit-icon-size);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		position: relative;
+		cursor: pointer;
+		border-radius: 6px;
+
+		// Dashed border when no icon is set (editor only)
+		&--empty {
+			border: 1.5px dashed #d0d0d0;
+			background: #fafafa;
+			transition: border-color 0.15s, background 0.15s;
+
+			&:hover {
+				border-color: #888;
+				background: #f0f0f0;
+			}
+		}
+	}
+
+	// Pencil hint — appears on hover when an icon is already set
+	&__tab-icon-hint {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(0, 0, 0, 0.5);
+		border-radius: 6px;
+		color: #fff;
+		font-size: 11px;
+		opacity: 0;
+		transition: opacity 0.15s;
+		pointer-events: none;
+	}
+
+	&__tab-icon-wrap:hover &__tab-icon-hint { opacity: 1; }
+
+	// Small ✕ pill to remove the icon (editor only, active tab only)
+	&__tab-icon-remove {
+		position: absolute;
+		top: -5px;
+		right: -5px;
+		width: 16px;
+		height: 16px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #fff;
+		border: 1px solid #ebebeb;
+		border-radius: 9999px;
+		cursor: pointer;
+		font-size: 9px;
+		line-height: 1;
+		color: #888;
+		box-shadow: 0 1px 3px #0000001a;
+		padding: 0;
+		transition: color 0.12s, border-color 0.12s;
+		z-index: 1;
+
+		&:hover {
+			color: #ee0000;
+			border-color: #ee0000;
+		}
+	}
+
+	// Placeholder icon shown when no image is uploaded (editor only)
+	&__tab-icon-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		svg {
+			width: 55%;
+			height: 55%;
+			stroke: #bbb;
+		}
+	}
+
+	&__tab-img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+
+	// ── Tab label ────────────────────────────────────────────────────────────────
+	&__tab-label {
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.28px;
+		color: inherit;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		max-width: 100%;
+
+		@media (max-width: 768px) {
+			font-size: 12px;
+		}
+
+		@media (max-width: 599px) {
+			font-size: 11px;
+		}
+
+		@media (max-width: 430px) {
+			font-size: 10px;
+			letter-spacing: 0;
+		}
+	}
+
+	// Inline text input for active tab label (editor only)
+	&__tab-label-input {
+		font-family: inherit;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: -0.28px;
+		color: #171717;
+		background: transparent;
+		border: none;
+		border-bottom: 1px solid #d0d0d0;
+		border-radius: 0;
+		outline: none;
+		padding: 0;
+		width: 100%;
+		text-align: center;
+		min-width: 60px;
+		max-width: 120px;
+		white-space: nowrap;
+
+		&:focus { border-bottom-color: #0070f3; }
+		&::placeholder { color: #aaa; }
+	}
+
+	// ── Add-tab button (editor only) ─────────────────────────────────────────────
+	&__add-tab {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		padding: 14px 14px;
+		background: transparent;
+		border: 1.5px dashed #d0d0d0;
+		border-radius: 8px;
+		cursor: pointer;
+		font-family: inherit;
+		font-size: 11px;
+		font-weight: 500;
+		color: #999;
+		white-space: nowrap;
+		transition: color 0.15s, border-color 0.15s, background 0.15s;
+		flex-shrink: 0;
+
+		span { font-size: 16px; line-height: 1; }
+
+		&:hover {
+			color: #171717;
+			border-color: #888;
+			background: rgba(0, 0, 0, 0.03);
+		}
+	}
+
+	// ─────────────────────────────────────────────────────────────────────────────
+	// ACTION BAR (editor only)
+	// ─────────────────────────────────────────────────────────────────────────────
+
+	&__tab-actions {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-bottom: 12px;
+		padding: 0 2px;
+	}
+
+	// Native <select> for panel layout
+	&__layout-select {
+		height: 28px;
+		padding: 0 8px;
+		background: #ffffff;
+		border: 1px solid #ebebeb;
+		border-radius: 6px;
+		font-family: inherit;
+		font-size: 12px;
+		font-weight: 500;
+		color: #4d4d4d;
+		cursor: pointer;
+		outline-offset: 2px;
+		transition: border-color 0.15s;
+		appearance: auto; // keep native arrow for compactness
+
+		&:hover  { border-color: #a1a1a1; }
+		&:focus  { border-color: #0070f3; }
+	}
+
+	// Small pill buttons in the action bar
+	&__action-btn {
+		display: inline-flex;
+		align-items: center;
+		height: 28px;
+		padding: 0 10px;
+		background: transparent;
+		border: 1px solid #ebebeb;
+		border-radius: 6px;
+		cursor: pointer;
+		font-family: inherit;
+		font-size: 12px;
+		font-weight: 500;
+		color: #4d4d4d;
+		transition: color 0.15s, border-color 0.15s, background 0.15s;
+
+		&:hover {
+			color: #171717;
+			border-color: #a1a1a1;
+			background: #f5f5f5;
+		}
+
+		&--destructive {
+			color: #888;
+
+			&:hover {
+				color: #ee0000;
+				border-color: #ee0000;
+				background: #fff0f0;
+			}
+		}
+	}
+
+	// ─────────────────────────────────────────────────────────────────────────────
+	// PANELS
+	// ─────────────────────────────────────────────────────────────────────────────
+
+	&__panel {
+		display: none;
+		border-radius: 12px;
+		background: #ffffff;
+		box-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a;
+		padding: 48px;
+		gap: 48px;
+
+		&--active { display: flex; }
+
+		// Side-by-side: content left, image right
+		&--side-by-side {
+			flex-direction: row;
+			align-items: flex-start;
+
+			.lpb-icon-tabs__panel-content    { flex: 1; min-width: 0; }
+			.lpb-icon-tabs__panel-image-wrap { flex: 1; min-width: 0; }
+
+			@media (max-width: 767px) { flex-direction: column; }
+		}
+
+		// Content only: centred single column
+		&--content-only {
+			flex-direction: column;
+			.lpb-icon-tabs__panel-content { width: 100%; }
+		}
+
+		// Image only: full-width image
+		&--image-only {
+			flex-direction: column;
+			align-items: center;
+
+			.lpb-icon-tabs__panel-image-wrap { width: 100%; }
+		}
+
+		@media (max-width: 599px) { padding: 24px; gap: 24px; }
+	}
+
+	// ── Panel text content ───────────────────────────────────────────────────────
+	&__panel-content {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	&__panel-heading {
+		font-size: 28px;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.96px;
+		color: #171717;
+		margin: 0;
+	}
+
+	&__panel-body {
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.6;
+		color: #4d4d4d;
+		margin: 0;
+	}
+
+	// ── Bullet list — circled checkmark via inline SVG data URI ─────────────────
+	&__bullets {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	&__bullet {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		font-size: 15px;
+		font-weight: 400;
+		line-height: 1.5;
+		color: #4d4d4d;
+		margin: 0!important;
+
+		// Circled checkmark in link-blue
+		&::before {
+			content: ''!important;
+			flex-shrink: 0;
+			width: 20px;
+			height: 20px;
+			margin-top: 2px;
+			// stylelint-disable-next-line function-url-quotes
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='10' cy='10' r='9' stroke='%230070f3' stroke-width='1.5'/%3E%3Cpath d='M6.5 10.5l2.5 2.5 4.5-5' stroke='%230070f3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+			background-repeat: no-repeat;
+			background-size: contain;
+		}
+
+		// Editor: extra right padding to accommodate the remove button
+		&--editing {
+			position: relative;
+			padding-right: 28px;
+
+			.lpb-icon-tabs__bullet-text {
+				display: inline;
+				min-width: 40px;
+			}
+		}
+	}
+
+	// ✕ remove button on each bullet row (editor only)
+	&__bullet-remove {
+		position: absolute;
+		right: 0;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 20px;
+		height: 20px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: none;
+		border: 1px solid #ebebeb;
+		border-radius: 4px;
+		cursor: pointer;
+		color: #888;
+		font-size: 10px;
+		line-height: 1;
+		opacity: 0;
+		transition: opacity 0.1s, color 0.1s;
+		padding: 0;
+
+		&:hover { color: #ee0000; border-color: #ee0000; }
+	}
+
+	&__bullet--editing:hover &__bullet-remove,
+	&__bullet--editing:focus-within &__bullet-remove { opacity: 1; }
+
+	// "Add bullet" dashed button (editor only)
+	&__add-bullet {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 4px;
+		padding: 6px 12px;
+		background: transparent;
+		border: 1px dashed #c0c0c0;
+		border-radius: 6px;
+		cursor: pointer;
+		font-family: inherit;
+		font-size: 13px;
+		font-weight: 500;
+		color: #888;
+		transition: color 0.15s, border-color 0.15s;
+
+		&:hover { color: #171717; border-color: #555; }
+	}
+
+	// ── Panel image area ─────────────────────────────────────────────────────────
+	&__panel-image-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		align-items: flex-start;
+	}
+
+	// Image-only panel: strip chrome when the image itself is framed as a browser mockup
+	&__panel--image-only:has(.lpb-icon-tabs__panel-image-wrap--mockup) {
+		padding: 0;
+		background: transparent;
+		box-shadow: none;
+		border-radius: 0;
+	}
+
+	// Browser mockup frame
+	&__panel-image-wrap--mockup {
+		align-items: stretch;
+		gap: 0;
+		border-radius: 10px;
+		overflow: hidden;
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.09), 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 12px 32px -8px rgba(0, 0, 0, 0.1);
+
+		.lpb-icon-tabs__panel-img {
+			border-radius: 0;
+			box-shadow: none;
+			display: block;
+		}
+
+		.lpb-icon-tabs__panel-img-area {
+			border-radius: 0;
+		}
+	}
+
+	// Browser chrome bar
+	&__browser-bar {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px 14px;
+		background: #f2f2f2;
+		border-bottom: 1px solid #e2e2e2;
+		user-select: none;
+		pointer-events: none;
+		flex-shrink: 0;
+	}
+
+	// macOS traffic-light dots
+	&__browser-dots {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex-shrink: 0;
+
+		span {
+			display: block;
+			width: 11px;
+			height: 11px;
+			border-radius: 50%;
+
+			&:nth-child(1) { background: #ff5f57; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+			&:nth-child(2) { background: #febc2e; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+			&:nth-child(3) { background: #28c840; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+		}
+	}
+
+	// Address bar pill
+	&__browser-address {
+		flex: 1;
+		height: 22px;
+		max-width: 260px;
+		margin: 0 auto;
+		background: #e4e4e4;
+		border-radius: 5px;
+		position: relative;
+		overflow: hidden;
+
+		// Lock icon
+		&::before {
+			content: '';
+			position: absolute;
+			left: 8px;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 9px;
+			height: 9px;
+			// stylelint-disable-next-line function-url-quotes
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12' fill='none'%3E%3Crect x='0.5' y='5' width='9' height='7' rx='1.5' fill='%23aaa'/%3E%3Cpath d='M2.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5' stroke='%23aaa' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+			background-repeat: no-repeat;
+			background-size: contain;
+		}
+
+		// URL placeholder text bar
+		&::after {
+			content: '';
+			position: absolute;
+			left: 22px;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 100px;
+			height: 6px;
+			background: #d4d4d4;
+			border-radius: 3px;
+		}
+	}
+
+	// Clickable image container (editor only when inline upload is active)
+	&__panel-img-area {
+		width: 100%;
+		position: relative;
+		cursor: pointer;
+		border-radius: 8px;
+		overflow: hidden;
+		display: block;
+	}
+
+	// Empty state — dashed placeholder
+	&__panel-img-area--empty {
+		min-height: 200px;
+		background: #fafafa;
+		border: 1.5px dashed #c0c0c0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: border-color 0.15s, background 0.15s;
+
+		&:hover {
+			border-color: #888;
+			background: #f5f5f5;
+		}
+	}
+
+	// Placeholder layout inside empty area
+	&__panel-img-placeholder {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		padding: 32px;
+
+		svg  { stroke: #b0b0b0; }
+
+		span {
+			font-size: 13px;
+			color: #888;
+			text-align: center;
+		}
+	}
+
+	&__panel-img {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 8px;
+		box-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a;
+	}
+
+	// "Change image" overlay on hover (editor only)
+	&__panel-img-hint {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(0, 0, 0, 0.45);
+		color: #fff;
+		font-size: 13px;
+		font-weight: 500;
+		border-radius: 8px;
+		opacity: 0;
+		transition: opacity 0.15s;
+		pointer-events: none;
+	}
+
+	&__panel-img-area:hover &__panel-img-hint { opacity: 1; }
+
+	// "Remove image" text button below the image (editor only)
+	&__panel-img-remove {
+		background: none;
+		border: none;
+		cursor: pointer;
+		font-family: inherit;
+		font-size: 12px;
+		color: #888;
+		padding: 0;
+		transition: color 0.15s;
+
+		&:hover { color: #ee0000; }
+	}
+
+	// ─────────────────────────────────────────────────────────────────────────────
+	// CTA BUTTON
+	// ─────────────────────────────────────────────────────────────────────────────
+
+	&__cta-wrap {
+		display: flex;
+		justify-content: center;
+		margin-top: 48px;
+	}
+
+	&__cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background-color: var(--lit-cta-bg);
+		color: var(--lit-cta-color);
+		border: 1px var(--lit-cta-border-style) var(--lit-cta-border);
+		border-radius: var(--lit-cta-radius);
+		box-shadow: var(--lit-cta-shadow);
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		font-weight: 500;
+		text-decoration: none;
+		cursor: pointer;
+		transition: opacity 0.15s ease, background-color 0.15s ease;
+		white-space: nowrap;
+
+		&:hover, &:focus { 
+			opacity: 0.8;
+			color: var(--lit-cta-color)
+		}
+
+		&:focus-visible {
+			outline: 2px solid #171717;
+			outline-offset: 2px;
+		}
+
+		// ── Arrow icon ───────────────────────────────────────────────────
+		&.has-arrow {
+			gap: 6px;
+
+			.lpb-btn-arrow {
+				display: inline-flex;
+				align-items: center;
+				flex-shrink: 0;
+				transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+				will-change: transform;
+			}
+		}
+
+		&.has-arrow:hover .lpb-btn-arrow,
+		&.has-arrow:focus-visible .lpb-btn-arrow {
+			transform: translateX(4px);
+		}
+	}
+
+	&__cta-wrap.is-lg &__cta {
+		font-size: 16px;
+		line-height: 24px;
+		padding: 0 28px;
+		height: 48px;
+	}
+
+	&__cta-wrap.is-md &__cta {
+		font-size: 14px;
+		line-height: 20px;
+		padding: 0 20px;
+		height: 40px;
+	}
+}

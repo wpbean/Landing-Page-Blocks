@@ -1,0 +1,377 @@
+// Feature Callout — Vercel design system
+// Two-column layout: content + single media image, variable width split.
+
+.lpb-feature-callout {
+	// ── CSS custom property defaults (overridden by inline style from JS) ──
+	--lfc-section-bg:          #fafafa;
+	--lfc-pt:                  64px;
+	--lfc-pb:                  64px;
+	--lfc-pl:                  24px;
+	--lfc-pr:                  24px;
+	--lfc-container-bg:        linear-gradient(135deg, #f3e8ff, #fce7f3);
+	--lfc-container-radius:    16px;
+	--lfc-container-pt:        48px;
+	--lfc-container-pb:        48px;
+	--lfc-container-pl:        48px;
+	--lfc-container-pr:        48px;
+	--lfc-container-shadow:    none;
+	--lfc-container-max-width: var(--lpb-container-max-width, 1200px);
+	--lfc-col-gap:             48px;
+	--lfc-content-col:         50fr;
+	--lfc-media-col:           50fr;
+
+	--lfc-heading-color:       #171717;
+	--lfc-heading-size:        32px;
+	--lfc-heading-spacing:     -1.28px;
+	--lfc-heading-lh:          1.25;
+
+	--lfc-desc-color:          #4d4d4d;
+	--lfc-desc-size:           16px;
+
+	--lfc-check-icon-color:    #7928ca;
+	--lfc-check-text-color:    #171717;
+	--lfc-check-text-size:     14px;
+	--lfc-check-cols:          2;
+
+	--lfc-media-radius:        8px;
+	--lfc-media-panel-bg:      #ffffff;
+	--lfc-media-panel-shadow:  0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a;
+
+	--lfc-pri-bg:              #171717;
+	--lfc-pri-color:           #ffffff;
+	--lfc-pri-radius:          8px;
+
+	--lfc-sec-bg:              transparent;
+	--lfc-sec-color:           #171717;
+	--lfc-sec-border:          #171717;
+	--lfc-sec-radius:          8px;
+
+	// ── Base ─────────────────────────────────────────────────────────────
+	background-color: var(--lfc-section-bg);
+	padding: var(--lfc-pt) var(--lfc-pr) var(--lfc-pb) var(--lfc-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Outer wrapper ─────────────────────────────────────────────────────
+	&__outer {
+		max-width: var(--lfc-container-max-width);
+		margin-inline: auto;
+	}
+
+	// ── Container card ───────────────────────────────────────────────────
+	&__container {
+		background:    var(--lfc-container-bg);
+		border-radius: var(--lfc-container-radius);
+		padding:       var(--lfc-container-pt) var(--lfc-container-pr) var(--lfc-container-pb) var(--lfc-container-pl);
+		box-shadow:    var(--lfc-container-shadow);
+	}
+
+	// ── Two columns — fr-based so gap is handled correctly ────────────────
+	&__cols {
+		display: grid;
+		grid-template-columns: var(--lfc-content-col) var(--lfc-media-col);
+		gap: var(--lfc-col-gap);
+		align-items: center;
+
+		&.is-media-left {
+			.lpb-feature-callout__content { order: 2; }
+			.lpb-feature-callout__media   { order: 1; }
+		}
+
+		@media (max-width: 767px) {
+			grid-template-columns: 1fr;
+
+			&.is-media-left {
+				.lpb-feature-callout__content { order: 1; }
+				.lpb-feature-callout__media   { order: 2; }
+			}
+		}
+	}
+
+	// ── Content column ───────────────────────────────────────────────────
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	&__heading {
+		font-size: var(--lfc-heading-size);
+		font-weight: 600;
+		line-height: var(--lfc-heading-lh);
+		letter-spacing: var(--lfc-heading-spacing);
+		color: var(--lfc-heading-color);
+		margin: 0;
+	}
+
+	&__description {
+		font-size: var(--lfc-desc-size);
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--lfc-desc-color);
+		margin: 0;
+
+		a { color: #0070f3; text-decoration: underline; }
+	}
+
+	// ── Checklist ────────────────────────────────────────────────────────
+	&__checklist {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(var(--lfc-check-cols), 1fr);
+		column-gap: 16px;
+		row-gap: 12px;
+
+		@media (max-width: 599px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__check-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+		position: relative;
+
+		// Show remove button on hover (editor only — hidden in save output via absence)
+		&:hover .lpb-feature-callout__check-remove {
+			opacity: 1;
+		}
+	}
+
+	&__check-icon {
+		flex-shrink: 0;
+		margin-top: 1px;
+		display: flex;
+		color: var(--lfc-check-icon-color);
+
+		svg { display: block; }
+	}
+
+	&__check-text {
+		flex: 1;
+		font-size: var(--lfc-check-text-size);
+		font-weight: 400;
+		line-height: 1.43;
+		color: var(--lfc-check-text-color);
+		min-width: 0;
+	}
+
+	// ── Editor-only: inline remove button ────────────────────────────────
+	&__check-remove {
+		flex-shrink: 0;
+		background: none;
+		border: none;
+		cursor: pointer;
+		font-size: 11px;
+		line-height: 1;
+		color: #888;
+		padding: 2px 4px;
+		border-radius: 4px;
+		opacity: 0;
+		transition: opacity 0.1s, color 0.1s;
+		align-self: center;
+
+		&:hover { color: #ee0000; opacity: 1; }
+	}
+
+	// ── Editor-only: inline add button ───────────────────────────────────
+	&__check-add {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		background: none;
+		border: 1.5px dashed #d0d0d0;
+		border-radius: 6px;
+		cursor: pointer;
+		font-size: 13px;
+		font-weight: 500;
+		color: #888;
+		padding: 6px 14px;
+		font-family: inherit;
+		transition: border-color 0.15s, color 0.15s;
+		margin-top: 4px;
+
+		&:hover {
+			border-color: #a0a0a0;
+			color: #555;
+		}
+	}
+
+	// ── CTA row ──────────────────────────────────────────────────────────
+	&__cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		align-items: center;
+	}
+
+	&__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		cursor: pointer;
+		white-space: nowrap;
+		font-family: inherit;
+		font-weight: 500;
+		transition: opacity 0.15s;
+
+		&:hover { opacity: 0.85; }
+
+		&.is-primary {
+			background-color: var(--lfc-pri-bg);
+			color:            var(--lfc-pri-color);
+			border-radius:    var(--lfc-pri-radius);
+			border: none;
+		}
+
+		&.is-secondary {
+			background-color: var(--lfc-sec-bg);
+			color:            var(--lfc-sec-color);
+			border-radius:    var(--lfc-sec-radius);
+			border: 1.5px solid var(--lfc-sec-border);
+		}
+
+		// ── Arrow icon ───────────────────────────────────────────────────
+		&.has-arrow {
+			gap: 6px;
+
+			.lpb-btn-arrow {
+				display: inline-flex;
+				align-items: center;
+				flex-shrink: 0;
+				transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+				will-change: transform;
+			}
+		}
+
+		&.has-arrow:hover .lpb-btn-arrow,
+		&.has-arrow:focus-visible .lpb-btn-arrow {
+			transform: translateX(4px);
+		}
+	}
+
+	&__cta-row.is-lg &__btn {
+		font-size: 16px;
+		line-height: 24px;
+		padding: 0 24px;
+		height: 48px;
+	}
+
+	&__cta-row.is-md &__btn {
+		font-size: 14px;
+		line-height: 20px;
+		padding: 0 16px;
+		height: 40px;
+	}
+
+	// Editor: link popover trigger
+	&__btn-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	&__link-btn {
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 2px;
+		font-size: 14px;
+		opacity: 0.5;
+		line-height: 1;
+
+		&:hover { opacity: 1; }
+	}
+
+	// ── Media column ─────────────────────────────────────────────────────
+	&__media {
+		width: 100%;
+		display: flex;
+	}
+
+	&__media-panel {
+		background-color: var(--lfc-media-panel-bg);
+		border-radius:    var(--lfc-media-radius);
+		box-shadow:       var(--lfc-media-panel-shadow);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+	}
+
+	// ── Browser chrome ────────────────────────────────────────────────────
+	&__browser-chrome {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		padding: 8px 10px;
+		background-color: var(--lfc-media-panel-bg);
+		border-bottom: 1px solid #ebebeb;
+		flex-shrink: 0;
+	}
+
+	&__browser-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		display: block;
+		flex-shrink: 0;
+
+		&.is-red   { background-color: #ff5f57; }
+		&.is-amber { background-color: #febc2e; }
+		&.is-green { background-color: #28c840; }
+	}
+
+	// ── Media image ───────────────────────────────────────────────────────
+	&__media-img-wrap {
+		flex: 1;
+		overflow: hidden;
+		position: relative;
+		min-height: 120px;
+	}
+
+	&__media-img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&__media-empty {
+		width: 100%;
+		min-height: 200px;
+		background-color: #f5f5f5;
+	}
+
+	// Editor: image upload placeholder
+	&__media-placeholder {
+		width: 100%;
+		min-height: 160px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: none;
+		border: none;
+		cursor: pointer;
+		font-size: 14px;
+		font-family: inherit;
+		color: #888;
+		font-weight: 500;
+
+		&:hover { background-color: #f5f5f5; }
+	}
+
+	// ── Responsive ───────────────────────────────────────────────────────
+	@media (max-width: 599px) {
+		--lfc-pl: 16px;
+		--lfc-pr: 16px;
+		--lfc-container-pl: 24px;
+		--lfc-container-pr: 24px;
+		--lfc-container-pt: 32px;
+		--lfc-container-pb: 32px;
+	}
+}

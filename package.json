@@ -1,0 +1,21 @@
+{
+  "name": "landing-page-blocks",
+  "version": "0.1.0",
+  "description": "A collection of blocks for building landing pages.",
+  "author": "Imran Khan",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "scripts": {
+    "build": "wp-scripts build",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "start": "wp-scripts start"
+  },
+  "devDependencies": {
+    "@wordpress/icons": "^13.2.0",
+    "@wordpress/scripts": "^30.0.0"
+  }
+}

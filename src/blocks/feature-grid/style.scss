@@ -1,0 +1,148 @@
+// Feature Grid — Vercel design system
+// Layout: 2-up (or 1/3-up) horizontal cards — icon left, title + description right.
+
+.lpb-feature-grid {
+	// ── CSS custom property defaults (overridden by inline style from JS) ──────
+	--lfg-bg:          #fafafa;
+	--lfg-pt:          64px;
+	--lfg-pb:          64px;
+	--lfg-pl:          24px;
+	--lfg-pr:          24px;
+	--lfg-cols:        2;
+	--lfg-col-gap:     24px;
+	--lfg-row-gap:     24px;
+	--lfg-card-bg:     #ffffff;
+	--lfg-card-radius: 12px;
+	--lfg-card-pt:     24px;
+	--lfg-card-pb:     24px;
+	--lfg-card-pl:     24px;
+	--lfg-card-pr:     24px;
+	--lfg-card-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a;
+	--lfg-icon-size:   56px;
+	--lfg-icon-radius: 8px;
+	--lfg-icon-font:   28px;
+	// Per-item overrides set inline on each card:
+	--lfg-item-icon-bg:    #f3e8ff;
+	--lfg-item-icon-color: #7928ca;
+
+	// ── Base ─────────────────────────────────────────────────────────────────────
+	background-color: var(--lfg-bg);
+	padding: var(--lfg-pt) var(--lfg-pr) var(--lfg-pb) var(--lfg-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Inner container ───────────────────────────────────────────────────────────
+	&__inner {
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin-inline: auto;
+	}
+
+	// ── Optional section header ───────────────────────────────────────────────────
+	&__header {
+		text-align: center;
+		margin-bottom: 48px;
+	}
+
+	&__heading {
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -1.28px;
+		color: #171717;
+		margin: 0 0 16px;
+	}
+
+	&__section-desc {
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 1.55;
+		color: #4d4d4d;
+		margin: 0 auto;
+		max-width: 600px;
+	}
+
+	// ── Grid ──────────────────────────────────────────────────────────────────────
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(var(--lfg-cols), 1fr);
+		column-gap: var(--lfg-col-gap);
+		row-gap: var(--lfg-row-gap);
+
+		// ≤ 599px — always single column
+		@media (max-width: 599px) {
+			grid-template-columns: 1fr;
+		}
+
+		// 600 – 959px — cap at 2 columns (handles 3-col layout gracefully on tablet)
+		@media (min-width: 600px) and (max-width: 959px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	// ── Card ─────────────────────────────────────────────────────────────────────
+	&__card {
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 16px;
+		background-color: var(--lfg-card-bg);
+		border-radius: var(--lfg-card-radius);
+		padding: var(--lfg-card-pt) var(--lfg-card-pr) var(--lfg-card-pb) var(--lfg-card-pl);
+		box-shadow: var(--lfg-card-shadow);
+	}
+
+	// ── Icon container ────────────────────────────────────────────────────────────
+	&__icon-wrap {
+		flex-shrink: 0;
+		width: var(--lfg-icon-size);
+		height: var(--lfg-icon-size);
+		border-radius: var(--lfg-icon-radius);
+		background-color: var(--lfg-item-icon-bg);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	&__icon {
+		font-size: var(--lfg-icon-font);
+		line-height: 1;
+		color: var(--lfg-item-icon-color);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		user-select: none;
+	}
+
+	&__icon-img {
+		width: 60%;
+		height: 60%;
+		object-fit: contain;
+		display: block;
+	}
+
+	// ── Text content ──────────────────────────────────────────────────────────────
+	&__content {
+		flex: 1;
+		min-width: 0;
+	}
+
+	// display-sm: 20px / 600 / -0.6px (card-scale headline)
+	&__title {
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 1.4;
+		letter-spacing: -0.6px;
+		color: #171717;
+		margin: 0 0 8px;
+	}
+
+	// body-md: 16px / 400
+	&__desc {
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.6;
+		color: #4d4d4d;
+		margin: 0;
+	}
+}

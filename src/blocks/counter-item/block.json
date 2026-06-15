@@ -1,0 +1,113 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lpb/counter",
+	"version": "0.1.0",
+	"title": "Counter",
+	"category": "landing-page-blocks-wpbean",
+	"description": "Animated stat counter grid — manage multiple stat cards with icon, number, and label in one block.",
+	"keywords": [ "counter", "stat", "number", "metric", "landing" ],
+	"textdomain": "landing-page-blocks",
+	"attributes": {
+		"sectionTitleShow":  { "type": "boolean", "default": false },
+		"sectionTitle":      { "type": "string",  "default": "Numbers that speak." },
+		"sectionTitleColor": { "type": "string",  "default": "#171717" },
+		"sectionDescShow":   { "type": "boolean", "default": false },
+		"sectionDesc":       { "type": "string",  "default": "Trusted by thousands of businesses worldwide." },
+		"sectionDescColor":  { "type": "string",  "default": "#4d4d4d" },
+
+		"sectionBgColor": { "type": "string", "default": "#fafafa" },
+		"paddingTop":     { "type": "number", "default": 64 },
+		"paddingBottom":  { "type": "number", "default": 64 },
+		"paddingLeft":    { "type": "number", "default": 24 },
+		"paddingRight":   { "type": "number", "default": 24 },
+
+		"columns":   { "type": "number", "default": 4 },
+		"columnGap": { "type": "number", "default": 24 },
+		"rowGap":    { "type": "number", "default": 24 },
+
+		"layout":            { "type": "string",  "default": "horizontal" },
+		"cardBgColor":       { "type": "string",  "default": "#ffffff" },
+		"cardBorderRadius":  { "type": "number",  "default": 12 },
+		"cardPaddingTop":    { "type": "number",  "default": 24 },
+		"cardPaddingBottom": { "type": "number",  "default": 24 },
+		"cardPaddingLeft":   { "type": "number",  "default": 24 },
+		"cardPaddingRight":  { "type": "number",  "default": 24 },
+		"cardBorderEnable":  { "type": "boolean", "default": false },
+		"cardBorderColor":   { "type": "string",  "default": "#ebebeb" },
+		"cardBorderWidth":   { "type": "number",  "default": 1 },
+		"cardBorderStyle":   { "type": "string",  "default": "solid" },
+		"cardShadowLevel":   { "type": "string",  "default": "medium" },
+
+		"iconBgColor":     { "type": "string", "default": "#171717" },
+		"iconSize":        { "type": "number", "default": 56 },
+		"iconBorderRadius":{ "type": "number", "default": 8 },
+		"iconFontSize":    { "type": "number", "default": 28 },
+		"iconColor":       { "type": "string", "default": "#ffffff" },
+
+		"numberColor":         { "type": "string", "default": "#171717" },
+		"numberFontSize":      { "type": "number", "default": 32 },
+		"numberFontWeight":    { "type": "string", "default": "600" },
+		"numberLetterSpacing": { "type": "number", "default": -1.28 },
+
+		"labelColor":    { "type": "string", "default": "#888888" },
+		"labelFontSize": { "type": "number", "default": 14 },
+
+		"animateCount":    { "type": "boolean", "default": true },
+		"animateDuration": { "type": "number",  "default": 2000 },
+
+		"items": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{
+					"id": "c-1",
+					"iconType": "emoji",
+					"icon": "🏪",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconImageAlt": "",
+					"number": "30000+",
+					"label": "Happy Store Owners"
+				},
+				{
+					"id": "c-2",
+					"iconType": "emoji",
+					"icon": "⭐",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconImageAlt": "",
+					"number": "4.9",
+					"label": "Average Rating"
+				},
+				{
+					"id": "c-3",
+					"iconType": "emoji",
+					"icon": "🚀",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconImageAlt": "",
+					"number": "99%",
+					"label": "Uptime SLA"
+				},
+				{
+					"id": "c-4",
+					"iconType": "emoji",
+					"icon": "💬",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconImageAlt": "",
+					"number": "24/7",
+					"label": "Expert Support"
+				}
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style-index.css"
+}

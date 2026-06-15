@@ -1,0 +1,185 @@
+// Counter — Vercel design system
+// Section wrapper (.lpb-counter) holds the grid.
+// Individual cards (.lpb-counter-item) inherit CSS custom properties from the section.
+
+.lpb-counter {
+	// ── Section CSS custom property defaults ─────────────────────────────────────
+	--lbc-bg:      #fafafa;
+	--lbc-pt:      64px;
+	--lbc-pb:      64px;
+	--lbc-pl:      24px;
+	--lbc-pr:      24px;
+	--lbc-cols:    4;
+	--lbc-col-gap: 24px;
+	--lbc-row-gap: 24px;
+
+	// ── Card item defaults (inherited by .lpb-counter-item children) ─────────────
+	// These must live here — NOT on .lpb-counter-item — so the inline styles set
+	// on .lpb-counter by buildSectionStyle() can override them via normal cascade,
+	// and the computed values then inherit down to every card.
+	--lpb-ci-card-bg:        #ffffff;
+	--lpb-ci-card-radius:    12px;
+	--lpb-ci-pt:             24px;
+	--lpb-ci-pb:             24px;
+	--lpb-ci-pl:             24px;
+	--lpb-ci-pr:             24px;
+	--lpb-ci-border:         none;
+	--lpb-ci-shadow:         0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a;
+	--lpb-ci-icon-bg:        #171717;
+	--lpb-ci-icon-size:      56px;
+	--lpb-ci-icon-radius:    8px;
+	--lpb-ci-icon-font-size: 28px;
+	--lpb-ci-icon-color:     #ffffff;
+	--lpb-ci-num-color:      #171717;
+	--lpb-ci-num-size:       32px;
+	--lpb-ci-num-weight:     600;
+	--lpb-ci-num-lh:         1.25;
+	--lpb-ci-num-tracking:   -1.28px;
+	--lpb-ci-label-color:    #888888;
+	--lpb-ci-label-size:     14px;
+
+	background-color: var(--lbc-bg);
+	padding: var(--lbc-pt) var(--lbc-pr) var(--lbc-pb) var(--lbc-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Inner container ───────────────────────────────────────────────────────────
+	&__inner {
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin-inline: auto;
+	}
+
+	// ── Optional section header ───────────────────────────────────────────────────
+	&__header {
+		text-align: center;
+		margin-bottom: 48px;
+	}
+
+	// display-lg: 32px / 600 / -1.28px
+	&__heading {
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 40px;
+		letter-spacing: -1.28px;
+		color: #171717;
+		margin: 0 0 16px;
+	}
+
+	// body-lg: 18px / 400
+	&__section-desc {
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 28px;
+		color: #4d4d4d;
+		margin: 0 auto;
+		max-width: 640px;
+	}
+
+	// ── Grid ─────────────────────────────────────────────────────────────────────
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(var(--lbc-cols), 1fr);
+		column-gap: var(--lbc-col-gap);
+		row-gap: var(--lbc-row-gap);
+		align-items: stretch;
+
+		@media (max-width: 599px) {
+			grid-template-columns: 1fr;
+		}
+
+		@media (min-width: 600px) and (max-width: 959px) {
+			grid-template-columns: repeat(min(var(--lbc-cols), 2), 1fr);
+		}
+
+		@media (min-width: 960px) and (max-width: 1199px) {
+			grid-template-columns: repeat(min(var(--lbc-cols), 3), 1fr);
+		}
+	}
+}
+
+// ── Counter Item card ─────────────────────────────────────────────────────────
+// CSS custom property defaults mirror block.json; overridden via inline style
+// set on the parent .lpb-counter section (CSS vars cascade down).
+//
+// Shadow levels (DESIGN.md elevation scale):
+//   none   → no shadow
+//   subtle → Level 2
+//   medium → Level 3 (default)
+//   float  → Level 4
+
+.lpb-counter-item {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: var(--lpb-ci-pt) var(--lpb-ci-pr) var(--lpb-ci-pb) var(--lpb-ci-pl);
+	background-color: var(--lpb-ci-card-bg);
+	border-radius: var(--lpb-ci-card-radius);
+	border: var(--lpb-ci-border);
+	box-shadow: var(--lpb-ci-shadow);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	box-sizing: border-box;
+	width: 100%;
+
+	&--vertical {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	&__icon-wrap {
+		flex-shrink: 0;
+		width: var(--lpb-ci-icon-size);
+		height: var(--lpb-ci-icon-size);
+		border-radius: var(--lpb-ci-icon-radius);
+		background-color: var(--lpb-ci-icon-bg);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	&__icon-emoji {
+		font-size: var(--lpb-ci-icon-font-size);
+		line-height: 1;
+		display: block;
+		color: var(--lpb-ci-icon-color);
+		font-style: normal;
+	}
+
+	&__icon-img {
+		width: 62%;
+		height: 62%;
+		object-fit: contain;
+		display: block;
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
+	}
+
+	&__number {
+		display: block;
+		font-size: var(--lpb-ci-num-size);
+		font-weight: var(--lpb-ci-num-weight);
+		line-height: var(--lpb-ci-num-lh, 1.25);
+		letter-spacing: var(--lpb-ci-num-tracking);
+		color: var(--lpb-ci-num-color);
+		font-family: inherit;
+	}
+
+	&__label {
+		display: block;
+		font-size: var(--lpb-ci-label-size);
+		font-weight: 400;
+		line-height: 1.43;
+		letter-spacing: -0.28px;
+		color: var(--lpb-ci-label-color);
+		font-family: inherit;
+	}
+
+	.block-editor-rich-text__editable {
+		display: block;
+	}
+}

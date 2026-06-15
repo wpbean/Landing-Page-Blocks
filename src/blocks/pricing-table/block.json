@@ -1,0 +1,106 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lpb/pricing-table",
+	"version": "0.1.0",
+	"title": "Pricing Table",
+	"category": "landing-page-blocks-wpbean",
+	"description": "Flexible pricing table with billing cycle toggle, plan cards, and optional Freemius checkout integration. Styled to the Vercel design system.",
+	"keywords": [ "pricing", "plans", "table", "freemius", "billing" ],
+	"textdomain": "landing-page-blocks",
+	"attributes": {
+		"sectionId": { "type": "string", "default": "" },
+		"sectionEyebrowShow": { "type": "boolean", "default": true },
+		"sectionEyebrow": { "type": "string", "default": "Pricing" },
+		"sectionHeadingLevel": { "type": "string", "default": "h2" },
+		"sectionHeading": { "type": "string", "default": "Simple, transparent pricing." },
+		"sectionDescription": { "type": "string", "default": "Choose the plan that works best for your needs." },
+		"headingColor": { "type": "string", "default": "#171717" },
+		"descriptionColor": { "type": "string", "default": "#4d4d4d" },
+
+		"socialProofShow": { "type": "boolean", "default": false },
+		"socialProofItems": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{ "id": "sp-1", "iconType": "emoji", "icon": "⭐", "iconImageUrl": "", "iconImageId": 0, "count": "4.9 / 5", "label": "Average Rating", "accentColor": "#f59e0b" },
+				{ "id": "sp-2", "iconType": "emoji", "icon": "👥", "iconImageUrl": "", "iconImageId": 0, "count": "7K+", "label": "Active Installs", "accentColor": "#0070f3" }
+			]
+		},
+
+		"showAnnual":   { "type": "boolean", "default": true },
+		"showMonthly":  { "type": "boolean", "default": false },
+		"showLifetime": { "type": "boolean", "default": true },
+		"defaultCycle": { "type": "string",  "default": "annual" },
+
+		"freemiusPluginIndex": { "type": "number",  "default": -1 },
+		"freemiusPluginId":    { "type": "string",  "default": "" },
+		"freemiusPublicKey":   { "type": "string",  "default": "" },
+		"freemiusPlanId":      { "type": "string",  "default": "" },
+		"freemiusCurrency":    { "type": "string",  "default": "usd" },
+		"freemiusSandbox":     { "type": "boolean", "default": false },
+
+		"plans": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{
+					"id": "plan-1", "name": "Starter", "description": "",
+					"badge": "", "badgeColor": "#0070f3", "isFeatured": false,
+					"annualPrice": "$24.99", "monthlyPrice": "$2.99", "lifetimePrice": "$99",
+					"annualPeriodLabel": "Per Year", "monthlyPeriodLabel": "Per Month", "lifetimePeriodLabel": "One-Time",
+					"originalAnnualPrice": "", "originalMonthlyPrice": "", "originalLifetimePrice": "",
+					"ctaText": "Buy Now",
+					"freemiusAnnualPricingId": "", "freemiusMonthlyPricingId": "", "freemiusLifetimePricingId": "",
+					"freemiusLicenses": 1,
+					"features": [ "License for 1 site", "1 year of free updates", "1 year of support", "All Pro features" ]
+				},
+				{
+					"id": "plan-2", "name": "Professional", "description": "",
+					"badge": "Popular", "badgeColor": "#0070f3", "isFeatured": true,
+					"annualPrice": "$74.99", "monthlyPrice": "$7.99", "lifetimePrice": "$249",
+					"annualPeriodLabel": "Per Year", "monthlyPeriodLabel": "Per Month", "lifetimePeriodLabel": "One-Time",
+					"originalAnnualPrice": "", "originalMonthlyPrice": "", "originalLifetimePrice": "",
+					"ctaText": "Buy Now",
+					"freemiusAnnualPricingId": "", "freemiusMonthlyPricingId": "", "freemiusLifetimePricingId": "",
+					"freemiusLicenses": 5,
+					"features": [ "License for 5 sites", "1 year of free updates", "1 year of support", "All Pro features", "Priority support" ]
+				},
+				{
+					"id": "plan-3", "name": "Agency", "description": "",
+					"badge": "", "badgeColor": "#0070f3", "isFeatured": false,
+					"annualPrice": "$189.99", "monthlyPrice": "$19.99", "lifetimePrice": "$499",
+					"annualPeriodLabel": "Per Year", "monthlyPeriodLabel": "Per Month", "lifetimePeriodLabel": "One-Time",
+					"originalAnnualPrice": "", "originalMonthlyPrice": "", "originalLifetimePrice": "",
+					"ctaText": "Buy Now",
+					"freemiusAnnualPricingId": "", "freemiusMonthlyPricingId": "", "freemiusLifetimePricingId": "",
+					"freemiusLicenses": 25,
+					"features": [ "Unlimited sites", "1 year of free updates", "1 year of support", "All Pro features", "Priority support" ]
+				}
+			]
+		},
+
+		"solidBgColor":          { "type": "string",  "default": "#fafafa" },
+		"paddingTop":            { "type": "number",  "default": 96 },
+		"paddingBottom":         { "type": "number",  "default": 96 },
+		"paddingLeft":           { "type": "number",  "default": 24 },
+		"paddingRight":          { "type": "number",  "default": 24 },
+
+		"cardBgColor":           { "type": "string",  "default": "#ffffff" },
+		"featuredCardBgColor":   { "type": "string",  "default": "#171717" },
+		"featuredCardTextColor": { "type": "string",  "default": "#ffffff" },
+		"ctaBgColor":            { "type": "string",  "default": "#171717" },
+		"ctaTextColor":          { "type": "string",  "default": "#ffffff" },
+		"featuredCtaBgColor":    { "type": "string",  "default": "#ffffff" },
+		"featuredCtaTextColor":  { "type": "string",  "default": "#171717" },
+		"toggleActiveBgColor":   { "type": "string",  "default": "#171717" },
+		"toggleActiveTextColor": { "type": "string",  "default": "#ffffff" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style-index.css"
+}

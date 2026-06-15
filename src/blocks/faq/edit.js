@@ -1,0 +1,378 @@
+import { useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import {
+	useBlockProps,
+	RichText,
+	InspectorControls,
+} from '@wordpress/block-editor';
+import {
+	PanelBody,
+	ToggleControl,
+	SelectControl,
+	RangeControl,
+	ColorPalette,
+	BaseControl,
+	Button,
+	TextControl,
+} from '@wordpress/components';
+
+import { buildSectionStyle, deriveGroups, SHADOW_MAP } from './utils';
+
+export default function Edit( { attributes, setAttributes } ) {
+	const {
+		sectionId,
+		sectionTitleShow, sectionTitle, sectionTitleColor,
+		sectionDescShow, sectionDesc, sectionDescColor,
+		sectionBgColor,
+		paddingTop, paddingBottom, paddingLeft, paddingRight,
+		contentMaxWidth,
+		showTabs, showAllTab, allTabLabel, tabActiveColor,
+		allowMultiple,
+		itemGap, cardBgColor, cardBorderRadius, cardShadowLevel,
+		activeQuestionColor,
+		items,
+	} = attributes;
+
+	const [ activeTab, setActiveTab ] = useState( 'all' );
+
+	const groups = deriveGroups( items );
+
+	const visibleItems = ( ! showTabs || activeTab === 'all' )
+		? items
+		: items.filter( ( item ) => ( item.group || 'General' ).trim() === activeTab );
+
+	function updateItem( index, key, value ) {
+		setAttributes( {
+			items: items.map( ( item, i ) =>
+				i === index ? { ...item, [ key ]: value } : item
+			),
+		} );
+	}
+
+	function addItem() {
+		const lastGroup = items.length ? ( items[ items.length - 1 ].group || 'General' ) : 'General';
+		setAttributes( {
+			items: [
+				...items,
+				{
+					id: `faq-${ Date.now() }`,
+					group: lastGroup,
+					question: 'New question?',
+					answer: 'Answer text goes here.',
+				},
+			],
+		} );
+	}
+
+	function removeItem( index ) {
+		setAttributes( { items: items.filter( ( _, i ) => i !== index ) } );
+	}
+
+	const blockProps = useBlockProps( {
+		className: 'lpb-faq',
+		style: buildSectionStyle( attributes ),
+	} );
+
+	return (
+		<>
+			{ /* ── Main settings ── */ }
+			<InspectorControls>
+				<PanelBody title={ __( 'Navigation', 'landing-page-blocks' ) } initialOpen={ false }>
+					<TextControl
+						label={ __( 'Section ID', 'landing-page-blocks' ) }
+						help={ __( 'Used for anchor links, e.g. #features. Lowercase letters, numbers, hyphens only.', 'landing-page-blocks' ) }
+						value={ sectionId }
+						onChange={ ( val ) => setAttributes( { sectionId: val.replace( /[^a-z0-9-]/g, '' ) } ) }
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+				<PanelBody title={ __( 'Section Header', 'landing-page-blocks' ) } initialOpen={ true }>
+					<ToggleControl
+						label={ __( 'Show section title', 'landing-page-blocks' ) }
+						checked={ sectionTitleShow }
+						onChange={ ( val ) => setAttributes( { sectionTitleShow: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __( 'Show section description', 'landing-page-blocks' ) }
+						checked={ sectionDescShow }
+						onChange={ ( val ) => setAttributes( { sectionDescShow: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					<BaseControl label={ __( 'Section background', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+						<ColorPalette
+							value={ sectionBgColor }
+							onChange={ ( val ) => setAttributes( { sectionBgColor: val || '#fafafa' } ) }
+						/>
+					</BaseControl>
+					<RangeControl
+						label={ __( 'Content max-width (px)', 'landing-page-blocks' ) }
+						value={ contentMaxWidth }
+						onChange={ ( val ) => setAttributes( { contentMaxWidth: val } ) }
+						min={ 480 } max={ 1200 }
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+
+				<PanelBody title={ __( 'Tab Groups', 'landing-page-blocks' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Show tab row', 'landing-page-blocks' ) }
+						checked={ showTabs }
+						onChange={ ( val ) => setAttributes( { showTabs: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					{ showTabs && (
+						<>
+							<ToggleControl
+								label={ __( 'Show "All" tab', 'landing-page-blocks' ) }
+								checked={ showAllTab }
+								onChange={ ( val ) => setAttributes( { showAllTab: val } ) }
+								__nextHasNoMarginBottom
+							/>
+							{ showAllTab && (
+								<TextControl
+									label={ __( '"All" tab label', 'landing-page-blocks' ) }
+									value={ allTabLabel }
+									onChange={ ( val ) => setAttributes( { allTabLabel: val } ) }
+									__nextHasNoMarginBottom
+								/>
+							) }
+						</>
+					) }
+				</PanelBody>
+
+				<PanelBody title={ __( 'FAQ Items', 'landing-page-blocks' ) } initialOpen={ false }>
+					{ items.map( ( item, index ) => (
+						<PanelBody
+							key={ item.id || index }
+							title={ `${ __( 'Item', 'landing-page-blocks' ) } ${ index + 1 }${ item.question ? ` — ${ item.question.replace( /<[^>]+>/g, '' ).slice( 0, 30 ) }` : '' }` }
+							initialOpen={ false }
+						>
+							<TextControl
+								label={ __( 'Group', 'landing-page-blocks' ) }
+								value={ item.group || '' }
+								onChange={ ( val ) => updateItem( index, 'group', val ) }
+								placeholder="General"
+								help={ __( 'Matches the tab label exactly (case-sensitive).', 'landing-page-blocks' ) }
+								__nextHasNoMarginBottom
+							/>
+							{ items.length > 1 && (
+								<Button
+									variant="link"
+									isDestructive
+									onClick={ () => removeItem( index ) }
+									style={ { marginTop: '8px' } }
+								>
+									{ __( '✕ Remove item', 'landing-page-blocks' ) }
+								</Button>
+							) }
+						</PanelBody>
+					) ) }
+
+					{ items.length < 50 && (
+						<Button
+							variant="secondary"
+							onClick={ addItem }
+							style={ { marginTop: '8px', width: '100%', justifyContent: 'center' } }
+							__next40pxDefaultSize
+						>
+							{ __( '+ Add item', 'landing-page-blocks' ) }
+						</Button>
+					) }
+				</PanelBody>
+
+				<PanelBody title={ __( 'Accordion', 'landing-page-blocks' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Allow multiple open at once', 'landing-page-blocks' ) }
+						checked={ allowMultiple }
+						onChange={ ( val ) => setAttributes( { allowMultiple: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					<RangeControl
+						label={ __( 'Gap between items (px)', 'landing-page-blocks' ) }
+						value={ itemGap }
+						onChange={ ( val ) => setAttributes( { itemGap: val } ) }
+						min={ 0 } max={ 32 }
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+			</InspectorControls>
+
+			{ /* ── Styles panel ── */ }
+			<InspectorControls group="styles">
+				{ sectionTitleShow && (
+					<PanelBody title={ __( 'Section Title', 'landing-page-blocks' ) } initialOpen={ true }>
+						<BaseControl label={ __( 'Title colour', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+							<ColorPalette
+								value={ sectionTitleColor }
+								onChange={ ( val ) => setAttributes( { sectionTitleColor: val || '#171717' } ) }
+							/>
+						</BaseControl>
+						{ sectionDescShow && (
+							<BaseControl label={ __( 'Description colour', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+								<ColorPalette
+									value={ sectionDescColor }
+									onChange={ ( val ) => setAttributes( { sectionDescColor: val || '#4d4d4d' } ) }
+								/>
+							</BaseControl>
+						) }
+					</PanelBody>
+				) }
+
+				{ showTabs && (
+					<PanelBody title={ __( 'Tab Style', 'landing-page-blocks' ) } initialOpen={ true }>
+						<BaseControl label={ __( 'Active tab colour', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+							<ColorPalette
+								value={ tabActiveColor }
+								onChange={ ( val ) => setAttributes( { tabActiveColor: val || '#171717' } ) }
+							/>
+						</BaseControl>
+					</PanelBody>
+				) }
+
+				<PanelBody title={ __( 'Card Style', 'landing-page-blocks' ) } initialOpen={ true }>
+					<BaseControl label={ __( 'Background', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+						<ColorPalette
+							value={ cardBgColor }
+							onChange={ ( val ) => setAttributes( { cardBgColor: val || '#ffffff' } ) }
+						/>
+					</BaseControl>
+					<RangeControl
+						label={ __( 'Border radius (px)', 'landing-page-blocks' ) }
+						value={ cardBorderRadius }
+						onChange={ ( val ) => setAttributes( { cardBorderRadius: val } ) }
+						min={ 0 } max={ 32 }
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
+						label={ __( 'Shadow / border', 'landing-page-blocks' ) }
+						value={ cardShadowLevel }
+						options={ [
+							{ label: __( 'None',        'landing-page-blocks' ), value: 'none' },
+							{ label: __( 'Border only', 'landing-page-blocks' ), value: 'subtle' },
+							{ label: __( 'Medium',      'landing-page-blocks' ), value: 'medium' },
+							{ label: __( 'Large',       'landing-page-blocks' ), value: 'large' },
+						] }
+						onChange={ ( val ) => setAttributes( { cardShadowLevel: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					<BaseControl label={ __( 'Open item question colour', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+						<ColorPalette
+							value={ activeQuestionColor }
+							onChange={ ( val ) => setAttributes( { activeQuestionColor: val || '#171717' } ) }
+						/>
+					</BaseControl>
+				</PanelBody>
+
+				<PanelBody title={ __( 'Section Padding', 'landing-page-blocks' ) } initialOpen={ false }>
+					<RangeControl label={ __( 'Top (px)',    'landing-page-blocks' ) } value={ paddingTop }    onChange={ ( val ) => setAttributes( { paddingTop: val } ) }    min={ 0 } max={ 300 } __nextHasNoMarginBottom />
+					<RangeControl label={ __( 'Bottom (px)', 'landing-page-blocks' ) } value={ paddingBottom } onChange={ ( val ) => setAttributes( { paddingBottom: val } ) } min={ 0 } max={ 300 } __nextHasNoMarginBottom />
+					<RangeControl label={ __( 'Left (px)',   'landing-page-blocks' ) } value={ paddingLeft }   onChange={ ( val ) => setAttributes( { paddingLeft: val } ) }   min={ 0 } max={ 150 } __nextHasNoMarginBottom />
+					<RangeControl label={ __( 'Right (px)',  'landing-page-blocks' ) } value={ paddingRight }  onChange={ ( val ) => setAttributes( { paddingRight: val } ) }  min={ 0 } max={ 150 } __nextHasNoMarginBottom />
+				</PanelBody>
+			</InspectorControls>
+
+			{ /* ── Block canvas ── */ }
+			<section { ...blockProps }>
+				<div className="lpb-faq__inner">
+
+					{ sectionTitleShow && (
+						<div className="lpb-faq__header">
+							<RichText
+								tagName="h2"
+								className="lpb-faq__heading"
+								value={ sectionTitle }
+								onChange={ ( val ) => setAttributes( { sectionTitle: val } ) }
+								allowedFormats={ [] }
+								placeholder={ __( 'Frequently Asked Questions.', 'landing-page-blocks' ) }
+								style={ { color: sectionTitleColor } }
+							/>
+							{ sectionDescShow && (
+								<RichText
+									tagName="p"
+									className="lpb-faq__section-desc"
+									value={ sectionDesc }
+									onChange={ ( val ) => setAttributes( { sectionDesc: val } ) }
+									allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] }
+									placeholder={ __( 'Section description…', 'landing-page-blocks' ) }
+									style={ { color: sectionDescColor } }
+								/>
+							) }
+						</div>
+					) }
+
+					{ showTabs && groups.length > 0 && (
+						<div className="lpb-faq__tabs" role="tablist">
+							{ showAllTab && (
+								<button
+									type="button"
+									role="tab"
+									className={ `lpb-faq__tab${ activeTab === 'all' ? ' is-active' : '' }` }
+									aria-selected={ activeTab === 'all' }
+									onClick={ () => setActiveTab( 'all' ) }
+								>
+									{ allTabLabel || __( 'All', 'landing-page-blocks' ) }
+								</button>
+							) }
+							{ groups.map( ( group ) => (
+								<button
+									key={ group }
+									type="button"
+									role="tab"
+									className={ `lpb-faq__tab${ activeTab === group ? ' is-active' : '' }` }
+									aria-selected={ activeTab === group }
+									onClick={ () => setActiveTab( group ) }
+								>
+									{ group }
+								</button>
+							) ) }
+						</div>
+					) }
+
+					<div className="lpb-faq__list">
+						{ visibleItems.map( ( item, visibleIndex ) => {
+							const realIndex = items.indexOf( item );
+							return (
+								<div
+									key={ item.id || realIndex }
+									className="lpb-faq__item lpb-faq__item--editor-open"
+								>
+									<div className="lpb-faq__question">
+										<RichText
+											tagName="span"
+											className="lpb-faq__question-text"
+											value={ item.question }
+											onChange={ ( val ) => updateItem( realIndex, 'question', val ) }
+											allowedFormats={ [] }
+											placeholder={ __( 'Question?', 'landing-page-blocks' ) }
+										/>
+										<span className="lpb-faq__chevron lpb-faq__chevron--open" aria-hidden="true"></span>
+									</div>
+									<div className="lpb-faq__answer-body">
+										{ showTabs && groups.length > 1 && (
+											<span className="lpb-faq__group-badge">{ item.group || 'General' }</span>
+										) }
+										<RichText
+											tagName="p"
+											value={ item.answer }
+											onChange={ ( val ) => updateItem( realIndex, 'answer', val ) }
+											allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] }
+											placeholder={ __( 'Answer text…', 'landing-page-blocks' ) }
+										/>
+									</div>
+								</div>
+							);
+						} ) }
+
+						{ visibleItems.length === 0 && (
+							<p className="lpb-faq__empty-notice">
+								{ __( 'No items in this group. Add items and assign them to this group in the sidebar.', 'landing-page-blocks' ) }
+							</p>
+						) }
+					</div>
+
+				</div>
+			</section>
+		</>
+	);
+}

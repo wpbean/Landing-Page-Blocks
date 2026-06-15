@@ -1,0 +1,208 @@
+// Benefit Cards — Vercel design system
+// Dashed-border feature cards with horizontal or vertical icon layout.
+
+.lpb-benefit-cards {
+	// ── CSS custom property defaults (overridden by inline style from JS) ──────
+	--lbc-bg:           #fafafa;
+	--lbc-pt:           64px;
+	--lbc-pb:           64px;
+	--lbc-pl:           24px;
+	--lbc-pr:           24px;
+	--lbc-cols:         3;
+	--lbc-col-gap:      24px;
+	--lbc-row-gap:      24px;
+	--lbc-card-bg:      #ffffff;
+	--lbc-card-radius:  12px;
+	--lbc-card-pt:      32px;
+	--lbc-card-pb:      32px;
+	--lbc-card-pl:      24px;
+	--lbc-card-pr:      24px;
+	--lbc-border-style: none;
+	--lbc-border-width: 2px;
+	--lbc-card-shadow:  0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a;
+	--lbc-icon-size-v:  64px;
+	--lbc-icon-size-h:  64px;
+	--lbc-icon-radius:  12px;
+	--lbc-icon-bg:      transparent;
+	--lbc-title-size:   18px;
+	--lbc-title-color:  #171717;
+	--lbc-desc-size:    15px;
+	--lbc-desc-color:   #4d4d4d;
+	--lbc-link-color:   #171717;
+	--lbc-link-size:    14px;
+	// Per-card (set inline on each card element):
+	--lbc-item-border-color: #ebebeb;
+	--lbc-item-bg:           ;
+
+	// ── Base ─────────────────────────────────────────────────────────────────────
+	background-color: var(--lbc-bg);
+	padding: var(--lbc-pt) var(--lbc-pr) var(--lbc-pb) var(--lbc-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Inner container ───────────────────────────────────────────────────────────
+	&__inner {
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin-inline: auto;
+	}
+
+	// ── Grid ──────────────────────────────────────────────────────────────────────
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(var(--lbc-cols), 1fr);
+		column-gap: var(--lbc-col-gap);
+		row-gap: var(--lbc-row-gap);
+
+		@media (max-width: 599px) {
+			grid-template-columns: 1fr;
+		}
+
+		@media (min-width: 600px) and (max-width: 959px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	// ── Card — shared chrome ──────────────────────────────────────────────────────
+	&__card {
+		background-color: var(--lbc-item-bg, var(--lbc-card-bg));
+		border-radius: var(--lbc-card-radius);
+		padding: var(--lbc-card-pt) var(--lbc-card-pr) var(--lbc-card-pb) var(--lbc-card-pl);
+		border: var(--lbc-border-width) var(--lbc-border-style) var(--lbc-item-border-color);
+		box-shadow: var(--lbc-card-shadow);
+	}
+
+	// ── Column span ───────────────────────────────────────────────────────────────
+	&__card--span-2 {
+		grid-column: span 2;
+
+		@media (max-width: 599px) {
+			grid-column: span 1;
+		}
+	}
+
+	// ── Vertical layout (icon centred top, text centred below) ────────────────────
+	&__card--vertical {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 16px;
+	}
+
+	// ── Horizontal layout (icon left, text right) ─────────────────────────────────
+	&__card--horizontal {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		text-align: left;
+		gap: 20px;
+	}
+
+	// ── Icon wrapper ──────────────────────────────────────────────────────────────
+	&__icon-wrap {
+		flex-shrink: 0;
+		border-radius: var(--lbc-icon-radius);
+		background-color: var(--lbc-icon-bg);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	&__card--vertical &__icon-wrap {
+		width: var(--lbc-icon-size-v);
+		height: var(--lbc-icon-size-v);
+	}
+
+	&__card--horizontal &__icon-wrap {
+		width: var(--lbc-icon-size-h);
+		height: var(--lbc-icon-size-h);
+	}
+
+	&__icon-img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+		border-radius: var(--lbc-icon-radius);
+	}
+
+	&__icon-emoji {
+		font-size: 55%;
+		line-height: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		user-select: none;
+	}
+
+	// ── Text content ──────────────────────────────────────────────────────────────
+	&__content {
+		flex: 1;
+		min-width: 0;
+	}
+
+	// display-sm equivalent: weight 600, negative tracking
+	&__title {
+		font-size: var(--lbc-title-size);
+		font-weight: 600;
+		line-height: 1.4;
+		letter-spacing: -0.4px;
+		color: var(--lbc-title-color);
+		margin: 0 0 8px;
+	}
+
+	// body-md: 15px / 400
+	&__desc {
+		font-size: var(--lbc-desc-size);
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--lbc-desc-color);
+		margin: 0;
+
+		a {
+			color: #0070f3;
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+	}
+
+	// ── Text button — body-sm-strong weight, ink color, arrow CTA ────────────────
+	// Not a traditional button — no chrome. Slightly stronger than description text.
+	&__card-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin-top: 12px;
+		font-size: var(--lbc-link-size);
+		font-weight: 500; // body-sm-strong — heavier than description (400)
+		line-height: 20px;
+		letter-spacing: -0.28px; // body-sm tracking from design system
+		color: var(--lbc-link-color);
+		text-decoration: none;
+		background: none;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+
+		.lpb-btn-arrow {
+			flex-shrink: 0;
+			transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+			will-change: transform;
+		}
+
+		&:hover,
+		&:focus,
+		&:focus-visible {
+			color: var(--lbc-link-color);
+			background: none;
+			text-decoration: none;
+			outline: none;
+
+			.lpb-btn-arrow {
+				transform: translateX(4px);
+			}
+		}
+	}
+}

@@ -1,0 +1,183 @@
+// Logo Strip — Vercel design system
+// Layout: optional heading → flex-wrap grid of logos at consistent height.
+
+.lpb-logo-strip {
+	// ── CSS custom property defaults ──────────────────────────────────────────
+	--ll-bg:           #ffffff;
+	--ll-pt:           48px;
+	--ll-pb:           48px;
+	--ll-pl:           32px;
+	--ll-pr:           32px;
+	--ll-logo-h:       32px;
+	--ll-col-gap:      48px;
+	--ll-row-gap:      32px;
+	--ll-justify:      center;
+	--ll-logo-opacity: 1;
+
+	// ── Base ─────────────────────────────────────────────────────────────────
+	background-color: var(--ll-bg);
+	padding: var(--ll-pt) var(--ll-pr) var(--ll-pb) var(--ll-pl);
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Inner container ───────────────────────────────────────────────────────
+	&__inner {
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin-inline: auto;
+	}
+
+	// ── Optional section header ───────────────────────────────────────────────
+	&__header {
+		text-align: center;
+		margin-bottom: 40px;
+	}
+
+	// display-lg: 32px / 600 / -1.28px
+	&__heading {
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 40px;
+		letter-spacing: -1.28px;
+		color: #171717;
+		margin: 0 0 16px;
+	}
+
+	// body-lg: 18px / 400
+	&__section-desc {
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 28px;
+		color: #4d4d4d;
+		margin: 0 auto;
+		max-width: 640px;
+	}
+
+	// ── Logo grid ─────────────────────────────────────────────────────────────
+	&__grid {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: var(--ll-justify);
+		gap: var(--ll-row-gap) var(--ll-col-gap);
+	}
+
+	// ── Individual logo item ──────────────────────────────────────────────────
+	&__item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+
+		// Link variant — no underline
+		&--link {
+			text-decoration: none;
+			transition: opacity 0.15s ease;
+
+			&:hover {
+				opacity: 0.7;
+			}
+		}
+	}
+
+	// ── Logo image ────────────────────────────────────────────────────────────
+	&__logo {
+		display: block;
+		height: var(--ll-logo-h);
+		width: auto;
+		max-width: 180px;
+		object-fit: contain;
+		opacity: var(--ll-logo-opacity);
+		transition: opacity 0.15s ease, filter 0.15s ease;
+	}
+
+	// Greyscale modifier — matches DESIGN.md "monochrome" logos
+	&.has-grayscale .lpb-logo-strip__logo {
+		filter: grayscale(100%);
+
+		&:hover {
+			filter: none;
+		}
+	}
+
+	// ── Editor: inline upload button (has image) ──────────────────────────────
+	&__img-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: none;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		border-radius: 4px;
+		outline-offset: 4px;
+		transition: opacity 0.15s ease;
+
+		&:hover {
+			opacity: 0.75;
+		}
+	}
+
+	// ── Editor: placeholder button (no image yet) ─────────────────────────────
+	&__placeholder-btn {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		width: 120px;
+		height: var(--ll-logo-h);
+		min-height: 40px;
+		background-color: #fafafa;
+		border: 1.5px dashed #a1a1a1;
+		border-radius: 6px;
+		cursor: pointer;
+		color: #888888;
+		font-size: 11px;
+		font-weight: 500;
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		line-height: 1;
+		padding: 0 12px;
+		transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+		white-space: nowrap;
+
+		&:hover {
+			border-color: #171717;
+			color: #171717;
+			background-color: #f5f5f5;
+		}
+	}
+
+	// ── Editor: "add logo" inline button ─────────────────────────────────────
+	&__add-item-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		background-color: #fafafa;
+		border: 1.5px dashed #ebebeb;
+		border-radius: 6px;
+		cursor: pointer;
+		color: #a1a1a1;
+		transition: border-color 0.15s ease, color 0.15s ease;
+
+		&:hover {
+			border-color: #171717;
+			color: #171717;
+		}
+	}
+
+	// ── Responsive ───────────────────────────────────────────────────────────
+	@media (max-width: 599px) {
+		--ll-col-gap: 24px;
+		--ll-row-gap: 20px;
+
+		&__logo {
+			max-width: 120px;
+		}
+
+		&__placeholder-btn {
+			width: 90px;
+		}
+	}
+}

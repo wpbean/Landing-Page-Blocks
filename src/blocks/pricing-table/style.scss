@@ -1,0 +1,349 @@
+.lpb-pricing {
+	position: relative;
+	text-align: center;
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+
+	&__header {
+		max-width: 720px;
+		margin: 0 auto 48px;
+	}
+
+	&__eyebrow {
+		display: inline-block;
+		font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+		font-size: 12px;
+		color: #888;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		margin-bottom: 12px;
+	}
+
+	&__heading {
+		font-size: 32px;
+		font-weight: 600;
+		letter-spacing: -1.28px;
+		line-height: 40px;
+		color: #171717;
+		margin: 0 0 16px;
+	}
+
+	&__description {
+		font-size: 18px;
+		color: #4d4d4d;
+		line-height: 28px;
+		margin: 0 auto;
+		max-width: 580px;
+	}
+
+	/* ── Social proof ───────────────────────────────────────────────── */
+
+	&__social-proof {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		row-gap: 16px;
+		margin-bottom: 40px;
+	}
+
+	&__sp-divider {
+		display: block;
+		width: 1px;
+		height: 36px;
+		background: #ebebeb;
+		flex-shrink: 0;
+	}
+
+	&__sp-item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 0 24px;
+	}
+
+	&__sp-icon {
+		font-size: 22px;
+		line-height: 1;
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
+	&__sp-icon-img {
+		height: 28px;
+		width: auto;
+		max-width: 80px;
+		object-fit: contain;
+		display: block;
+	}
+
+	&__sp-content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2px;
+		text-align: left;
+	}
+
+	&__sp-count {
+		font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.2px;
+	}
+
+	&__sp-label {
+		font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+		font-size: 12px;
+		font-weight: 400;
+		line-height: 16px;
+		color: #888888;
+		white-space: nowrap;
+	}
+
+	/* ── Billing toggle ─────────────────────────────────────────────── */
+
+	&__toggle {
+		display: inline-flex;
+		align-items: center;
+		background: #fff;
+		border: 1px solid #ebebeb;
+		border-radius: 100px;
+		padding: 4px;
+		margin-bottom: 48px;
+		box-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a;
+	}
+
+	&__toggle-btn {
+		padding: 8px 20px;
+		border: none;
+		background: transparent;
+		border-radius: 100px;
+		font-size: 14px;
+		font-weight: 500;
+		font-family: inherit;
+		color: #4d4d4d;
+		cursor: pointer;
+		transition: background 0.15s, color 0.15s;
+		line-height: 20px;
+
+		&.is-active {
+			background: #171717;
+			color: #fff;
+		}
+
+		&:hover:not(.is-active) {
+			background: #f5f5f5;
+			color: #171717;
+		}
+	}
+
+	/* ── Plans grid ─────────────────────────────────────────────────── */
+
+	&__grid {
+		display: grid;
+		gap: 24px;
+		max-width: var(--lpb-container-max-width, 1200px);
+		margin: 0 auto;
+
+		&--1 {
+			grid-template-columns: 1fr;
+			max-width: 380px;
+		}
+
+		&--2 {
+			grid-template-columns: repeat(2, 1fr);
+			max-width: 760px;
+		}
+
+		&--3 {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		&--4 {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		@media (max-width: 959px) {
+			&--3,
+			&--4 {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+
+		@media (max-width: 599px) {
+			&--2,
+			&--3,
+			&--4 {
+				grid-template-columns: 1fr;
+			}
+		}
+	}
+
+	/* ── Card ───────────────────────────────────────────────────────── */
+
+	&__card {
+		position: relative;
+		background: #fff;
+		border-radius: 12px;
+		padding: 32px;
+		text-align: left;
+		box-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a;
+		display: flex;
+		flex-direction: column;
+
+		&--featured {
+			background: #171717;
+			color: #fff;
+		}
+	}
+
+	&__badge {
+		position: absolute;
+		top: -12px;
+		left: 50%;
+		transform: translateX(-50%);
+		background: #0070f3;
+		color: #fff;
+		font-size: 11px;
+		font-weight: 600;
+		padding: 4px 14px;
+		border-radius: 100px;
+		white-space: nowrap;
+	}
+
+	&__plan-name {
+		font-size: 20px;
+		font-weight: 600;
+		letter-spacing: -0.6px;
+		color: inherit;
+		margin-bottom: 4px;
+		line-height: 28px;
+	}
+
+	&__plan-desc {
+		font-size: 14px;
+		color: #888;
+		margin-bottom: 16px;
+		line-height: 20px;
+
+		.lpb-pricing__card--featured & {
+			color: rgba(255, 255, 255, 0.6);
+		}
+	}
+
+	&__price-block {
+		margin-bottom: 24px;
+	}
+
+	&__original-price {
+		font-size: 14px;
+		color: #888;
+		text-decoration: line-through;
+		line-height: 20px;
+
+		.lpb-pricing__card--featured & {
+			color: rgba(255, 255, 255, 0.5);
+		}
+	}
+
+	&__price {
+		font-size: 40px;
+		font-weight: 600;
+		letter-spacing: -2px;
+		line-height: 1.1;
+		color: inherit;
+		margin: 4px 0;
+	}
+
+	&__period {
+		font-size: 13px;
+		color: #888;
+		line-height: 20px;
+
+		.lpb-pricing__card--featured & {
+			color: rgba(255, 255, 255, 0.6);
+		}
+	}
+
+	&__cta {
+		display: block;
+		width: 100%;
+		padding: 11px 16px;
+		background: #171717;
+		color: #fff;
+		border: none;
+		border-radius: 8px;
+		font-size: 15px;
+		font-weight: 500;
+		font-family: inherit;
+		cursor: pointer;
+		text-align: center;
+		text-decoration: none;
+		margin-bottom: 24px;
+		line-height: 24px;
+		transition: opacity 0.15s;
+		box-sizing: border-box;
+
+		&:hover {
+			opacity: 0.85;
+		}
+	}
+
+	/* ── Features list ──────────────────────────────────────────────── */
+
+	&__features {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		flex: 1;
+		border-top: 1px solid #ebebeb;
+
+		.lpb-pricing__card--featured & {
+			border-top-color: rgba(255, 255, 255, 0.12);
+		}
+	}
+
+	&__feature {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		font-size: 14px;
+		line-height: 20px;
+		color: inherit;
+		padding: 8px 0;
+		border-bottom: 1px solid #ebebeb;
+
+		.lpb-pricing__card--featured & {
+			border-bottom-color: rgba(255, 255, 255, 0.12);
+		}
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	&__feature-icon {
+		flex-shrink: 0;
+		width: 16px;
+		height: 16px;
+		margin-top: 2px;
+		color: #0070f3;
+
+		.lpb-pricing__card--featured & {
+			color: rgba(255, 255, 255, 0.75);
+		}
+	}
+
+	@media (max-width: 599px) {
+		&__sp-item {
+			padding: 0 16px;
+		}
+
+		&__sp-divider {
+			width: 48px;
+			height: 1px;
+		}
+	}
+}

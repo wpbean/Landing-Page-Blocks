@@ -1,0 +1,99 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lpb/feature-grid",
+	"version": "0.1.0",
+	"title": "Feature Grid",
+	"category": "landing-page-blocks-wpbean",
+	"description": "2-up or 3-up feature card grid — icon, title, and description. Styled to the Vercel design system.",
+	"keywords": [ "features", "grid", "cards", "benefits", "landing" ],
+	"textdomain": "landing-page-blocks",
+	"attributes": {
+		"sectionId": { "type": "string", "default": "" },
+		"sectionTitleShow":  { "type": "boolean", "default": false },
+		"sectionTitle":      { "type": "string",  "default": "Why choose us." },
+		"sectionTitleColor": { "type": "string",  "default": "#171717" },
+		"sectionDescShow":   { "type": "boolean", "default": false },
+		"sectionDesc":       { "type": "string",  "default": "Everything you need to build a better product." },
+		"sectionDescColor":  { "type": "string",  "default": "#4d4d4d" },
+
+		"sectionBgColor": { "type": "string", "default": "#fafafa" },
+		"paddingTop":     { "type": "number", "default": 64 },
+		"paddingBottom":  { "type": "number", "default": 64 },
+		"paddingLeft":    { "type": "number", "default": 24 },
+		"paddingRight":   { "type": "number", "default": 24 },
+
+		"columns":   { "type": "number", "default": 2 },
+		"columnGap": { "type": "number", "default": 24 },
+		"rowGap":    { "type": "number", "default": 24 },
+
+		"cardBgColor":      { "type": "string", "default": "#ffffff" },
+		"cardBorderRadius": { "type": "number", "default": 12 },
+		"cardPaddingTop":   { "type": "number", "default": 24 },
+		"cardPaddingBottom":{ "type": "number", "default": 24 },
+		"cardPaddingLeft":  { "type": "number", "default": 24 },
+		"cardPaddingRight": { "type": "number", "default": 24 },
+		"cardShadowLevel":  { "type": "string", "default": "subtle" },
+
+		"iconSize":         { "type": "number", "default": 56 },
+		"iconBorderRadius": { "type": "number", "default": 8 },
+		"iconFontSize":     { "type": "number", "default": 28 },
+
+		"items": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": [
+				{
+					"id": "fg-1",
+					"iconType": "emoji",
+					"icon": "🖼️",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconBgColor": "#f3e8ff",
+					"iconColor": "#7928ca",
+					"title": "Detailed Product Display",
+					"description": "A product gallery slider contains multiple product images and videos that display your products in detail. As a result, shop visitors are impressed and buy products without any doubt."
+				},
+				{
+					"id": "fg-2",
+					"iconType": "emoji",
+					"icon": "🛍️",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconBgColor": "#f3e8ff",
+					"iconColor": "#7928ca",
+					"title": "Better Shopping Experience",
+					"description": "An additional gallery slider interacts like a salesman who shows you every part and side of a product thoroughly and impresses customers. Consequently."
+				},
+				{
+					"id": "fg-3",
+					"iconType": "emoji",
+					"icon": "✨",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconBgColor": "#f3e8ff",
+					"iconColor": "#7928ca",
+					"title": "Visually More Appealing",
+					"description": "When you transform a typical WooCommerce gallery into a gallery slider, product images and videos remain well organized and compacted in a single-row thumbnail gallery slider."
+				},
+				{
+					"id": "fg-4",
+					"iconType": "emoji",
+					"icon": "🚀",
+					"iconImageUrl": "",
+					"iconImageId": 0,
+					"iconBgColor": "#f3e8ff",
+					"iconColor": "#7928ca",
+					"title": "Highly Sales Boosting",
+					"description": "A well-designed WooCommerce gallery slider interacts well with customers, connects them, and converts them. Finally, a beautiful gallery slider boosts sales."
+				}
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

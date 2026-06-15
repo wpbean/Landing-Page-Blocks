@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lpb/section-heading",
+	"version": "0.1.0",
+	"title": "Section Heading",
+	"category": "landing-page-blocks-wpbean",
+	"description": "Standalone heading + optional description block with eyebrow label, heading level selector, and full typography / spacing controls. Styled to the Vercel design system.",
+	"keywords": [ "heading", "title", "subtitle", "section", "text", "description" ],
+	"textdomain": "landing-page-blocks",
+	"attributes": {
+		"sectionId": { "type": "string", "default": "" },
+		"eyebrowShow":  { "type": "boolean", "default": false },
+		"eyebrow":      { "type": "string",  "default": "New announcement" },
+		"eyebrowColor": { "type": "string",  "default": "#888888" },
+		"eyebrowMono":  { "type": "boolean", "default": true },
+
+		"headingLevel":         { "type": "string", "default": "h2" },
+		"heading":              { "type": "string", "default": "Everything you need to build faster." },
+		"headingColor":         { "type": "string", "default": "#171717" },
+		"headingFontSize":      { "type": "number", "default": 32 },
+		"headingLetterSpacing": { "type": "number", "default": -1.28 },
+		"headingLineHeight":    { "type": "number", "default": 1.25 },
+		"headingWeight":        { "type": "number", "default": 600 },
+
+		"descriptionShow":     { "type": "boolean", "default": true },
+		"description":         { "type": "string",  "default": "A powerful block suite for building beautiful landing pages — no code required." },
+		"descriptionColor":    { "type": "string",  "default": "#4d4d4d" },
+		"descriptionFontSize": { "type": "number",  "default": 18 },
+		"descriptionMaxWidth": { "type": "number",  "default": 640 },
+
+		"longContentShow":     { "type": "boolean", "default": false },
+		"longContent":         { "type": "string",  "default": "" },
+		"longContentColor":    { "type": "string",  "default": "#4d4d4d" },
+		"longContentFontSize": { "type": "number",  "default": 16 },
+		"longContentMaxWidth": { "type": "number",  "default": 720 },
+
+		"textAlign":       { "type": "string", "default": "center" },
+		"contentMaxWidth": { "type": "number", "default": 800 },
+
+		"sectionBgColor": { "type": "string", "default": "#ffffff" },
+		"paddingTop":     { "type": "number", "default": 64 },
+		"paddingBottom":  { "type": "number", "default": 64 },
+		"paddingLeft":    { "type": "number", "default": 24 },
+		"paddingRight":   { "type": "number", "default": 24 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

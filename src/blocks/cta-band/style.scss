@@ -1,0 +1,310 @@
+// CTA Band — Vercel design system
+// Centered headline + description + CTA buttons.
+// Default: feature-mesh-band style (multi-colour atmospheric gradient backdrop).
+// Supports two layout modes: fullwidth (edge-to-edge) and container (card within page).
+
+.lpb-cta-band {
+	// ── CSS custom property defaults ──────────────────────────────────────
+	--lcb-pt:           96px;
+	--lcb-pb:           96px;
+	--lcb-pl:           24px;
+	--lcb-pr:           24px;
+	--lcb-max-w:        720px;
+	--lcb-text-align:   center;
+	--lcb-radius:       16px;
+
+	// Brand mesh gradient
+	--lcb-bg:
+		radial-gradient(ellipse at 15% 60%, rgba(0,124,240,0.28) 0%, transparent 55%),
+		radial-gradient(ellipse at 80% 15%, rgba(121,40,202,0.22) 0%, transparent 55%),
+		radial-gradient(ellipse at 65% 88%, rgba(255,0,128,0.22) 0%, transparent 55%),
+		radial-gradient(ellipse at 28% 18%, rgba(0,223,216,0.22) 0%, transparent 50%),
+		radial-gradient(ellipse at 82% 65%, rgba(249,203,40,0.18) 0%, transparent 50%),
+		radial-gradient(ellipse at 50% 50%, rgba(255,77,77,0.1)  0%, transparent 60%),
+		#ffffff;
+
+	// Container mode
+	--lcb-card-max-w:   var(--lpb-container-max-width, 1200px);
+	--lcb-outer-bg:     transparent;
+	--lcb-outer-y:      48px;
+
+	--lcb-eyebrow-color: #888888;
+
+	--lcb-heading-color:   #171717;
+	--lcb-heading-size:    40px;
+	--lcb-heading-spacing: -1.6px;
+	--lcb-heading-lh:      1.1;
+
+	--lcb-desc-color: #4d4d4d;
+	--lcb-desc-size:  18px;
+
+	--lcb-pri-bg:     #171717;
+	--lcb-pri-color:  #ffffff;
+	--lcb-pri-radius: 100px;
+
+	--lcb-sec-bg:           #ffffff;
+	--lcb-sec-color:        #171717;
+	--lcb-sec-border:       #ebebeb;
+	--lcb-sec-border-width: 1.5px;
+	--lcb-sec-border-style: solid;
+	--lcb-sec-shadow:       none;
+	--lcb-sec-radius:       100px;
+
+	--lcb-bg-shadow:        none;
+
+	--lcb-top-img-max-w:    64px;
+	--lcb-top-img-radius:   0px;
+
+	// ── Base ──────────────────────────────────────────────────────────────
+	font-family: Geist, Inter, system-ui, -apple-system, sans-serif;
+	border: 0;
+
+	// ── Fullwidth mode ────────────────────────────────────────────────────
+	// The section itself carries the background; the card is a transparent pass-through.
+	&.is-fullwidth {
+		background: var(--lcb-bg);
+		padding: var(--lcb-pt) var(--lcb-pr) var(--lcb-pb) var(--lcb-pl);
+		border-radius: var(--lcb-radius);
+		box-shadow: var(--lcb-bg-shadow);
+	}
+
+	// ── Container mode ────────────────────────────────────────────────────
+	// The section is a transparent wrapper; the card is the visible element.
+	&.is-container {
+		background: var(--lcb-outer-bg);
+		padding: var(--lcb-outer-y) var(--lcb-pl) var(--lcb-outer-y) var(--lcb-pr);
+
+		.lpb-cta-band__card {
+			background: var(--lcb-bg);
+			border-radius: var(--lcb-radius);
+			max-width: var(--lcb-card-max-w);
+			margin-inline: auto;
+			padding: var(--lcb-pt) var(--lcb-pr) var(--lcb-pb) var(--lcb-pl);
+			box-shadow: var(--lcb-bg-shadow);
+		}
+	}
+
+	// ── Inner — constrains text-content width and centres it ──────────────
+	&__inner {
+		max-width: var(--lcb-max-w);
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: var(--lcb-text-align, center);
+		gap: 24px;
+	}
+
+	// Left-aligned override
+	&[style*="--lcb-text-align: left"] &__inner {
+		align-items: flex-start;
+	}
+
+	// ── Top image ─────────────────────────────────────────────────────────
+	&__top-image {
+		display: block;
+		width: auto;
+		max-width: var(--lcb-top-img-max-w);
+		height: auto;
+		border-radius: var(--lcb-top-img-radius);
+	}
+
+	// Editor upload controls
+	&__top-image-edit {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&__top-image-actions {
+		display: flex;
+		gap: 6px;
+	}
+
+	&__top-image-btn {
+		font-family: inherit;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 1;
+		padding: 4px 10px;
+		border-radius: 4px;
+		cursor: pointer;
+		background: #fff;
+		color: #1e1e1e;
+		border: 1px solid #949494;
+
+		&:hover { background: #f0f0f0; }
+
+		&.is-remove {
+			color: #d63638;
+			border-color: #d63638;
+
+			&:hover { background: #fce8e8; }
+		}
+	}
+
+	&__top-image-placeholder {
+		font-family: inherit;
+		font-size: 12px;
+		font-weight: 500;
+		padding: 10px 16px;
+		border-radius: 6px;
+		cursor: pointer;
+		background: rgba(0,0,0,0.04);
+		color: #1e1e1e;
+		border: 1.5px dashed #a1a1a1;
+		transition: background 0.15s, border-color 0.15s;
+
+		&:hover {
+			background: rgba(0,0,0,0.08);
+			border-color: #888;
+		}
+	}
+
+	// ── Eyebrow ───────────────────────────────────────────────────────────
+	&__eyebrow {
+		font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+		font-size: 12px;
+		font-weight: 400;
+		line-height: 16px;
+		color: var(--lcb-eyebrow-color);
+		margin: 0;
+	}
+
+	// ── Heading ───────────────────────────────────────────────────────────
+	&__heading {
+		font-size: var(--lcb-heading-size);
+		font-weight: 600;
+		line-height: var(--lcb-heading-lh);
+		letter-spacing: var(--lcb-heading-spacing);
+		color: var(--lcb-heading-color);
+		margin: 0;
+	}
+
+	// ── Description ───────────────────────────────────────────────────────
+	&__description {
+		font-size: var(--lcb-desc-size);
+		font-weight: 400;
+		line-height: 1.56;
+		color: var(--lcb-desc-color);
+		margin: 0;
+
+		a { color: #0070f3; text-decoration: underline; }
+	}
+
+	// ── CTA row ───────────────────────────────────────────────────────────
+	&__cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		align-items: center;
+		justify-content: center;
+
+		&.is-stack {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	&__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		cursor: pointer;
+		white-space: nowrap;
+		font-family: inherit;
+		font-weight: 500;
+		transition: opacity 0.15s;
+
+		&:hover { opacity: 0.85; }
+
+		&.is-primary {
+			background-color: var(--lcb-pri-bg);
+			color:            var(--lcb-pri-color);
+			border-radius:    var(--lcb-pri-radius);
+			border: none;
+		}
+
+		&.is-secondary {
+			background-color: var(--lcb-sec-bg);
+			color:            var(--lcb-sec-color);
+			border-radius:    var(--lcb-sec-radius);
+			border-width:     var(--lcb-sec-border-width);
+			border-style:     var(--lcb-sec-border-style);
+			border-color:     var(--lcb-sec-border);
+			box-shadow:       var(--lcb-sec-shadow);
+		}
+
+		// ── Arrow icon ───────────────────────────────────────────────────
+		&.has-arrow {
+			gap: 6px;
+
+			.lpb-btn-arrow {
+				display: inline-flex;
+				align-items: center;
+				flex-shrink: 0;
+				transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+				will-change: transform;
+			}
+		}
+
+		&.has-arrow:hover .lpb-btn-arrow,
+		&.has-arrow:focus-visible .lpb-btn-arrow {
+			transform: translateX(4px);
+		}
+	}
+
+	&__cta-row.is-lg &__btn {
+		font-size: 16px;
+		line-height: 24px;
+		padding: 14px 28px;
+	}
+
+	&__cta-row.is-md &__btn {
+		font-size: 14px;
+		line-height: 20px;
+		padding: 10px 20px;
+	}
+
+	// Editor: link popover trigger
+	&__btn-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	&__link-btn {
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 2px;
+		font-size: 14px;
+		opacity: 0.5;
+		line-height: 1;
+
+		&:hover { opacity: 1; }
+	}
+
+	// ── Responsive ────────────────────────────────────────────────────────
+	@media (max-width: 767px) {
+		&.is-fullwidth {
+			border-radius: 0;
+		}
+
+		&__cta-row {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	@media (max-width: 599px) {
+		--lcb-pt:            64px;
+		--lcb-pb:            64px;
+		--lcb-pl:            16px;
+		--lcb-pr:            16px;
+		--lcb-heading-size:  28px;
+		--lcb-outer-y:       32px;
+	}
+}
