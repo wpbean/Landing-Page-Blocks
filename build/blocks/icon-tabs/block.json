@@ -1,0 +1,261 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lpb/icon-tabs",
+  "version": "0.1.0",
+  "title": "Icon Tabs",
+  "category": "landing-page-blocks-wpbean",
+  "description": "Horizontal icon-tab navigation with rich content panels — side-by-side, content-only, or image-only layouts. Styled to the Vercel design system.",
+  "keywords": [
+    "tabs",
+    "features",
+    "icons",
+    "tabbed",
+    "landing"
+  ],
+  "textdomain": "landing-page-blocks",
+  "attributes": {
+    "sectionId": {
+      "type": "string",
+      "default": ""
+    },
+    "sectionTitleShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "WordPress Admin Dashboard Features."
+    },
+    "sectionTitleColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "sectionDescShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "sectionDesc": {
+      "type": "string",
+      "default": "A complete admin panel customization plugin that replaces the need for dozens of separate tools."
+    },
+    "sectionDescColor": {
+      "type": "string",
+      "default": "#4d4d4d"
+    },
+    "sectionBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "paddingTop": {
+      "type": "number",
+      "default": 64
+    },
+    "paddingBottom": {
+      "type": "number",
+      "default": 64
+    },
+    "paddingLeft": {
+      "type": "number",
+      "default": 24
+    },
+    "paddingRight": {
+      "type": "number",
+      "default": 24
+    },
+    "tabNavStyle": {
+      "type": "string",
+      "default": "icon"
+    },
+    "tabNavBgColor": {
+      "type": "string",
+      "default": "#fafafa"
+    },
+    "activeTabBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "activeTabShadow": {
+      "type": "string",
+      "default": "subtle"
+    },
+    "textTabBorderColor": {
+      "type": "string",
+      "default": "#ebebeb"
+    },
+    "textTabBorderHoverColor": {
+      "type": "string",
+      "default": "#a1a1a1"
+    },
+    "textTabBorderActiveColor": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "tabIconSize": {
+      "type": "number",
+      "default": 40
+    },
+    "tabNavItemMinWidth": {
+      "type": "number",
+      "default": 80
+    },
+    "tabNavRows": {
+      "type": "number",
+      "default": 1
+    },
+    "tabNavGap": {
+      "type": "number",
+      "default": 4
+    },
+    "tabNavPadding": {
+      "type": "number",
+      "default": 6
+    },
+    "tabImageBrowserMockup": {
+      "type": "boolean",
+      "default": false
+    },
+    "tabImageLightbox": {
+      "type": "boolean",
+      "default": true
+    },
+    "tabs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [
+        {
+          "id": "tab-1",
+          "iconImageUrl": "",
+          "iconImageId": 0,
+          "label": "Customization",
+          "contentLayout": "side-by-side",
+          "heading": "Admin Panel Customization.",
+          "body": "Take full control of the WordPress admin panel. Customize colors, branding, and layout to match your identity — without writing a single line of code.",
+          "bullets": [
+            "Custom login page branding",
+            "Admin color scheme editor",
+            "Personalized dashboard widgets"
+          ],
+          "imageUrl": "",
+          "imageId": 0,
+          "imageAlt": ""
+        },
+        {
+          "id": "tab-2",
+          "iconImageUrl": "",
+          "iconImageId": 0,
+          "label": "Admin Menu",
+          "contentLayout": "side-by-side",
+          "heading": "Admin Menu Editor.",
+          "body": "The admin menu editor gives you drag-and-drop control over every item in the WordPress admin sidebar. Rename menu items, change icons, and hide pages from specific user roles.",
+          "bullets": [
+            "Rename, reorder, and nest any admin menu item",
+            "Set menu visibility per user role",
+            "Add custom links and separators to the admin menu"
+          ],
+          "imageUrl": "",
+          "imageId": 0,
+          "imageAlt": ""
+        },
+        {
+          "id": "tab-3",
+          "iconImageUrl": "",
+          "iconImageId": 0,
+          "label": "Productivity",
+          "contentLayout": "side-by-side",
+          "heading": "Productivity Tools.",
+          "body": "Streamline your WordPress workflow with powerful productivity features. Save time and eliminate repetitive tasks with smart automation.",
+          "bullets": [
+            "Quick access to frequently used settings",
+            "Bulk actions for posts and users",
+            "Admin keyboard shortcuts"
+          ],
+          "imageUrl": "",
+          "imageId": 0,
+          "imageAlt": ""
+        },
+        {
+          "id": "tab-4",
+          "iconImageUrl": "",
+          "iconImageId": 0,
+          "label": "Security",
+          "contentLayout": "side-by-side",
+          "heading": "Security Controls.",
+          "body": "Protect your WordPress site with advanced security tools. Control user access, hide sensitive areas, and monitor activity from one dashboard.",
+          "bullets": [
+            "Role-based access control",
+            "Hide wp-admin for specific users",
+            "Activity log for all admin actions"
+          ],
+          "imageUrl": "",
+          "imageId": 0,
+          "imageAlt": ""
+        }
+      ]
+    },
+    "ctaShow": {
+      "type": "boolean",
+      "default": false
+    },
+    "ctaSize": {
+      "type": "string",
+      "default": "md"
+    },
+    "ctaShadow": {
+      "type": "boolean",
+      "default": false
+    },
+    "ctaBorderStyle": {
+      "type": "string",
+      "default": "solid"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Learn more →"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "ctaNofollow": {
+      "type": "boolean",
+      "default": false
+    },
+    "ctaBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "ctaTextColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "ctaBorderColor": {
+      "type": "string",
+      "default": "#ebebeb"
+    },
+    "ctaRadius": {
+      "type": "number",
+      "default": 100
+    },
+    "ctaArrow": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css"
+}

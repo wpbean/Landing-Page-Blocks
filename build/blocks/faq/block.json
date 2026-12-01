@@ -1,0 +1,165 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lpb/faq",
+  "version": "0.1.0",
+  "title": "FAQ",
+  "category": "landing-page-blocks-wpbean",
+  "description": "Accordion FAQ with filterable tab groups — section header, tab row, and expandable question/answer items. Styled to the Vercel design system.",
+  "keywords": [
+    "faq",
+    "accordion",
+    "questions",
+    "tabs",
+    "landing"
+  ],
+  "textdomain": "landing-page-blocks",
+  "attributes": {
+    "sectionId": {
+      "type": "string",
+      "default": ""
+    },
+    "sectionTitleShow": {
+      "type": "boolean",
+      "default": false
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "Frequently Asked Questions."
+    },
+    "sectionTitleColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "sectionDescShow": {
+      "type": "boolean",
+      "default": false
+    },
+    "sectionDesc": {
+      "type": "string",
+      "default": "Do you have a question? See the list below for our most frequently asked questions."
+    },
+    "sectionDescColor": {
+      "type": "string",
+      "default": "#4d4d4d"
+    },
+    "sectionBgColor": {
+      "type": "string",
+      "default": "#fafafa"
+    },
+    "paddingTop": {
+      "type": "number",
+      "default": 64
+    },
+    "paddingBottom": {
+      "type": "number",
+      "default": 64
+    },
+    "paddingLeft": {
+      "type": "number",
+      "default": 24
+    },
+    "paddingRight": {
+      "type": "number",
+      "default": 24
+    },
+    "contentMaxWidth": {
+      "type": "number",
+      "default": 800
+    },
+    "showTabs": {
+      "type": "boolean",
+      "default": true
+    },
+    "showAllTab": {
+      "type": "boolean",
+      "default": true
+    },
+    "allTabLabel": {
+      "type": "string",
+      "default": "All"
+    },
+    "tabActiveColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "allowMultiple": {
+      "type": "boolean",
+      "default": false
+    },
+    "itemGap": {
+      "type": "number",
+      "default": 8
+    },
+    "cardBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "cardBorderRadius": {
+      "type": "number",
+      "default": 8
+    },
+    "cardShadowLevel": {
+      "type": "string",
+      "default": "subtle"
+    },
+    "activeQuestionColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [
+        {
+          "id": "faq-1",
+          "group": "General",
+          "question": "How do I get started with this plugin?",
+          "answer": "Install and activate the plugin from the WordPress dashboard. Once active, a new block category will appear in the Gutenberg editor where you can drag in any block and start building your page."
+        },
+        {
+          "id": "faq-2",
+          "group": "General",
+          "question": "Does this plugin work with any WordPress theme?",
+          "answer": "Yes. The blocks render self-contained styles and do not depend on theme CSS. They work correctly with block themes, classic themes, and hybrid themes."
+        },
+        {
+          "id": "faq-3",
+          "group": "Features",
+          "question": "Can I customise the colours and typography?",
+          "answer": "Every block exposes colour, spacing, and typography controls in the editor sidebar. Changes preview live so you can see exactly how the block will look before publishing."
+        },
+        {
+          "id": "faq-4",
+          "group": "Features",
+          "question": "Is the plugin compatible with WooCommerce?",
+          "answer": "The blocks are standalone marketing blocks and do not depend on WooCommerce. They can appear on any page alongside WooCommerce content without conflict."
+        },
+        {
+          "id": "faq-5",
+          "group": "Pricing",
+          "question": "How many sites can I use the plugin on?",
+          "answer": "The single-site license covers one domain. Multi-site and unlimited-site licenses are available at checkout. You can upgrade your license at any time from your account dashboard."
+        },
+        {
+          "id": "faq-6",
+          "group": "Pricing",
+          "question": "Do you offer refunds?",
+          "answer": "Yes. We offer a 30-day money-back guarantee. If you are not satisfied with the plugin for any reason, contact support within 30 days of purchase for a full refund."
+        }
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css"
+}

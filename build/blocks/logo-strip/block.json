@@ -1,0 +1,159 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lpb/logo-strip",
+  "version": "0.1.0",
+  "title": "Logo Strip",
+  "category": "landing-page-blocks-wpbean",
+  "description": "A row (or wrapped grid) of partner/press logos with an optional section heading. Styled to the Vercel design system.",
+  "keywords": [
+    "logos",
+    "brands",
+    "partners",
+    "press",
+    "featured",
+    "trust",
+    "strip",
+    "landing"
+  ],
+  "textdomain": "landing-page-blocks",
+  "attributes": {
+    "sectionId": {
+      "type": "string",
+      "default": ""
+    },
+    "sectionTitleShow": {
+      "type": "boolean",
+      "default": false
+    },
+    "sectionTitle": {
+      "type": "string",
+      "default": "As featured in."
+    },
+    "sectionTitleColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "sectionDescShow": {
+      "type": "boolean",
+      "default": false
+    },
+    "sectionDesc": {
+      "type": "string",
+      "default": "Trusted by thousands of developers and agencies worldwide."
+    },
+    "sectionDescColor": {
+      "type": "string",
+      "default": "#4d4d4d"
+    },
+    "sectionBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "paddingTop": {
+      "type": "number",
+      "default": 48
+    },
+    "paddingBottom": {
+      "type": "number",
+      "default": 48
+    },
+    "paddingLeft": {
+      "type": "number",
+      "default": 32
+    },
+    "paddingRight": {
+      "type": "number",
+      "default": 32
+    },
+    "logoHeight": {
+      "type": "number",
+      "default": 32
+    },
+    "columnGap": {
+      "type": "number",
+      "default": 48
+    },
+    "rowGap": {
+      "type": "number",
+      "default": 32
+    },
+    "logoAlign": {
+      "type": "string",
+      "default": "center"
+    },
+    "logoGrayscale": {
+      "type": "boolean",
+      "default": false
+    },
+    "logoOpacity": {
+      "type": "number",
+      "default": 100
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [
+        {
+          "id": "ls-1",
+          "imageUrl": "",
+          "imageId": 0,
+          "alt": "",
+          "linkUrl": "",
+          "linkNewTab": false
+        },
+        {
+          "id": "ls-2",
+          "imageUrl": "",
+          "imageId": 0,
+          "alt": "",
+          "linkUrl": "",
+          "linkNewTab": false
+        },
+        {
+          "id": "ls-3",
+          "imageUrl": "",
+          "imageId": 0,
+          "alt": "",
+          "linkUrl": "",
+          "linkNewTab": false
+        },
+        {
+          "id": "ls-4",
+          "imageUrl": "",
+          "imageId": 0,
+          "alt": "",
+          "linkUrl": "",
+          "linkNewTab": false
+        },
+        {
+          "id": "ls-5",
+          "imageUrl": "",
+          "imageId": 0,
+          "alt": "",
+          "linkUrl": "",
+          "linkNewTab": false
+        },
+        {
+          "id": "ls-6",
+          "imageUrl": "",
+          "imageId": 0,
+          "alt": "",
+          "linkUrl": "",
+          "linkNewTab": false
+        }
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}

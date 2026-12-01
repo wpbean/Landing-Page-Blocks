@@ -1,0 +1,410 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lpb/hero-section",
+  "version": "0.1.0",
+  "title": "Hero Section",
+  "category": "landing-page-blocks-wpbean",
+  "description": "Full-width hero with announcement badge, headline, description and CTA buttons. Styled to the Vercel design system.",
+  "keywords": [
+    "hero",
+    "landing",
+    "cta",
+    "banner"
+  ],
+  "textdomain": "landing-page-blocks",
+  "attributes": {
+    "sectionId": {
+      "type": "string",
+      "default": ""
+    },
+    "badgeShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "badgeLabel": {
+      "type": "string",
+      "default": "Manage Smarter"
+    },
+    "badgeCta": {
+      "type": "string",
+      "default": "Replace 50+ Plugins →"
+    },
+    "badgeCtaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "badgeCtaNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "badgeCtaNofollow": {
+      "type": "boolean",
+      "default": false
+    },
+    "badgeBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "badgeLabelColor": {
+      "type": "string",
+      "default": "#4d4d4d"
+    },
+    "badgeCtaColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "badgeBorderColor": {
+      "type": "string",
+      "default": "#ebebeb"
+    },
+    "badgeBorderWidth": {
+      "type": "number",
+      "default": 1
+    },
+    "badgeBorderStyle": {
+      "type": "string",
+      "default": "solid"
+    },
+    "badgeBorderRadius": {
+      "type": "number",
+      "default": 9999
+    },
+    "badgeBoxShadow": {
+      "type": "boolean",
+      "default": true
+    },
+    "headingMaxWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "headingLevel": {
+      "type": "string",
+      "default": "h1"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Build and deploy on the AI Cloud."
+    },
+    "headingColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "headingFontSize": {
+      "type": "number",
+      "default": 48
+    },
+    "headingLetterSpacing": {
+      "type": "number",
+      "default": -2.4
+    },
+    "headingLineHeight": {
+      "type": "number",
+      "default": 1
+    },
+    "description": {
+      "type": "string",
+      "default": "Vercel gives you all the developer tools and cloud infrastructure you need to build, scale, and secure a faster, more personalised web."
+    },
+    "descriptionColor": {
+      "type": "string",
+      "default": "#4d4d4d"
+    },
+    "descriptionFontSize": {
+      "type": "number",
+      "default": 18
+    },
+    "descriptionMaxWidth": {
+      "type": "number",
+      "default": 620
+    },
+    "primaryButtonShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "primaryButtonText": {
+      "type": "string",
+      "default": "Start Deploying"
+    },
+    "primaryButtonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "primaryButtonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "primaryButtonNofollow": {
+      "type": "boolean",
+      "default": false
+    },
+    "primaryBtnBgColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "primaryBtnTextColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "primaryBtnFreemiusEnable": {
+      "type": "boolean",
+      "default": false
+    },
+    "primaryBtnFreemiusPluginIndex": {
+      "type": "number",
+      "default": -1
+    },
+    "primaryBtnFreemiusPluginId": {
+      "type": "string",
+      "default": ""
+    },
+    "primaryBtnFreemiusPublicKey": {
+      "type": "string",
+      "default": ""
+    },
+    "primaryBtnFreemiusPlanId": {
+      "type": "string",
+      "default": ""
+    },
+    "primaryBtnFreemiusBillingCycle": {
+      "type": "string",
+      "default": "annual"
+    },
+    "primaryBtnFreemiusLicenses": {
+      "type": "number",
+      "default": 1
+    },
+    "primaryBtnFreemiusCurrency": {
+      "type": "string",
+      "default": "usd"
+    },
+    "primaryBtnFreemiusSandbox": {
+      "type": "boolean",
+      "default": false
+    },
+    "secondaryButtonShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "secondaryButtonText": {
+      "type": "string",
+      "default": "Get a Demo"
+    },
+    "secondaryButtonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "secondaryButtonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "secondaryButtonNofollow": {
+      "type": "boolean",
+      "default": false
+    },
+    "secondaryBtnBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "secondaryBtnTextColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "secondaryBtnBorderColor": {
+      "type": "string",
+      "default": "#ebebeb"
+    },
+    "secondaryBtnBorderWidth": {
+      "type": "number",
+      "default": 1
+    },
+    "secondaryBtnBorderStyle": {
+      "type": "string",
+      "default": "solid"
+    },
+    "secondaryBtnBoxShadow": {
+      "type": "boolean",
+      "default": true
+    },
+    "primaryBtnArrow": {
+      "type": "boolean",
+      "default": false
+    },
+    "secondaryBtnArrow": {
+      "type": "boolean",
+      "default": false
+    },
+    "backgroundType": {
+      "type": "string",
+      "default": "mesh"
+    },
+    "backgroundGradient": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "backgroundImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "backgroundImagePosition": {
+      "type": "string",
+      "default": "center center"
+    },
+    "backgroundImageSize": {
+      "type": "string",
+      "default": "cover"
+    },
+    "backgroundImageRepeat": {
+      "type": "string",
+      "default": "no-repeat"
+    },
+    "backgroundImageAttachment": {
+      "type": "string",
+      "default": "scroll"
+    },
+    "solidBgColor": {
+      "type": "string",
+      "default": "#fafafa"
+    },
+    "overlayColor": {
+      "type": "string",
+      "default": ""
+    },
+    "overlayOpacity": {
+      "type": "number",
+      "default": 50
+    },
+    "paddingTop": {
+      "type": "number",
+      "default": 96
+    },
+    "paddingBottom": {
+      "type": "number",
+      "default": 96
+    },
+    "paddingLeft": {
+      "type": "number",
+      "default": 24
+    },
+    "paddingRight": {
+      "type": "number",
+      "default": 24
+    },
+    "heroMediaShow": {
+      "type": "boolean",
+      "default": false
+    },
+    "heroMediaType": {
+      "type": "string",
+      "default": "image"
+    },
+    "heroMediaImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "heroMediaImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "heroMediaImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "heroMediaVideoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "heroMediaAspectRatio": {
+      "type": "string",
+      "default": "16/9"
+    },
+    "heroMediaBorderRadius": {
+      "type": "number",
+      "default": 12
+    },
+    "heroMediaMaxWidth": {
+      "type": "number",
+      "default": 900
+    },
+    "heroMediaMarginTop": {
+      "type": "number",
+      "default": 64
+    },
+    "heroMediaBoxShadow": {
+      "type": "boolean",
+      "default": true
+    },
+    "heroMediaOverlayEnable": {
+      "type": "boolean",
+      "default": false
+    },
+    "heroMediaOverlayColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heroMediaOverlayOpacity": {
+      "type": "number",
+      "default": 30
+    },
+    "socialProofShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "socialProofItems": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [
+        {
+          "id": "sp-1",
+          "iconType": "emoji",
+          "icon": "⭐",
+          "iconImageUrl": "",
+          "iconImageId": 0,
+          "count": "4.9 / 5",
+          "label": "Average Rating",
+          "accentColor": "#f59e0b"
+        },
+        {
+          "id": "sp-2",
+          "iconType": "emoji",
+          "icon": "👥",
+          "iconImageUrl": "",
+          "iconImageId": 0,
+          "count": "7K+",
+          "label": "Active Installs",
+          "accentColor": "#0070f3"
+        },
+        {
+          "id": "sp-3",
+          "iconType": "emoji",
+          "icon": "🏆",
+          "iconImageUrl": "",
+          "iconImageId": 0,
+          "count": "#1",
+          "label": "Product of the Day",
+          "accentColor": "#7928ca"
+        }
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css"
+}

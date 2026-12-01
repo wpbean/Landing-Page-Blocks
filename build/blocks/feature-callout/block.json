@@ -1,0 +1,313 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lpb/feature-callout",
+  "version": "0.1.0",
+  "title": "Feature Callout",
+  "category": "landing-page-blocks-wpbean",
+  "description": "Two-column callout — heading, description, icon checklist, and CTA buttons on one side; a single media image on the other. Card-level gradient or solid background. Styled to the Vercel design system.",
+  "keywords": [
+    "callout",
+    "features",
+    "checklist",
+    "cta",
+    "two-column",
+    "split"
+  ],
+  "textdomain": "landing-page-blocks",
+  "attributes": {
+    "sectionId": {
+      "type": "string",
+      "default": ""
+    },
+    "sectionBgColor": {
+      "type": "string",
+      "default": "#fafafa"
+    },
+    "paddingTop": {
+      "type": "number",
+      "default": 64
+    },
+    "paddingBottom": {
+      "type": "number",
+      "default": 64
+    },
+    "paddingLeft": {
+      "type": "number",
+      "default": 24
+    },
+    "paddingRight": {
+      "type": "number",
+      "default": 24
+    },
+    "containerBgType": {
+      "type": "string",
+      "default": "gradient"
+    },
+    "containerBgColor": {
+      "type": "string",
+      "default": "#f3e8ff"
+    },
+    "containerGradient": {
+      "type": "string",
+      "default": "linear-gradient(135deg, #f3e8ff, #fce7f3)"
+    },
+    "containerBorderRadius": {
+      "type": "number",
+      "default": 16
+    },
+    "containerPaddingTop": {
+      "type": "number",
+      "default": 48
+    },
+    "containerPaddingBottom": {
+      "type": "number",
+      "default": 48
+    },
+    "containerPaddingLeft": {
+      "type": "number",
+      "default": 48
+    },
+    "containerPaddingRight": {
+      "type": "number",
+      "default": 48
+    },
+    "containerShadowLevel": {
+      "type": "string",
+      "default": "none"
+    },
+    "containerMaxWidth": {
+      "type": "number",
+      "default": 1200
+    },
+    "mediaPosition": {
+      "type": "string",
+      "default": "right"
+    },
+    "columnGap": {
+      "type": "number",
+      "default": 48
+    },
+    "contentWidth": {
+      "type": "number",
+      "default": 50
+    },
+    "headingLevel": {
+      "type": "string",
+      "default": "h2"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Outstanding Product Gallery."
+    },
+    "headingColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "headingFontSize": {
+      "type": "number",
+      "default": 32
+    },
+    "headingLetterSpacing": {
+      "type": "number",
+      "default": -1.28
+    },
+    "headingLineHeight": {
+      "type": "number",
+      "default": 1.25
+    },
+    "description": {
+      "type": "string",
+      "default": "Transform your typical product galleries into modern and exceptional product displays."
+    },
+    "descriptionColor": {
+      "type": "string",
+      "default": "#4d4d4d"
+    },
+    "descriptionFontSize": {
+      "type": "number",
+      "default": 16
+    },
+    "showChecklist": {
+      "type": "boolean",
+      "default": true
+    },
+    "checklistColumns": {
+      "type": "number",
+      "default": 2
+    },
+    "checkIconColor": {
+      "type": "string",
+      "default": "#7928ca"
+    },
+    "checkTextColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "checkTextSize": {
+      "type": "number",
+      "default": 14
+    },
+    "checkItems": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [
+        {
+          "id": "ci-1",
+          "text": "16 Amazing Gallery Layouts"
+        },
+        {
+          "id": "ci-2",
+          "text": "Thumbnail Activation Methods"
+        },
+        {
+          "id": "ci-3",
+          "text": "Specify Gallery Width for Devices"
+        },
+        {
+          "id": "ci-4",
+          "text": "5 Active Thumbnails Styles"
+        },
+        {
+          "id": "ci-5",
+          "text": "Control Thumbnails Item Number"
+        },
+        {
+          "id": "ci-6",
+          "text": "3 Inactive Thumbnails Effects"
+        },
+        {
+          "id": "ci-7",
+          "text": "Customize Gallery Thumbnails Size"
+        },
+        {
+          "id": "ci-8",
+          "text": "Automatic Gallery Image Slide"
+        }
+      ]
+    },
+    "primaryButtonShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "primaryButtonText": {
+      "type": "string",
+      "default": "Explore More →"
+    },
+    "primaryButtonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "primaryButtonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "primaryButtonNofollow": {
+      "type": "boolean",
+      "default": false
+    },
+    "primaryBtnBgColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "primaryBtnTextColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "primaryBtnRadius": {
+      "type": "number",
+      "default": 8
+    },
+    "secondaryButtonShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "secondaryButtonText": {
+      "type": "string",
+      "default": "Live Demo"
+    },
+    "secondaryButtonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "secondaryButtonNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "secondaryButtonNofollow": {
+      "type": "boolean",
+      "default": false
+    },
+    "secondaryBtnBgColor": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "secondaryBtnTextColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "secondaryBtnBorderColor": {
+      "type": "string",
+      "default": "#171717"
+    },
+    "secondaryBtnRadius": {
+      "type": "number",
+      "default": 8
+    },
+    "primaryBtnArrow": {
+      "type": "boolean",
+      "default": false
+    },
+    "secondaryBtnArrow": {
+      "type": "boolean",
+      "default": false
+    },
+    "buttonSize": {
+      "type": "string",
+      "default": "lg"
+    },
+    "mediaImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaBorderRadius": {
+      "type": "number",
+      "default": 8
+    },
+    "mediaShowBrowserChrome": {
+      "type": "boolean",
+      "default": true
+    },
+    "mediaPanelBgColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "mediaPanelShadow": {
+      "type": "string",
+      "default": "subtle"
+    },
+    "mediaLightbox": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}
