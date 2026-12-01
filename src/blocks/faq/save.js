@@ -1,6 +1,19 @@
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { buildSectionStyle, deriveGroups } from './utils';
 
+function stripHtml( html ) {
+	if ( ! html ) return '';
+	return html
+		.replace( /<[^>]*>/g, ' ' )
+		.replace( /&amp;/g, '&' )
+		.replace( /&lt;/g, '<' )
+		.replace( /&gt;/g, '>' )
+		.replace( /&quot;/g, '"' )
+		.replace( /&#0?39;/g, "'" )
+		.replace( /\s+/g, ' ' )
+		.trim();
+}
+
 export default function save( { attributes } ) {
 	const {
 		sectionId,
@@ -14,6 +27,19 @@ export default function save( { attributes } ) {
 	const groups = deriveGroups( items );
 	const firstTab = showAllTab ? 'all' : ( groups[ 0 ] ?? 'all' );
 
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: items.map( ( item ) => ( {
+			'@type': 'Question',
+			name: stripHtml( item.question ),
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: stripHtml( item.answer ),
+			},
+		} ) ),
+	};
+
 	return (
 		<section
 			{ ...useBlockProps.save( {
@@ -23,6 +49,11 @@ export default function save( { attributes } ) {
 				id: sectionId || undefined,
 			} ) }
 		>
+			{ /* eslint-disable-next-line react/no-danger */ }
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={ { __html: JSON.stringify( schema ) } }
+			/>
 			<div className="lpb-faq__inner">
 
 				{ sectionTitleShow && (

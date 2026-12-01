@@ -17,6 +17,9 @@
 	--lit-nav-padding:        6px;
 	--lit-nav-item-min-width: 80px;
 	--lit-nav-cols:           repeat(auto-fill, minmax(80px, 1fr));
+	--lit-text-tab-border:        #ebebeb;
+	--lit-text-tab-border-hover:  #a1a1a1;
+	--lit-text-tab-border-active: transparent;
 	--lit-cta-bg:           #ffffff;
 	--lit-cta-color:        #171717;
 	--lit-cta-border:       #ebebeb;
@@ -111,6 +114,69 @@
 			gap: 2px;
 			padding: 3px;
 			border-radius: 8px;
+		}
+	}
+
+	// ── Text-only variant: pill buttons, no icon ─────────────────────────────────
+	&__nav--text-only {
+		&:not(.lpb-icon-tabs__nav--editing) {
+			display: flex;
+			flex-wrap: wrap;
+			background: transparent;
+			border: none;
+			padding: 0;
+			gap: max(var(--lit-nav-gap), 10px);
+		}
+
+		.lpb-icon-tabs__tab-item,
+		.lpb-icon-tabs__tab {
+			width: auto;
+		}
+
+		.lpb-icon-tabs__tab {
+			flex-direction: row;
+			gap: 0;
+			padding: 11px 22px;
+			border-radius: 100px;
+			background: #ffffff;
+			border: 1px solid var(--lit-text-tab-border);
+			color: #888;
+			box-shadow: 0px 1px 2px #00000008;
+			transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+
+			@media (max-width: 599px) {
+				padding: 9px 18px;
+			}
+
+			@media (max-width: 430px) {
+				padding: 8px 15px;
+			}
+
+			.lpb-icon-tabs__tab-label {
+				font-size: 14px;
+				font-weight: 500;
+				line-height: 20px;
+				letter-spacing: 0;
+
+				@media (max-width: 599px) {
+					font-size: 13px;
+				}
+
+				@media (max-width: 430px) {
+					font-size: 12px;
+				}
+			}
+
+			&:hover:not(.lpb-icon-tabs__tab--active) {
+				border-color: var(--lit-text-tab-border-hover);
+				color: #4d4d4d;
+				box-shadow: 0px 2px 4px #00000012;
+			}
+
+			&--active,
+			&:focus {
+				border-color: var(--lit-text-tab-border-active);
+			}
 		}
 	}
 
@@ -784,6 +850,33 @@
 		display: block;
 		border-radius: 8px;
 		box-shadow: 0 0 0 1px #00000014 inset, 0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a;
+		transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	}
+
+	// ── Lightbox trigger button ───────────────────────────────────────────────
+	&__panel-img-lightbox-btn {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: none;
+		background: none;
+		cursor: zoom-in;
+		border-radius: 8px;
+		overflow: hidden;
+
+		&:focus-visible {
+			outline: 2px solid #0070f3;
+			outline-offset: 2px;
+		}
+
+		&:hover .lpb-icon-tabs__panel-img {
+			transform: scale(1.02);
+		}
+
+		// Inside mockup: image has border-radius: 0 already — reset the button radius too
+		.lpb-icon-tabs__panel-image-wrap--mockup & {
+			border-radius: 0;
+		}
 	}
 
 	// "Change image" overlay on hover (editor only)

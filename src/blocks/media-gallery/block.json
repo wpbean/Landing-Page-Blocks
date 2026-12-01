@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lpb/media-gallery",
+	"version": "0.1.0",
+	"title": "Media Gallery",
+	"category": "landing-page-blocks-wpbean",
+	"description": "Alternating image-text rows with optional browser chrome mockup, lightbox, and inline-editable captions and descriptions.",
+	"keywords": [ "gallery", "media", "images", "showcase", "alternating", "split" ],
+	"textdomain": "landing-page-blocks",
+	"attributes": {
+		"mediaItems": {
+			"type": "array",
+			"items": { "type": "object" },
+			"default": []
+		},
+		"enableLightbox":    { "type": "boolean", "default": true },
+		"showBrowserChrome": { "type": "boolean", "default": true },
+		"mediaShadow":       { "type": "string",  "default": "large" },
+		"showIndex":         { "type": "boolean", "default": false },
+		"sectionBgColor":   { "type": "string",  "default": "#fafafa" },
+		"paddingTop":       { "type": "number",  "default": 96 },
+		"paddingBottom":    { "type": "number",  "default": 96 },
+		"paddingLeft":      { "type": "number",  "default": 24 },
+		"paddingRight":     { "type": "number",  "default": 24 },
+		"maxWidth":         { "type": "number",  "default": 1200 },
+		"rowGap":           { "type": "number",  "default": 96 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

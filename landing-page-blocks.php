@@ -57,6 +57,46 @@ function lpb_register_block_category($categories)
 add_filter('block_categories_all', 'lpb_register_block_category');
 
 /**
+ * Enqueue the shared lightbox script + styles on pages that contain any block
+ * using the LPB lightbox feature.
+ */
+function lpb_enqueue_lightbox() {
+	$lightbox_blocks = [ 'lpb/feature-callout', 'lpb/icon-tabs', 'lpb/media-gallery' ];
+	$needed = false;
+	foreach ( $lightbox_blocks as $block_name ) {
+		if ( has_block( $block_name ) ) {
+			$needed = true;
+			break;
+		}
+	}
+	if ( ! $needed ) {
+		return;
+	}
+
+	$asset_file = plugin_dir_path( __FILE__ ) . 'build/lightbox/index.asset.php';
+	if ( ! file_exists( $asset_file ) ) {
+		return;
+	}
+	$asset = require $asset_file;
+
+	wp_enqueue_script(
+		'lpb-lightbox',
+		plugins_url( 'build/lightbox/index.js', __FILE__ ),
+		$asset['dependencies'],
+		$asset['version'],
+		[ 'in_footer' => true ]
+	);
+
+	wp_enqueue_style(
+		'lpb-lightbox',
+		plugins_url( 'build/lightbox/style-index.css', __FILE__ ),
+		[],
+		$asset['version']
+	);
+}
+add_action( 'wp_enqueue_scripts', 'lpb_enqueue_lightbox' );
+
+/**
  * Ensure jQuery is loaded on the frontend before the hero-section view script,
  * because the Freemius checkout.min.js depends on jQuery.
  * The view script is only enqueued when the block appears on the page.

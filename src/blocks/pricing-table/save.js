@@ -81,6 +81,8 @@ export default function save( { attributes } ) {
 										className="lpb-pricing__sp-icon-img"
 										alt=""
 										aria-hidden="true"
+										loading="lazy"
+										decoding="async"
 									/>
 								) : (
 									<span

@@ -42,6 +42,7 @@
 		"descriptionColor":    { "type": "string",  "default": "#4d4d4d" },
 		"descriptionFontSize": { "type": "number",  "default": 16 },
 
+		"showChecklist":    { "type": "boolean", "default": true },
 		"checklistColumns": { "type": "number", "default": 2 },
 		"checkIconColor":   { "type": "string", "default": "#7928ca" },
 		"checkTextColor":   { "type": "string", "default": "#171717" },
@@ -91,7 +92,8 @@
 		"mediaBorderRadius":      { "type": "number",  "default": 8 },
 		"mediaShowBrowserChrome": { "type": "boolean", "default": true },
 		"mediaPanelBgColor":      { "type": "string",  "default": "#ffffff" },
-		"mediaPanelShadow":       { "type": "string",  "default": "subtle" }
+		"mediaPanelShadow":       { "type": "string",  "default": "subtle" },
+		"mediaLightbox":          { "type": "boolean", "default": true }
 	},
 	"supports": {
 		"html": false,

@@ -14,7 +14,8 @@ export default function save( { attributes } ) {
 		sectionTitleShow, sectionTitle, sectionTitleColor,
 		sectionDescShow, sectionDesc, sectionDescColor,
 		tabs,
-		tabImageBrowserMockup,
+		tabNavStyle,
+		tabImageBrowserMockup, tabImageLightbox,
 		ctaShow, ctaSize, ctaText, ctaUrl, ctaNewTab, ctaNofollow, ctaArrow,
 	} = attributes;
 
@@ -52,7 +53,7 @@ export default function save( { attributes } ) {
 				) }
 
 				{ /* Tab navigation — view.js wires up click handlers */ }
-				<div className="lpb-icon-tabs__nav" role="tablist">
+				<div className={ `lpb-icon-tabs__nav${ tabNavStyle === 'text' ? ' lpb-icon-tabs__nav--text-only' : '' }` } role="tablist">
 					{ tabs.map( ( tab, index ) => (
 						<button
 							key={ tab.id || index }
@@ -62,15 +63,19 @@ export default function save( { attributes } ) {
 							tabIndex={ index === 0 ? 0 : -1 }
 							type="button"
 						>
-							<span className="lpb-icon-tabs__tab-icon-wrap">
-								{ tab.iconImageUrl && (
-									<img
-										src={ tab.iconImageUrl }
-										alt=""
-										className="lpb-icon-tabs__tab-img"
-									/>
-								) }
-							</span>
+							{ tabNavStyle !== 'text' && (
+								<span className="lpb-icon-tabs__tab-icon-wrap">
+									{ tab.iconImageUrl && (
+										<img
+											src={ tab.iconImageUrl }
+											alt=""
+											className="lpb-icon-tabs__tab-img"
+											loading="lazy"
+											decoding="async"
+										/>
+									) }
+								</span>
+							) }
 							<span className="lpb-icon-tabs__tab-label">{ tab.label }</span>
 						</button>
 					) ) }
@@ -125,11 +130,32 @@ export default function save( { attributes } ) {
 											<span className="lpb-icon-tabs__browser-address" />
 										</div>
 									) }
-									<img
-										src={ tab.imageUrl }
-										alt={ tab.imageAlt || '' }
-										className="lpb-icon-tabs__panel-img"
-									/>
+									{ tabImageLightbox ? (
+										<button
+											className="lpb-icon-tabs__panel-img-lightbox-btn"
+											type="button"
+											data-lpb-lightbox-trigger=""
+											data-lpb-lightbox-src={ tab.imageUrl }
+											data-lpb-lightbox-alt={ tab.imageAlt || '' }
+											aria-label={ tab.imageAlt ? `Enlarge: ${ tab.imageAlt }` : 'Enlarge image' }
+										>
+											<img
+												src={ tab.imageUrl }
+												alt={ tab.imageAlt || '' }
+												className="lpb-icon-tabs__panel-img"
+												loading="lazy"
+												decoding="async"
+											/>
+										</button>
+									) : (
+										<img
+											src={ tab.imageUrl }
+											alt={ tab.imageAlt || '' }
+											className="lpb-icon-tabs__panel-img"
+											loading="lazy"
+											decoding="async"
+										/>
+									) }
 								</div>
 							) }
 						</div>

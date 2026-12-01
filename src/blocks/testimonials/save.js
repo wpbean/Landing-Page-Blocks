@@ -49,11 +49,21 @@ export default function save( { attributes } ) {
 
 				<div className="lpb-testimonials__grid">
 					{ items.map( ( item, index ) => (
-						<div key={ item.id || index } className="lpb-testimonials__card">
+						<div
+							key={ item.id || index }
+							className="lpb-testimonials__card"
+							itemScope
+							itemType="https://schema.org/Review"
+						>
 							<div
 								className="lpb-testimonials__stars"
 								aria-label={ `${ item.rating } out of 5 stars` }
+								itemProp="reviewRating"
+								itemScope
+								itemType="https://schema.org/Rating"
 							>
+								<meta itemProp="ratingValue" content={ String( item.rating ) } />
+								<meta itemProp="bestRating" content="5" />
 								{ Array.from( { length: 5 } ).map( ( _, i ) => (
 									<span
 										key={ i }
@@ -69,9 +79,15 @@ export default function save( { attributes } ) {
 								tagName="p"
 								className="lpb-testimonials__quote"
 								value={ item.quote }
+								itemProp="reviewBody"
 							/>
 
-							<div className="lpb-testimonials__author">
+							<div
+								className="lpb-testimonials__author"
+								itemProp="author"
+								itemScope
+								itemType="https://schema.org/Person"
+							>
 								<div className="lpb-testimonials__avatar">
 									{ item.avatarUrl ? (
 										<img
@@ -79,6 +95,7 @@ export default function save( { attributes } ) {
 											className="lpb-testimonials__avatar-img"
 											alt={ item.authorName || '' }
 											loading="lazy"
+											itemProp="image"
 										/>
 									) : (
 										<span
@@ -90,12 +107,17 @@ export default function save( { attributes } ) {
 									) }
 								</div>
 								<div className="lpb-testimonials__author-info">
-									<span className="lpb-testimonials__author-name">
-										{ item.authorName }
-									</span>
-									<span className="lpb-testimonials__author-source">
-										{ item.authorSource }
-									</span>
+									<RichText.Content
+										tagName="span"
+										className="lpb-testimonials__author-name"
+										value={ item.authorName }
+										itemProp="name"
+									/>
+									<RichText.Content
+										tagName="span"
+										className="lpb-testimonials__author-source"
+										value={ item.authorSource }
+									/>
 								</div>
 							</div>
 						</div>

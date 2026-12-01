@@ -51,9 +51,11 @@ export default function Edit( { attributes, setAttributes } ) {
 		sectionDescShow, sectionDesc, sectionDescColor,
 		sectionBgColor,
 		paddingTop, paddingBottom, paddingLeft, paddingRight,
+		tabNavStyle,
 		tabNavBgColor, activeTabBgColor, activeTabShadow, tabIconSize,
+		textTabBorderColor, textTabBorderHoverColor, textTabBorderActiveColor,
 		tabNavItemMinWidth, tabNavRows, tabNavGap, tabNavPadding,
-		tabImageBrowserMockup,
+		tabImageBrowserMockup, tabImageLightbox,
 		tabs,
 		ctaShow, ctaSize, ctaShadow, ctaBorderStyle, ctaText, ctaUrl, ctaNewTab, ctaNofollow,
 		ctaBgColor, ctaTextColor, ctaBorderColor, ctaRadius, ctaArrow,
@@ -238,6 +240,16 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Tab Navigation', 'landing-page-blocks' ) } initialOpen={ false }>
+					<SelectControl
+						label={ __( 'Tab style', 'landing-page-blocks' ) }
+						value={ tabNavStyle }
+						options={ [
+							{ label: __( 'Icon + label', 'landing-page-blocks' ), value: 'icon' },
+							{ label: __( 'Text only',    'landing-page-blocks' ), value: 'text' },
+						] }
+						onChange={ ( val ) => setAttributes( { tabNavStyle: val } ) }
+						__nextHasNoMarginBottom
+					/>
 					<BaseControl label={ __( 'Nav bar background', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
 						<ColorPalette
 							value={ tabNavBgColor }
@@ -262,13 +274,38 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( val ) => setAttributes( { activeTabShadow: val } ) }
 						__nextHasNoMarginBottom
 					/>
-					<RangeControl
-						label={ __( 'Icon size (px)', 'landing-page-blocks' ) }
-						value={ tabIconSize }
-						onChange={ ( val ) => setAttributes( { tabIconSize: val } ) }
-						min={ 16 } max={ 150 }
-						__nextHasNoMarginBottom
-					/>
+					{ tabNavStyle === 'text' && (
+						<>
+							<BaseControl label={ __( 'Tab border', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+								<ColorPalette
+									value={ textTabBorderColor }
+									onChange={ ( val ) => setAttributes( { textTabBorderColor: val || '#ebebeb' } ) }
+								/>
+							</BaseControl>
+							<BaseControl label={ __( 'Tab border (hover)', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+								<ColorPalette
+									value={ textTabBorderHoverColor }
+									onChange={ ( val ) => setAttributes( { textTabBorderHoverColor: val || '#a1a1a1' } ) }
+								/>
+							</BaseControl>
+							<BaseControl label={ __( 'Tab border (active)', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
+								<ColorPalette
+									value={ textTabBorderActiveColor }
+									onChange={ ( val ) => setAttributes( { textTabBorderActiveColor: val || 'transparent' } ) }
+									clearable
+								/>
+							</BaseControl>
+						</>
+					) }
+					{ tabNavStyle !== 'text' && (
+						<RangeControl
+							label={ __( 'Icon size (px)', 'landing-page-blocks' ) }
+							value={ tabIconSize }
+							onChange={ ( val ) => setAttributes( { tabIconSize: val } ) }
+							min={ 16 } max={ 150 }
+							__nextHasNoMarginBottom
+						/>
+					) }
 					<RangeControl
 						label={ __( 'Item min-width (px)', 'landing-page-blocks' ) }
 						value={ tabNavItemMinWidth }
@@ -300,6 +337,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Panel Images', 'landing-page-blocks' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Enable lightbox', 'landing-page-blocks' ) }
+						help={ __( 'Opens the panel image full-screen when clicked on the frontend.', 'landing-page-blocks' ) }
+						checked={ tabImageLightbox }
+						onChange={ ( val ) => setAttributes( { tabImageLightbox: val } ) }
+						__nextHasNoMarginBottom
+					/>
 					<ToggleControl
 						label={ __( 'Browser mockup frame', 'landing-page-blocks' ) }
 						help={ __( 'Wraps each tab image in a minimal browser chrome.', 'landing-page-blocks' ) }
@@ -473,7 +517,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 					{ /* ── Tab navigation ── */ }
 					<div
-						className={ `lpb-icon-tabs__nav lpb-icon-tabs__nav--editing${ dragIndex !== null ? ' is-reordering' : '' }` }
+						className={ `lpb-icon-tabs__nav lpb-icon-tabs__nav--editing${ tabNavStyle === 'text' ? ' lpb-icon-tabs__nav--text-only' : '' }${ dragIndex !== null ? ' is-reordering' : '' }` }
 						role="tablist"
 						ref={ navRef }
 					>
@@ -512,56 +556,58 @@ export default function Edit( { attributes, setAttributes } ) {
 										}
 									} }
 								>
-									{ /* Icon — click to open media picker (only when already active) */ }
-									<MediaUploadCheck>
-										<MediaUpload
-											onSelect={ ( media ) => updateTabIcon( index, media.url, media.id ) }
-											allowedTypes={ [ 'image' ] }
-											value={ tab.iconImageId }
-											render={ ( { open } ) => (
-												<span
-													className={ `lpb-icon-tabs__tab-icon-wrap${ ! tab.iconImageUrl ? ' lpb-icon-tabs__tab-icon-wrap--empty' : '' }` }
-													onClick={ ( e ) => {
-														e.stopPropagation();
-														if ( index !== activeTab ) {
-															setActiveTab( index );
-														} else {
-															open();
+									{ /* Icon — click to open media picker (only when already active). Hidden in text-only style. */ }
+									{ tabNavStyle !== 'text' && (
+										<MediaUploadCheck>
+											<MediaUpload
+												onSelect={ ( media ) => updateTabIcon( index, media.url, media.id ) }
+												allowedTypes={ [ 'image' ] }
+												value={ tab.iconImageId }
+												render={ ( { open } ) => (
+													<span
+														className={ `lpb-icon-tabs__tab-icon-wrap${ ! tab.iconImageUrl ? ' lpb-icon-tabs__tab-icon-wrap--empty' : '' }` }
+														onClick={ ( e ) => {
+															e.stopPropagation();
+															if ( index !== activeTab ) {
+																setActiveTab( index );
+															} else {
+																open();
+															}
+														} }
+														title={
+															index !== activeTab
+																? __( 'Click to select tab', 'landing-page-blocks' )
+																: tab.iconImageUrl
+																	? __( 'Click to change icon', 'landing-page-blocks' )
+																	: __( 'Click to upload icon', 'landing-page-blocks' )
 														}
-													} }
-													title={
-														index !== activeTab
-															? __( 'Click to select tab', 'landing-page-blocks' )
-															: tab.iconImageUrl
-																? __( 'Click to change icon', 'landing-page-blocks' )
-																: __( 'Click to upload icon', 'landing-page-blocks' )
-													}
-													role="button"
-													tabIndex={ -1 }
-												>
-													{ tab.iconImageUrl ? (
-														<>
-															<img src={ tab.iconImageUrl } alt="" className="lpb-icon-tabs__tab-img" />
-															{ index === activeTab && (
-																<span className="lpb-icon-tabs__tab-icon-hint" aria-hidden="true">✏</span>
-															) }
-														</>
-													) : (
-														<span className="lpb-icon-tabs__tab-icon-placeholder" aria-hidden="true">
-															<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" xmlns="http://www.w3.org/2000/svg">
-																<rect x="3" y="3" width="18" height="18" rx="2"/>
-																<line x1="12" y1="8" x2="12" y2="16"/>
-																<line x1="8" y1="12" x2="16" y2="12"/>
-															</svg>
-														</span>
-													) }
-												</span>
-											) }
-										/>
-									</MediaUploadCheck>
+														role="button"
+														tabIndex={ -1 }
+													>
+														{ tab.iconImageUrl ? (
+															<>
+																<img src={ tab.iconImageUrl } alt="" className="lpb-icon-tabs__tab-img" />
+																{ index === activeTab && (
+																	<span className="lpb-icon-tabs__tab-icon-hint" aria-hidden="true">✏</span>
+																) }
+															</>
+														) : (
+															<span className="lpb-icon-tabs__tab-icon-placeholder" aria-hidden="true">
+																<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" xmlns="http://www.w3.org/2000/svg">
+																	<rect x="3" y="3" width="18" height="18" rx="2"/>
+																	<line x1="12" y1="8" x2="12" y2="16"/>
+																	<line x1="8" y1="12" x2="16" y2="12"/>
+																</svg>
+															</span>
+														) }
+													</span>
+												) }
+											/>
+										</MediaUploadCheck>
+									) }
 
 									{ /* Remove icon — only shown for the active tab that has an icon */ }
-									{ tab.iconImageUrl && index === activeTab && (
+									{ tabNavStyle !== 'text' && tab.iconImageUrl && index === activeTab && (
 										<button
 											type="button"
 											className="lpb-icon-tabs__tab-icon-remove"

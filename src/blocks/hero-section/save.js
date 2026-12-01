@@ -9,11 +9,13 @@ export default function save( { attributes } ) {
 		badgeShow, badgeLabel, badgeCta, badgeCtaUrl, badgeCtaNewTab, badgeCtaNofollow,
 		headingLevel, heading,
 		description,
+		primaryButtonShow,
 		primaryButtonText, primaryButtonUrl, primaryButtonNewTab, primaryButtonNofollow,
 		primaryBtnFreemiusEnable, primaryBtnFreemiusPluginId, primaryBtnFreemiusPublicKey,
 		primaryBtnFreemiusPlanId, primaryBtnFreemiusBillingCycle, primaryBtnFreemiusLicenses,
 		primaryBtnFreemiusCurrency, primaryBtnFreemiusSandbox,
 		primaryBtnArrow,
+		secondaryButtonShow,
 		secondaryButtonText, secondaryButtonUrl, secondaryButtonNewTab, secondaryButtonNofollow,
 		secondaryBtnArrow,
 		overlayColor, overlayOpacity,
@@ -69,7 +71,7 @@ export default function save( { attributes } ) {
 				/>
 
 				<div className="lpb-hero__cta-row">
-					{ primaryBtnFreemiusEnable ? (
+					{ primaryButtonShow && ( primaryBtnFreemiusEnable ? (
 						primaryBtnArrow ? (
 							<button
 								type="button"
@@ -121,8 +123,8 @@ export default function save( { attributes } ) {
 								value={ primaryButtonText }
 							/>
 						)
-					) }
-					{ secondaryBtnArrow ? (
+					) ) }
+					{ secondaryButtonShow && ( secondaryBtnArrow ? (
 						<a
 							href={ secondaryButtonUrl || undefined }
 							className="lpb-hero__btn lpb-hero__btn--secondary has-arrow"
@@ -141,7 +143,7 @@ export default function save( { attributes } ) {
 							target={ secondaryButtonNewTab ? '_blank' : undefined }
 							value={ secondaryButtonText }
 						/>
-					) }
+					) ) }
 				</div>
 
 				{ socialProofShow && socialProofItems && socialProofItems.length > 0 && (
@@ -158,6 +160,8 @@ export default function save( { attributes } ) {
 											className="lpb-hero__sp-icon-img"
 											alt=""
 											aria-hidden="true"
+											loading="lazy"
+											decoding="async"
 										/>
 									) : (
 										<span
@@ -210,6 +214,8 @@ export default function save( { attributes } ) {
 							className="lpb-hero__media-img"
 							src={ heroMediaImageUrl }
 							alt={ heroMediaType === 'image' ? ( heroMediaImageAlt || '' ) : '' }
+							fetchpriority="high"
+							decoding="async"
 						/>
 						{ heroMediaOverlayEnable && (
 							<div

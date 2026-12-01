@@ -18,6 +18,7 @@
 	--lph-pb: 96px;
 	--lph-pl: 24px;
 	--lph-pr: 24px;
+	--lph-h-maxw: none;
 	--lph-h-color: #171717;
 	--lph-h-size: 48px;
 	--lph-h-ls: -2.4px;
@@ -124,10 +125,8 @@
 		line-height: var(--lph-h-lh);
 		letter-spacing: var(--lph-h-ls);
 		color: var(--lph-h-color);
-		margin: 0 0 24px;
-
-		// Clamp prevents overflow on very small screens even if user sets a large size
-		max-width: 100%;
+		max-width: var(--lph-h-maxw);
+		margin: 0 auto 24px;
 	}
 
 	// ── Description (body-lg) ───────────────────────────────────────────────────

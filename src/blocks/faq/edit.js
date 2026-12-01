@@ -9,14 +9,79 @@ import {
 	PanelBody,
 	ToggleControl,
 	SelectControl,
+	RadioControl,
 	RangeControl,
 	ColorPalette,
 	BaseControl,
 	Button,
 	TextControl,
+	TextareaControl,
+	Notice,
 } from '@wordpress/components';
 
 import { buildSectionStyle, deriveGroups, SHADOW_MAP } from './utils';
+
+const IMPORT_FORMAT_EXAMPLE = `[General]
+Q: How do I get started with this plugin?
+A: Install and activate the plugin from the WordPress dashboard.
+
+Q: Does it work with any theme?
+A: Yes. The blocks render self-contained styles.
+
+[Pricing]
+Q: How much does it cost?
+A: Plans start at $9/month. A free tier is also available.`;
+
+function parseImportText( raw ) {
+	const lines = raw.split( '\n' );
+	const result = [];
+	let group = 'General';
+	let question = null;
+	let answer = null;
+
+	function flush() {
+		if ( question !== null ) {
+			result.push( {
+				id: `faq-${ Date.now() }-${ result.length }`,
+				group,
+				question: question.trim(),
+				answer: ( answer ?? '' ).trim(),
+			} );
+		}
+		question = null;
+		answer = null;
+	}
+
+	for ( const raw of lines ) {
+		const line = raw.trim();
+
+		const groupMatch = line.match( /^\[(.+)\]$/ );
+		if ( groupMatch ) {
+			flush();
+			group = groupMatch[ 1 ].trim();
+			continue;
+		}
+
+		if ( /^Q:/i.test( line ) ) {
+			flush();
+			question = line.replace( /^Q:/i, '' ).trim();
+			answer = '';
+			continue;
+		}
+
+		if ( /^A:/i.test( line ) && question !== null ) {
+			answer = line.replace( /^A:/i, '' ).trim();
+			continue;
+		}
+
+		if ( answer !== null && line !== '' ) {
+			answer += ' ' + line;
+		}
+	}
+
+	flush();
+	return result;
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
@@ -34,6 +99,10 @@ export default function Edit( { attributes, setAttributes } ) {
 	} = attributes;
 
 	const [ activeTab, setActiveTab ] = useState( 'all' );
+	const [ importText, setImportText ] = useState( '' );
+	const [ importFeedback, setImportFeedback ] = useState( null ); // { type: 'success'|'error', message }
+	const [ importMode, setImportMode ] = useState( 'replace' ); // 'replace' | 'keep'
+	const [ importSkipDuplicates, setImportSkipDuplicates ] = useState( true );
 
 	const groups = deriveGroups( items );
 
@@ -179,6 +248,127 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ __( '+ Add item', 'landing-page-blocks' ) }
 						</Button>
 					) }
+				</PanelBody>
+
+				<PanelBody title={ __( 'Import FAQ Content', 'landing-page-blocks' ) } initialOpen={ false }>
+					<p style={ { margin: '0 0 8px', fontSize: '12px', color: '#757575' } }>
+						{ __( 'Paste AI-generated FAQ content below. Use the format shown — each [Category] groups the questions that follow it.', 'landing-page-blocks' ) }
+					</p>
+
+					<div style={ { background: '#f5f5f5', border: '1px solid #e0e0e0', borderRadius: '4px', padding: '10px 12px', marginBottom: '12px' } }>
+						<p style={ { margin: '0 0 6px', fontSize: '11px', fontWeight: 600, color: '#3c434a', textTransform: 'uppercase', letterSpacing: '.5px' } }>
+							{ __( 'Expected format', 'landing-page-blocks' ) }
+						</p>
+						<pre style={ { margin: 0, fontSize: '11px', lineHeight: '1.6', color: '#3c434a', whiteSpace: 'pre-wrap', fontFamily: 'ui-monospace, monospace' } }>{ IMPORT_FORMAT_EXAMPLE }</pre>
+					</div>
+
+					<RadioControl
+						label={ __( 'Import mode', 'landing-page-blocks' ) }
+						selected={ importMode }
+						options={ [
+							{ label: __( 'Replace all current items', 'landing-page-blocks' ), value: 'replace' },
+							{ label: __( 'Keep existing, append new', 'landing-page-blocks' ), value: 'keep' },
+						] }
+						onChange={ ( val ) => {
+							setImportMode( val );
+							setImportFeedback( null );
+						} }
+					/>
+
+					{ importMode === 'keep' && (
+						<ToggleControl
+							label={ __( 'Skip if question title already exists', 'landing-page-blocks' ) }
+							checked={ importSkipDuplicates }
+							onChange={ setImportSkipDuplicates }
+							__nextHasNoMarginBottom
+						/>
+					) }
+
+					<TextareaControl
+						label={ __( 'Paste content here', 'landing-page-blocks' ) }
+						value={ importText }
+						onChange={ ( val ) => {
+							setImportText( val );
+							setImportFeedback( null );
+						} }
+						rows={ 10 }
+						placeholder={ IMPORT_FORMAT_EXAMPLE }
+						__nextHasNoMarginBottom
+					/>
+
+					{ importFeedback && (
+						<Notice
+							status={ importFeedback.type }
+							isDismissible={ false }
+							style={ { margin: '8px 0 0' } }
+						>
+							{ importFeedback.message }
+						</Notice>
+					) }
+
+					<div style={ { display: 'flex', gap: '8px', marginTop: '12px' } }>
+						<Button
+							variant="primary"
+							__next40pxDefaultSize
+							onClick={ () => {
+								const parsed = parseImportText( importText );
+								if ( parsed.length === 0 ) {
+									setImportFeedback( { type: 'error', message: __( 'No valid FAQ items found. Check the format and try again.', 'landing-page-blocks' ) } );
+									return;
+								}
+
+								let newItems;
+								let skippedCount = 0;
+
+								if ( importMode === 'replace' ) {
+									newItems = parsed;
+								} else {
+									let toAdd = parsed;
+									if ( importSkipDuplicates ) {
+										const existingTitles = new Set(
+											items.map( ( item ) =>
+												( item.question || '' ).replace( /<[^>]+>/g, '' ).trim().toLowerCase()
+											)
+										);
+										toAdd = parsed.filter( ( item ) => {
+											if ( existingTitles.has( item.question.trim().toLowerCase() ) ) {
+												skippedCount++;
+												return false;
+											}
+											return true;
+										} );
+									}
+									newItems = [ ...items, ...toAdd ];
+								}
+
+								const addedCount = importMode === 'replace' ? parsed.length : newItems.length - items.length;
+								setAttributes( { items: newItems } );
+								setImportText( '' );
+
+								let message = addedCount === 1
+									? __( '1 FAQ item imported.', 'landing-page-blocks' )
+									: `${ addedCount } ${ __( 'FAQ items imported.', 'landing-page-blocks' ) }`;
+								if ( skippedCount > 0 ) {
+									message += ' ' + ( skippedCount === 1
+										? __( '1 duplicate skipped.', 'landing-page-blocks' )
+										: `${ skippedCount } ${ __( 'duplicates skipped.', 'landing-page-blocks' ) }` );
+								}
+								setImportFeedback( { type: 'success', message } );
+							} }
+						>
+							{ __( 'Import', 'landing-page-blocks' ) }
+						</Button>
+						<Button
+							variant="tertiary"
+							__next40pxDefaultSize
+							onClick={ () => {
+								setImportText( '' );
+								setImportFeedback( null );
+							} }
+						>
+							{ __( 'Clear', 'landing-page-blocks' ) }
+						</Button>
+					</div>
 				</PanelBody>
 
 				<PanelBody title={ __( 'Accordion', 'landing-page-blocks' ) } initialOpen={ false }>

@@ -19,13 +19,15 @@ import {
 
 import { buildSectionStyle, SHADOW_MAP } from './utils';
 
-function StarRow( { rating } ) {
+function StarRow( { rating, onChange } ) {
 	return (
 		<div className="lpb-testimonials__stars" aria-hidden="true">
 			{ Array.from( { length: 5 } ).map( ( _, i ) => (
 				<span
 					key={ i }
 					className={ `lpb-testimonials__star${ i < rating ? ' lpb-testimonials__star--filled' : '' }` }
+					onClick={ onChange ? () => onChange( i + 1 ) : undefined }
+					style={ onChange ? { cursor: 'pointer' } : undefined }
 				>
 					★
 				</span>
@@ -449,7 +451,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<div className="lpb-testimonials__grid">
 						{ items.map( ( item, index ) => (
 							<div key={ item.id || index } className="lpb-testimonials__card">
-								<StarRow rating={ item.rating } />
+								<StarRow rating={ item.rating } onChange={ ( val ) => updateItem( index, 'rating', val ) } />
 
 								<RichText
 									tagName="p"
@@ -461,26 +463,59 @@ export default function Edit( { attributes, setAttributes } ) {
 								/>
 
 								<div className="lpb-testimonials__author">
-									<div className="lpb-testimonials__avatar">
-										{ item.avatarUrl ? (
-											<img
-												src={ item.avatarUrl }
-												className="lpb-testimonials__avatar-img"
-												alt=""
-											/>
-										) : (
-											<span className="lpb-testimonials__avatar-placeholder">
-												{ ( item.authorName || 'A' ).replace( /^@/, '' ).charAt( 0 ).toUpperCase() }
-											</span>
-										) }
-									</div>
+									<MediaUploadCheck>
+										<MediaUpload
+											onSelect={ ( media ) =>
+												setAttributes( {
+													items: items.map( ( it, i ) =>
+														i === index
+															? { ...it, avatarUrl: media.url, avatarId: media.id }
+															: it
+													),
+												} )
+											}
+											allowedTypes={ [ 'image' ] }
+											value={ item.avatarId }
+											render={ ( { open } ) => (
+												<button
+													type="button"
+													onClick={ open }
+													className="lpb-testimonials__avatar"
+													style={ { border: 'none', padding: 0, cursor: 'pointer' } }
+													title={ __( 'Click to change avatar', 'landing-page-blocks' ) }
+												>
+													{ item.avatarUrl ? (
+														<img
+															src={ item.avatarUrl }
+															className="lpb-testimonials__avatar-img"
+															alt=""
+														/>
+													) : (
+														<span className="lpb-testimonials__avatar-placeholder">
+															{ ( item.authorName || 'A' ).replace( /^@/, '' ).charAt( 0 ).toUpperCase() }
+														</span>
+													) }
+												</button>
+											) }
+										/>
+									</MediaUploadCheck>
 									<div className="lpb-testimonials__author-info">
-										<span className="lpb-testimonials__author-name">
-											{ item.authorName || __( 'Author name', 'landing-page-blocks' ) }
-										</span>
-										<span className="lpb-testimonials__author-source">
-											{ item.authorSource || __( 'Source', 'landing-page-blocks' ) }
-										</span>
+										<RichText
+											tagName="span"
+											className="lpb-testimonials__author-name"
+											value={ item.authorName }
+											onChange={ ( val ) => updateItem( index, 'authorName', val ) }
+											allowedFormats={ [] }
+											placeholder={ __( '@username', 'landing-page-blocks' ) }
+										/>
+										<RichText
+											tagName="span"
+											className="lpb-testimonials__author-source"
+											value={ item.authorSource }
+											onChange={ ( val ) => updateItem( index, 'authorSource', val ) }
+											allowedFormats={ [] }
+											placeholder={ __( 'Source', 'landing-page-blocks' ) }
+										/>
 									</div>
 								</div>
 							</div>

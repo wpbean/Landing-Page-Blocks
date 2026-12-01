@@ -35,6 +35,8 @@ export default function save( { attributes } ) {
 										src={ item.iconImageUrl }
 										className="lpb-benefit-cards__icon-img"
 										alt=""
+										loading="lazy"
+										decoding="async"
 									/>
 								) : (
 									<span className="lpb-benefit-cards__icon-emoji">{ item.icon }</span>

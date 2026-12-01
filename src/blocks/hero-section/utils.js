@@ -9,7 +9,7 @@ export function buildSectionStyle( attrs ) {
 		backgroundImageRepeat, backgroundImageAttachment,
 		solidBgColor,
 		paddingTop, paddingBottom, paddingLeft, paddingRight,
-		headingColor, headingFontSize, headingLetterSpacing, headingLineHeight,
+		headingMaxWidth, headingColor, headingFontSize, headingLetterSpacing, headingLineHeight,
 		descriptionColor, descriptionFontSize, descriptionMaxWidth,
 		badgeBgColor, badgeLabelColor, badgeCtaColor,
 		badgeBorderColor, badgeBorderWidth, badgeBorderStyle, badgeBorderRadius,
@@ -28,6 +28,7 @@ export function buildSectionStyle( attrs ) {
 		'--lph-pl': `${ paddingLeft }px`,
 		'--lph-pr': `${ paddingRight }px`,
 		// Heading
+		'--lph-h-maxw': headingMaxWidth > 0 ? `${ headingMaxWidth }px` : 'none',
 		'--lph-h-color': headingColor,
 		'--lph-h-size': `${ headingFontSize }px`,
 		'--lph-h-ls': `${ headingLetterSpacing }px`,

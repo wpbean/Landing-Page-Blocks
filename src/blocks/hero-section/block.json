@@ -25,6 +25,7 @@
 		"badgeBorderRadius": { "type": "number", "default": 9999 },
 		"badgeBoxShadow": { "type": "boolean", "default": true },
 
+		"headingMaxWidth": { "type": "number", "default": 0 },
 		"headingLevel": { "type": "string", "default": "h1" },
 		"heading": { "type": "string", "default": "Build and deploy on the AI Cloud." },
 		"headingColor": { "type": "string", "default": "#171717" },
@@ -37,6 +38,7 @@
 		"descriptionFontSize": { "type": "number", "default": 18 },
 		"descriptionMaxWidth": { "type": "number", "default": 620 },
 
+		"primaryButtonShow": { "type": "boolean", "default": true },
 		"primaryButtonText": { "type": "string", "default": "Start Deploying" },
 		"primaryButtonUrl": { "type": "string", "default": "" },
 		"primaryButtonNewTab": { "type": "boolean", "default": false },
@@ -53,6 +55,7 @@
 		"primaryBtnFreemiusCurrency": { "type": "string", "default": "usd" },
 		"primaryBtnFreemiusSandbox": { "type": "boolean", "default": false },
 
+		"secondaryButtonShow": { "type": "boolean", "default": true },
 		"secondaryButtonText": { "type": "string", "default": "Get a Demo" },
 		"secondaryButtonUrl": { "type": "string", "default": "" },
 		"secondaryButtonNewTab": { "type": "boolean", "default": false },

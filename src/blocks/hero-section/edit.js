@@ -79,8 +79,9 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 		badgeShow, badgeLabel, badgeCta, badgeCtaUrl, badgeCtaNewTab, badgeCtaNofollow,
 		badgeBgColor, badgeLabelColor, badgeCtaColor,
 		badgeBorderColor, badgeBorderWidth, badgeBorderStyle, badgeBorderRadius, badgeBoxShadow,
-		headingLevel, heading, headingColor, headingFontSize, headingLetterSpacing, headingLineHeight,
+		headingMaxWidth, headingLevel, heading, headingColor, headingFontSize, headingLetterSpacing, headingLineHeight,
 		description, descriptionColor, descriptionFontSize, descriptionMaxWidth,
+		primaryButtonShow,
 		primaryButtonText, primaryButtonUrl, primaryButtonNewTab, primaryButtonNofollow,
 		primaryBtnBgColor, primaryBtnTextColor,
 		primaryBtnFreemiusEnable, primaryBtnFreemiusPluginIndex,
@@ -88,6 +89,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 		primaryBtnFreemiusPlanId, primaryBtnFreemiusBillingCycle, primaryBtnFreemiusLicenses,
 		primaryBtnFreemiusCurrency, primaryBtnFreemiusSandbox,
 		primaryBtnArrow,
+		secondaryButtonShow,
 		secondaryButtonText, secondaryButtonUrl, secondaryButtonNewTab, secondaryButtonNofollow,
 		secondaryBtnBgColor, secondaryBtnTextColor,
 		secondaryBtnBorderColor, secondaryBtnBorderWidth, secondaryBtnBorderStyle, secondaryBtnBoxShadow,
@@ -411,6 +413,11 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 
 				{ /* Primary Button */ }
 				<PanelBody title={ __( 'Primary Button', 'landing-page-blocks' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Show primary button', 'landing-page-blocks' ) }
+						checked={ primaryButtonShow }
+						onChange={ ( val ) => setAttributes( { primaryButtonShow: val } ) }
+					/>
 					<ToggleControl
 						label={ __( 'Open Freemius checkout popup', 'landing-page-blocks' ) }
 						help={ primaryBtnFreemiusEnable
@@ -746,6 +753,15 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						onChange={ ( val ) => setAttributes( { headingLevel: val } ) }
 					/>
 					<RangeControl
+						label={ __( 'Max width (px)', 'landing-page-blocks' ) }
+						value={ headingMaxWidth || undefined }
+						onChange={ ( val ) => setAttributes( { headingMaxWidth: val ?? 0 } ) }
+						min={ 200 } max={ 1400 } step={ 10 }
+						allowReset
+						resetFallbackValue={ 0 }
+						help={ __( 'Leave blank for no limit.', 'landing-page-blocks' ) }
+					/>
+					<RangeControl
 						label={ __( 'Font size (px)', 'landing-page-blocks' ) }
 						value={ headingFontSize }
 						onChange={ ( val ) => setAttributes( { headingFontSize: val } ) }
@@ -853,6 +869,11 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Secondary Button Style', 'landing-page-blocks' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Show secondary button', 'landing-page-blocks' ) }
+						checked={ secondaryButtonShow }
+						onChange={ ( val ) => setAttributes( { secondaryButtonShow: val } ) }
+					/>
 					<BaseControl label={ __( 'Background', 'landing-page-blocks' ) }>
 						<ColorPalette value={ secondaryBtnBgColor } onChange={ ( val ) => setAttributes( { secondaryBtnBgColor: val || '#ffffff' } ) } />
 					</BaseControl>
@@ -1016,7 +1037,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					/>
 
 					<div className="lpb-hero__cta-row">
-						<span ref={ primaryRef } style={ { display: 'inline-flex' } }>
+						{ primaryButtonShow && <span ref={ primaryRef } style={ { display: 'inline-flex' } }>
 							{ primaryBtnArrow ? (
 								<span className="lpb-hero__btn lpb-hero__btn--primary has-arrow">
 									<RichText
@@ -1038,8 +1059,8 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 									placeholder={ __( 'Primary button', 'landing-page-blocks' ) }
 								/>
 							) }
-						</span>
-						<span ref={ secondaryRef } style={ { display: 'inline-flex' } }>
+						</span> }
+						{ secondaryButtonShow && <span ref={ secondaryRef } style={ { display: 'inline-flex' } }>
 							{ secondaryBtnArrow ? (
 								<span className="lpb-hero__btn lpb-hero__btn--secondary has-arrow">
 									<RichText
@@ -1061,7 +1082,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 									placeholder={ __( 'Secondary button', 'landing-page-blocks' ) }
 								/>
 							) }
-						</span>
+						</span> }
 					</div>
 
 					{ /* Social proof strip */ }

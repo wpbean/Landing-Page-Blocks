@@ -53,6 +53,8 @@ export default function save( { attributes } ) {
 										src={ item.iconImageUrl }
 										className="lpb-feature-grid__icon-img"
 										alt=""
+										loading="lazy"
+										decoding="async"
 									/>
 								) : (
 									<span className="lpb-feature-grid__icon">{ item.icon }</span>

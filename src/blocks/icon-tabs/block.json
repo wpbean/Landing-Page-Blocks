@@ -23,15 +23,20 @@
 		"paddingLeft":    { "type": "number", "default": 24 },
 		"paddingRight":   { "type": "number", "default": 24 },
 
+		"tabNavStyle":         { "type": "string", "default": "icon" },
 		"tabNavBgColor":       { "type": "string", "default": "#fafafa" },
 		"activeTabBgColor":    { "type": "string", "default": "#ffffff" },
 		"activeTabShadow":     { "type": "string", "default": "subtle" },
+		"textTabBorderColor":       { "type": "string", "default": "#ebebeb" },
+		"textTabBorderHoverColor":  { "type": "string", "default": "#a1a1a1" },
+		"textTabBorderActiveColor": { "type": "string", "default": "transparent" },
 		"tabIconSize":         { "type": "number", "default": 40 },
 		"tabNavItemMinWidth":    { "type": "number",  "default": 80 },
 		"tabNavRows":            { "type": "number",  "default": 1 },
 		"tabNavGap":             { "type": "number",  "default": 4 },
 		"tabNavPadding":         { "type": "number",  "default": 6 },
 		"tabImageBrowserMockup": { "type": "boolean", "default": false },
+		"tabImageLightbox":      { "type": "boolean", "default": true },
 
 		"tabs": {
 			"type": "array",

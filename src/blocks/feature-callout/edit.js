@@ -16,13 +16,22 @@ import {
 	RadioControl,
 	ColorPalette,
 	BaseControl,
-	Button,
 	Popover,
 	GradientPicker,
 	TextControl,
 } from '@wordpress/components';
 
 import { buildSectionStyle, buildContainerBg } from './utils';
+
+function ImageUploadPlaceholderIcon() {
+	return (
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+			<rect x="3" y="3" width="18" height="18" rx="2"/>
+			<circle cx="8.5" cy="8.5" r="1.5"/>
+			<polyline points="21 15 16 10 5 21"/>
+		</svg>
+	);
+}
 
 function CheckIcon( { color = 'currentColor' } ) {
 	return (
@@ -76,14 +85,14 @@ export default function Edit( { attributes, setAttributes } ) {
 		mediaPosition, columnGap, contentWidth,
 		headingLevel, heading, headingColor, headingFontSize, headingLetterSpacing, headingLineHeight,
 		description, descriptionColor, descriptionFontSize,
-		checklistColumns, checkIconColor, checkTextColor, checkTextSize, checkItems,
+		showChecklist, checklistColumns, checkIconColor, checkTextColor, checkTextSize, checkItems,
 		primaryButtonShow, primaryButtonText, primaryButtonUrl, primaryButtonNewTab, primaryButtonNofollow,
 		primaryBtnBgColor, primaryBtnTextColor, primaryBtnRadius, primaryBtnArrow,
 		secondaryButtonShow, secondaryButtonText, secondaryButtonUrl, secondaryButtonNewTab, secondaryButtonNofollow,
 		secondaryBtnBgColor, secondaryBtnTextColor, secondaryBtnBorderColor, secondaryBtnRadius, secondaryBtnArrow,
 		buttonSize,
 		mediaImageUrl, mediaImageId, mediaImageAlt,
-		mediaBorderRadius, mediaShowBrowserChrome, mediaPanelBgColor, mediaPanelShadow,
+		mediaBorderRadius, mediaShowBrowserChrome, mediaPanelBgColor, mediaPanelShadow, mediaLightbox,
 	} = attributes;
 
 	const [ activeLinkBtn, setActiveLinkBtn ] = useState( null );
@@ -249,47 +258,18 @@ export default function Edit( { attributes, setAttributes } ) {
 
 				<PanelBody title={ __( 'Media', 'landing-page-blocks' ) } initialOpen={ false }>
 					<ToggleControl
+						label={ __( 'Enable lightbox', 'landing-page-blocks' ) }
+						help={ __( 'Opens the image full-screen when clicked on the frontend.', 'landing-page-blocks' ) }
+						checked={ mediaLightbox }
+						onChange={ ( val ) => setAttributes( { mediaLightbox: val } ) }
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
 						label={ __( 'Show browser chrome', 'landing-page-blocks' ) }
 						checked={ mediaShowBrowserChrome }
 						onChange={ ( val ) => setAttributes( { mediaShowBrowserChrome: val } ) }
 						__nextHasNoMarginBottom
 					/>
-					<MediaUploadCheck>
-						<MediaUpload
-							onSelect={ ( media ) => setAttributes( {
-								mediaImageUrl: media.url,
-								mediaImageId:  media.id,
-								mediaImageAlt: media.alt || '',
-							} ) }
-							allowedTypes={ [ 'image' ] }
-							value={ mediaImageId }
-							render={ ( { open } ) => (
-								<div style={ { display: 'flex', flexDirection: 'column', gap: '6px' } }>
-									{ mediaImageUrl && (
-										<img
-											src={ mediaImageUrl }
-											alt=""
-											style={ { width: '100%', height: '80px', objectFit: 'cover', borderRadius: '4px' } }
-										/>
-									) }
-									<Button variant="secondary" onClick={ open } __next40pxDefaultSize>
-										{ mediaImageUrl
-											? __( 'Change image', 'landing-page-blocks' )
-											: __( 'Select image', 'landing-page-blocks' ) }
-									</Button>
-									{ mediaImageUrl && (
-										<Button
-											variant="link"
-											isDestructive
-											onClick={ () => setAttributes( { mediaImageUrl: '', mediaImageId: 0, mediaImageAlt: '' } ) }
-										>
-											{ __( 'Remove image', 'landing-page-blocks' ) }
-										</Button>
-									) }
-								</div>
-							) }
-						/>
-					</MediaUploadCheck>
 				</PanelBody>
 			</InspectorControls>
 
@@ -342,6 +322,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Checklist', 'landing-page-blocks' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Show checklist', 'landing-page-blocks' ) }
+						checked={ showChecklist }
+						onChange={ ( val ) => setAttributes( { showChecklist: val } ) }
+						__nextHasNoMarginBottom
+					/>
 					<SelectControl
 						label={ __( 'Columns', 'landing-page-blocks' ) }
 						value={ String( checklistColumns ) }
@@ -530,41 +516,45 @@ export default function Edit( { attributes, setAttributes } ) {
 								/>
 
 								{ /* ── Checklist — inline editable ── */ }
-								<ul className="lpb-feature-callout__checklist">
-									{ checkItems.map( ( item, index ) => (
-										<li key={ item.id } className="lpb-feature-callout__check-item">
-											<span className="lpb-feature-callout__check-icon">
-												<CheckIcon color={ checkIconColor } />
-											</span>
-											<RichText
-												tagName="span"
-												className="lpb-feature-callout__check-text"
-												value={ item.text }
-												onChange={ ( val ) => updateCheckItem( index, val ) }
-												allowedFormats={ [ 'core/bold' ] }
-												placeholder={ __( 'Feature item…', 'landing-page-blocks' ) }
-											/>
-											{ checkItems.length > 1 && (
-												<button
-													className="lpb-feature-callout__check-remove"
-													onClick={ () => removeCheckItem( index ) }
-													aria-label={ __( 'Remove item', 'landing-page-blocks' ) }
-													type="button"
-												>
-													✕
-												</button>
-											) }
-										</li>
-									) ) }
-								</ul>
-								{ checkItems.length < 20 && (
-									<button
-										className="lpb-feature-callout__check-add"
-										onClick={ addCheckItem }
-										type="button"
-									>
-										+ { __( 'Add item', 'landing-page-blocks' ) }
-									</button>
+								{ showChecklist && (
+									<>
+										{ checkItems.length > 0 && (
+											<ul className="lpb-feature-callout__checklist">
+												{ checkItems.map( ( item, index ) => (
+													<li key={ item.id } className="lpb-feature-callout__check-item">
+														<span className="lpb-feature-callout__check-icon">
+															<CheckIcon color={ checkIconColor } />
+														</span>
+														<RichText
+															tagName="span"
+															className="lpb-feature-callout__check-text"
+															value={ item.text }
+															onChange={ ( val ) => updateCheckItem( index, val ) }
+															allowedFormats={ [ 'core/bold' ] }
+															placeholder={ __( 'Feature item…', 'landing-page-blocks' ) }
+														/>
+														<button
+															className="lpb-feature-callout__check-remove"
+															onClick={ () => removeCheckItem( index ) }
+															aria-label={ __( 'Remove item', 'landing-page-blocks' ) }
+															type="button"
+														>
+															✕
+														</button>
+													</li>
+												) ) }
+											</ul>
+										) }
+										{ checkItems.length < 20 && (
+											<button
+												className="lpb-feature-callout__check-add"
+												onClick={ addCheckItem }
+												type="button"
+											>
+												+ { __( 'Add item', 'landing-page-blocks' ) }
+											</button>
+										) }
+									</>
 								) }
 
 								{ /* ── CTA row ── */ }
@@ -663,30 +653,47 @@ export default function Edit( { attributes, setAttributes } ) {
 												allowedTypes={ [ 'image' ] }
 												value={ mediaImageId }
 												render={ ( { open } ) => (
-													mediaImageUrl ? (
-														<img
-															src={ mediaImageUrl }
-															alt={ mediaImageAlt }
-															className="lpb-feature-callout__media-img"
-															onClick={ open }
-															role="button"
-															tabIndex={ 0 }
-															onKeyDown={ ( e ) => e.key === 'Enter' && open() }
-															style={ { cursor: 'pointer' } }
-														/>
-													) : (
-														<button
-															className="lpb-feature-callout__media-placeholder"
-															onClick={ open }
-															type="button"
-														>
-															{ __( '+ Select image', 'landing-page-blocks' ) }
-														</button>
-													)
+													<div
+														className={ `lpb-feature-callout__media-img-area${ ! mediaImageUrl ? ' lpb-feature-callout__media-img-area--empty' : '' }` }
+														onClick={ open }
+														role="button"
+														tabIndex={ 0 }
+														onKeyDown={ ( e ) => { if ( e.key === 'Enter' ) open(); } }
+														title={ mediaImageUrl
+															? __( 'Click to change image', 'landing-page-blocks' )
+															: __( 'Click to upload image', 'landing-page-blocks' ) }
+													>
+														{ mediaImageUrl ? (
+															<>
+																<img
+																	src={ mediaImageUrl }
+																	alt={ mediaImageAlt }
+																	className="lpb-feature-callout__media-img"
+																/>
+																<span className="lpb-feature-callout__media-img-hint" aria-hidden="true">
+																	✏ { __( 'Change image', 'landing-page-blocks' ) }
+																</span>
+															</>
+														) : (
+															<div className="lpb-feature-callout__media-img-placeholder">
+																<ImageUploadPlaceholderIcon />
+																<span>{ __( 'Click to upload image', 'landing-page-blocks' ) }</span>
+															</div>
+														) }
+													</div>
 												) }
 											/>
 										</MediaUploadCheck>
 									</div>
+									{ mediaImageUrl && (
+										<button
+											type="button"
+											className="lpb-feature-callout__media-img-remove"
+											onClick={ () => setAttributes( { mediaImageUrl: '', mediaImageId: 0, mediaImageAlt: '' } ) }
+										>
+											{ __( 'Remove image', 'landing-page-blocks' ) }
+										</button>
+									) }
 								</div>
 							</div>
 

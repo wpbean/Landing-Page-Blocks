@@ -37,6 +37,7 @@ function lpbOpenVideoModal( rawUrl ) {
 	const iframe = document.createElement( 'iframe' );
 	iframe.src = embedUrl;
 	iframe.setAttribute( 'allow', 'autoplay; fullscreen; picture-in-picture' );
+	iframe.setAttribute( 'referrerpolicy', 'strict-origin-when-cross-origin' );
 	iframe.allowFullscreen = true;
 	iframe.title = 'Video player';
 

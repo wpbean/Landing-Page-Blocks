@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lpb/container",
+	"version": "0.1.0",
+	"title": "Container",
+	"category": "landing-page-blocks-wpbean",
+	"description": "A flexible section wrapper for any inner blocks. Control background, padding, max-width, border radius, and shadow. The default max-width comes from the global plugin setting.",
+	"keywords": [ "container", "section", "wrapper", "layout", "inner blocks" ],
+	"textdomain": "landing-page-blocks",
+	"attributes": {
+		"sectionId":      { "type": "string",  "default": "" },
+		"sectionBgColor": { "type": "string",  "default": "#fafafa" },
+		"paddingTop":     { "type": "number",  "default": 64 },
+		"paddingBottom":  { "type": "number",  "default": 64 },
+		"paddingLeft":    { "type": "number",  "default": 24 },
+		"paddingRight":   { "type": "number",  "default": 24 },
+
+		"containerUseGlobalWidth": { "type": "boolean", "default": true },
+		"containerMaxWidth":       { "type": "number",  "default": 1200 },
+
+		"containerBgType":    { "type": "string", "default": "none" },
+		"containerBgColor":   { "type": "string", "default": "#ffffff" },
+		"containerGradient":  { "type": "string", "default": "" },
+
+		"containerBorderRadius":  { "type": "number", "default": 0 },
+		"containerShadowLevel":   { "type": "string", "default": "none" },
+
+		"containerPaddingTop":    { "type": "number", "default": 0 },
+		"containerPaddingBottom": { "type": "number", "default": 0 },
+		"containerPaddingLeft":   { "type": "number", "default": 0 },
+		"containerPaddingRight":  { "type": "number", "default": 0 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

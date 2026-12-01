@@ -32,8 +32,10 @@ export default function save( { attributes } ) {
 				{ showTopImage && topImageUrl && (
 					<img
 						src={ topImageUrl }
-						alt={ topImageAlt }
+						alt={ topImageAlt || '' }
 						className="lpb-cta-band__top-image"
+						loading="lazy"
+						decoding="async"
 					/>
 				) }
 

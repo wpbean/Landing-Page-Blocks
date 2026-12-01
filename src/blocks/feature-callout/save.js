@@ -1,6 +1,31 @@
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { buildSectionStyle, buildContainerBg, SHADOW_MAP } from './utils';
 
+function stripHtml( html ) {
+	return html ? html.replace( /<[^>]*>/g, '' ).replace( /&amp;/g, '&' ).replace( /&lt;/g, '<' ).replace( /&gt;/g, '>' ).replace( /&quot;/g, '"' ).replace( /&#039;/g, "'" ).trim() : '';
+}
+
+function buildSchema( attributes ) {
+	const { heading, description, showChecklist, checkItems, primaryButtonUrl } = attributes;
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		name: stripHtml( heading ),
+		description: stripHtml( description ),
+		itemListElement: showChecklist
+			? checkItems.map( ( item, index ) => ( {
+					'@type': 'ListItem',
+					position: index + 1,
+					name: stripHtml( item.text ),
+			  } ) )
+			: [],
+	};
+	if ( primaryButtonUrl ) {
+		schema.url = primaryButtonUrl;
+	}
+	return JSON.stringify( schema );
+}
+
 function CheckIcon( { color = 'currentColor' } ) {
 	return (
 		<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
@@ -26,11 +51,11 @@ export default function save( { attributes } ) {
 		mediaPosition,
 		headingLevel, heading,
 		description,
-		checkItems, checkIconColor,
+		showChecklist, checkItems, checkIconColor,
 		primaryButtonShow, primaryButtonText, primaryButtonUrl, primaryButtonNewTab, primaryButtonNofollow, primaryBtnArrow,
 		secondaryButtonShow, secondaryButtonText, secondaryButtonUrl, secondaryButtonNewTab, secondaryButtonNofollow, secondaryBtnArrow,
 		buttonSize,
-		mediaImageUrl, mediaImageAlt, mediaShowBrowserChrome,
+		mediaImageUrl, mediaImageAlt, mediaShowBrowserChrome, mediaLightbox,
 	} = attributes;
 
 	const containerStyle = {
@@ -48,6 +73,11 @@ export default function save( { attributes } ) {
 				id: sectionId || undefined,
 			} ) }
 		>
+			{ /* eslint-disable-next-line react/no-danger */ }
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={ { __html: buildSchema( attributes ) } }
+			/>
 			<div className="lpb-feature-callout__outer">
 				<div className="lpb-feature-callout__container" style={ containerStyle }>
 					<div className={ `lpb-feature-callout__cols${ mediaPosition === 'left' ? ' is-media-left' : '' }` }>
@@ -65,20 +95,22 @@ export default function save( { attributes } ) {
 								value={ description }
 							/>
 
-							<ul className="lpb-feature-callout__checklist">
-								{ checkItems.map( ( item ) => (
-									<li key={ item.id } className="lpb-feature-callout__check-item">
-										<span className="lpb-feature-callout__check-icon">
-											<CheckIcon color={ checkIconColor } />
-										</span>
-										<RichText.Content
-											tagName="span"
-											className="lpb-feature-callout__check-text"
-											value={ item.text }
-										/>
-									</li>
-								) ) }
-							</ul>
+							{ showChecklist && checkItems.length > 0 && (
+								<ul className="lpb-feature-callout__checklist">
+									{ checkItems.map( ( item ) => (
+										<li key={ item.id } className="lpb-feature-callout__check-item">
+											<span className="lpb-feature-callout__check-icon">
+												<CheckIcon color={ checkIconColor } />
+											</span>
+											<RichText.Content
+												tagName="span"
+												className="lpb-feature-callout__check-text"
+												value={ item.text }
+											/>
+										</li>
+									) ) }
+								</ul>
+							) }
 
 							{ ( primaryButtonShow || secondaryButtonShow ) && (
 								<div className={ `lpb-feature-callout__cta-row is-${ buttonSize }` }>
@@ -128,12 +160,30 @@ export default function save( { attributes } ) {
 								) }
 								<div className="lpb-feature-callout__media-img-wrap">
 									{ mediaImageUrl ? (
-										<img
-											src={ mediaImageUrl }
-											alt={ mediaImageAlt || '' }
-											className="lpb-feature-callout__media-img"
-											loading="lazy"
-										/>
+										mediaLightbox ? (
+											<button
+												className="lpb-feature-callout__media-lightbox-btn"
+												type="button"
+												data-lpb-lightbox-trigger=""
+												data-lpb-lightbox-src={ mediaImageUrl }
+												data-lpb-lightbox-alt={ mediaImageAlt || '' }
+												aria-label={ mediaImageAlt ? `Enlarge: ${ mediaImageAlt }` : 'Enlarge image' }
+											>
+												<img
+													src={ mediaImageUrl }
+													alt={ mediaImageAlt || '' }
+													className="lpb-feature-callout__media-img"
+													loading="lazy"
+												/>
+											</button>
+										) : (
+											<img
+												src={ mediaImageUrl }
+												alt={ mediaImageAlt || '' }
+												className="lpb-feature-callout__media-img"
+												loading="lazy"
+											/>
+										)
 									) : (
 										<div className="lpb-feature-callout__media-empty" aria-hidden="true" />
 									) }
