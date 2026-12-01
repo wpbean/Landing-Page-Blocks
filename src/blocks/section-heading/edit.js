@@ -232,8 +232,9 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 						<RangeControl
 							label={ __( 'Max width (px)', 'landing-page-blocks' ) }
-							value={ longContentMaxWidth }
-							onChange={ ( val ) => setAttributes( { longContentMaxWidth: val } ) }
+							value={ longContentMaxWidth ?? undefined }
+							onChange={ ( val ) => setAttributes( { longContentMaxWidth: typeof val === 'number' ? val : null } ) }
+							help={ __( 'Leave empty to follow the container width.', 'landing-page-blocks' ) }
 							min={ 200 } max={ 1200 }
 							__nextHasNoMarginBottom
 						/>

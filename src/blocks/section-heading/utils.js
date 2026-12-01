@@ -17,7 +17,7 @@ export function buildSectionStyle( attributes ) {
 		longContentColor, longContentFontSize, longContentMaxWidth,
 	} = attributes;
 
-	return {
+	const style = {
 		'--lsh-bg':               sectionBgColor,
 		'--lsh-pt':               `${ paddingTop }px`,
 		'--lsh-pb':               `${ paddingBottom }px`,
@@ -36,6 +36,12 @@ export function buildSectionStyle( attributes ) {
 		'--lsh-eyebrow-color':    eyebrowColor,
 		'--lsh-long-color':       longContentColor,
 		'--lsh-long-size':        `${ longContentFontSize }px`,
-		'--lsh-long-max-width':   `${ longContentMaxWidth }px`,
 	};
+
+	// Empty max-width → emit nothing so the text follows the container width.
+	if ( typeof longContentMaxWidth === 'number' ) {
+		style[ '--lsh-long-max-width' ] = `${ longContentMaxWidth }px`;
+	}
+
+	return style;
 }

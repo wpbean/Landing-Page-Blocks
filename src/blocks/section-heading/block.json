@@ -33,7 +33,7 @@
 		"longContent":         { "type": "string",  "default": "" },
 		"longContentColor":    { "type": "string",  "default": "#4d4d4d" },
 		"longContentFontSize": { "type": "number",  "default": 16 },
-		"longContentMaxWidth": { "type": "number",  "default": 720 },
+		"longContentMaxWidth": { "type": [ "number", "null" ],  "default": 720 },
 
 		"textAlign":       { "type": "string", "default": "center" },
 		"contentMaxWidth": { "type": "number", "default": 800 },
