@@ -235,6 +235,8 @@ export default function Edit( { attributes, setAttributes } ) {
 							value={ longContentMaxWidth ?? undefined }
 							onChange={ ( val ) => setAttributes( { longContentMaxWidth: typeof val === 'number' ? val : null } ) }
 							help={ __( 'Leave empty to follow the container width.', 'landing-page-blocks' ) }
+							allowReset
+							resetFallbackValue={ undefined }
 							min={ 200 } max={ 1200 }
 							__nextHasNoMarginBottom
 						/>
