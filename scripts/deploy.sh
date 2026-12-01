@@ -26,6 +26,14 @@ npm run build
 SSH_CMD="ssh -p $SSH_PORT"
 [ -n "${SSH_KEY:-}" ] && SSH_CMD="$SSH_CMD -i $SSH_KEY"
 
+if [ -z "$DRY" ]; then
+  # Back up the live plugin first (keeps the 10 most recent in ~/backups/landing-page-blocks)
+  $SSH_CMD "$SSH_USER@$SSH_HOST" \
+    "D='${DEPLOY_PATH%/}'; B=~/backups/landing-page-blocks; mkdir -p \$B && \
+     tar -czf \$B/\$(date +%Y%m%d-%H%M%S).tar.gz -C \$(dirname \$D) \$(basename \$D) && \
+     ls -1t \$B/*.tar.gz | tail -n +11 | xargs -r rm -f"
+fi
+
 rsync -avz --delete $DRY --exclude-from=.distignore -e "$SSH_CMD" \
   ./ "$SSH_USER@$SSH_HOST:${DEPLOY_PATH%/}/"
-echo "Deployed to $SSH_HOST:$DEPLOY_PATH"
+[ -n "$DRY" ] && echo "Dry run only — nothing uploaded." || echo "Deployed to $SSH_HOST:$DEPLOY_PATH"

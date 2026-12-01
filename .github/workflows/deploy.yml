@@ -53,6 +53,10 @@ jobs:
             */landing-page-blocks|*/landing-page-blocks/) ;;
             *) echo "DEPLOY_PATH must point to .../wp-content/plugins/landing-page-blocks"; exit 1 ;;
           esac
+          ssh -i ~/.ssh/deploy_key -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" \
+            "D='${DEPLOY_PATH%/}'; B=~/backups/landing-page-blocks; mkdir -p \$B && \
+             tar -czf \$B/\$(date +%Y%m%d-%H%M%S).tar.gz -C \$(dirname \$D) \$(basename \$D) && \
+             ls -1t \$B/*.tar.gz | tail -n +11 | xargs -r rm -f"
           rsync -az --delete --exclude-from=.distignore \
             -e "ssh -i ~/.ssh/deploy_key -p ${SSH_PORT:-22}" \
             ./ "$SSH_USER@$SSH_HOST:${DEPLOY_PATH%/}/"
