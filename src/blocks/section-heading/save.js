@@ -1,4 +1,4 @@
-import { useBlockProps, RichText } from '@wordpress/block-editor';
+import { useBlockProps, useInnerBlocksProps, RichText } from '@wordpress/block-editor';
 import { buildSectionStyle } from './utils';
 
 export default function save( { attributes } ) {
@@ -7,8 +7,12 @@ export default function save( { attributes } ) {
 		eyebrowShow, eyebrow, eyebrowMono,
 		headingLevel, heading,
 		descriptionShow, description,
-		longContentShow, longContent,
+		longContentShow, longContent, longContentBlocks,
 	} = attributes;
+
+	const innerBlocksProps = useInnerBlocksProps.save( {
+		className: 'lpb-section-heading__long-content is-blocks',
+	} );
 
 	return (
 		<section
@@ -38,7 +42,10 @@ export default function save( { attributes } ) {
 						value={ description }
 					/>
 				) }
-				{ longContentShow && (
+				{ longContentShow && longContentBlocks && (
+					<div { ...innerBlocksProps } />
+				) }
+				{ longContentShow && ! longContentBlocks && (
 					<RichText.Content
 						tagName="p"
 						className="lpb-section-heading__long-content"

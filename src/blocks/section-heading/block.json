@@ -30,6 +30,7 @@
 		"descriptionMaxWidth": { "type": "number",  "default": 640 },
 
 		"longContentShow":     { "type": "boolean", "default": false },
+		"longContentBlocks":   { "type": "boolean", "default": false },
 		"longContent":         { "type": "string",  "default": "" },
 		"longContentColor":    { "type": "string",  "default": "#4d4d4d" },
 		"longContentFontSize": { "type": "number",  "default": 16 },

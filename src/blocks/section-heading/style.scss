@@ -102,6 +102,68 @@
 			color: #0070f3;
 			text-decoration: underline;
 		}
+
+		// Block mode: children inherit the long-description typography
+		&.is-blocks {
+			> * {
+				margin-block: 0;
+				font-size: inherit;
+				line-height: inherit;
+				color: inherit;
+			}
+
+			> * + * {
+				margin-block-start: 16px;
+			}
+
+			> :is(h1, h2, h3, h4, h5, h6) {
+				font-size: 20px;
+				font-weight: 600;
+				line-height: 28px;
+				letter-spacing: -0.6px;
+				color: var(--lsh-heading-color);
+				margin-block-start: 32px;
+			}
+
+			> :first-child {
+				margin-block-start: 0;
+			}
+
+			> ul,
+			> ol {
+				padding-inline-start: 1.25em;
+				text-align: start;
+			}
+
+			li + li {
+				margin-block-start: 8px;
+			}
+
+			strong {
+				font-weight: 600;
+				color: var(--lsh-heading-color);
+			}
+
+			> .wp-block-quote {
+				border-inline-start: 2px solid #ebebeb;
+				padding-inline-start: 16px;
+				text-align: start;
+			}
+
+			> .wp-block-image img {
+				border-radius: 8px;
+			}
+
+			> .wp-block-separator {
+				border: 0;
+				border-top: 1px solid #ebebeb;
+				margin-block: 32px;
+			}
+
+			> .wp-block-buttons {
+				justify-content: var(--lsh-align);
+			}
+		}
 	}
 
 	// ── Responsive ───────────────────────────────────────────────────────

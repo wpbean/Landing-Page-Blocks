@@ -1,10 +1,14 @@
 import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
+	useInnerBlocksProps,
 	RichText,
 	InspectorControls,
 	BlockControls,
+	store as blockEditorStore,
 } from '@wordpress/block-editor';
+import { createBlock } from '@wordpress/blocks';
+import { useSelect, useDispatch } from '@wordpress/data';
 import {
 	PanelBody,
 	ToggleControl,
@@ -26,14 +30,41 @@ const ALIGN_OPTIONS = [
 	{ label: __( 'Align right',  'landing-page-blocks' ), icon: alignRight,  value: 'right' },
 ];
 
-export default function Edit( { attributes, setAttributes } ) {
+// Blocks allowed inside the long description (block mode).
+const LONG_CONTENT_ALLOWED_BLOCKS = [
+	'core/paragraph',
+	'core/heading',
+	'core/list',
+	'core/quote',
+	'core/image',
+	'core/separator',
+	'core/buttons',
+];
+
+const LONG_CONTENT_TEMPLATE = [
+	[ 'core/paragraph', { placeholder: __( 'Add a long description or body content…', 'landing-page-blocks' ) } ],
+];
+
+function LongContentBlocks() {
+	const innerBlocksProps = useInnerBlocksProps(
+		{ className: 'lpb-section-heading__long-content is-blocks' },
+		{
+			allowedBlocks: LONG_CONTENT_ALLOWED_BLOCKS,
+			template: LONG_CONTENT_TEMPLATE,
+			templateLock: false,
+		}
+	);
+	return <div { ...innerBlocksProps } />;
+}
+
+export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
 		sectionId,
 		eyebrowShow, eyebrow, eyebrowColor, eyebrowMono,
 		headingLevel, heading, headingColor,
 		headingFontSize, headingLetterSpacing, headingLineHeight, headingWeight,
 		descriptionShow, description, descriptionColor, descriptionFontSize, descriptionMaxWidth,
-		longContentShow, longContent, longContentColor, longContentFontSize, longContentMaxWidth,
+		longContentShow, longContent, longContentBlocks, longContentColor, longContentFontSize, longContentMaxWidth,
 		textAlign, contentMaxWidth,
 		sectionBgColor,
 		paddingTop, paddingBottom, paddingLeft, paddingRight,
@@ -47,6 +78,23 @@ export default function Edit( { attributes, setAttributes } ) {
 			headingLetterSpacing: preset.letterSpacing,
 			headingLineHeight:    preset.lineHeight,
 		} );
+	}
+
+	const hasInnerBlocks = useSelect(
+		( select ) => select( blockEditorStore ).getBlockCount( clientId ) > 0,
+		[ clientId ]
+	);
+	const { replaceInnerBlocks } = useDispatch( blockEditorStore );
+
+	// Switching to block mode: carry the existing text over as a paragraph
+	// so nothing typed into the plain long description is lost.
+	function toggleLongContentBlocks( val ) {
+		if ( val && ! hasInnerBlocks && longContent ) {
+			replaceInnerBlocks( clientId, [
+				createBlock( 'core/paragraph', { content: longContent } ),
+			], false );
+		}
+		setAttributes( { longContentBlocks: val } );
 	}
 
 	const blockProps = useBlockProps( {
@@ -112,6 +160,15 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( val ) => setAttributes( { longContentShow: val } ) }
 						__nextHasNoMarginBottom
 					/>
+					{ longContentShow && (
+						<ToggleControl
+							label={ __( 'Use blocks for long description', 'landing-page-blocks' ) }
+							help={ __( 'Build the long description from paragraphs, headings, lists and more.', 'landing-page-blocks' ) }
+							checked={ longContentBlocks }
+							onChange={ toggleLongContentBlocks }
+							__nextHasNoMarginBottom
+						/>
+					) }
 					<SelectControl
 						label={ __( 'Heading level', 'landing-page-blocks' ) }
 						value={ headingLevel }
@@ -282,7 +339,8 @@ export default function Edit( { attributes, setAttributes } ) {
 							placeholder={ __( 'Add a supporting description…', 'landing-page-blocks' ) }
 						/>
 					) }
-					{ longContentShow && (
+					{ longContentShow && longContentBlocks && <LongContentBlocks /> }
+					{ longContentShow && ! longContentBlocks && (
 						<RichText
 							tagName="p"
 							className="lpb-section-heading__long-content"
