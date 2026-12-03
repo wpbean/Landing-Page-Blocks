@@ -370,16 +370,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					) ) }
 					</div>
 
-					{ items.length < 12 && (
-						<Button
-							variant="secondary"
-							onClick={ addItem }
-							style={ { marginTop: '8px', width: '100%', justifyContent: 'center' } }
-							__next40pxDefaultSize
-						>
-							{ __( '+ Add item', 'landing-page-blocks' ) }
-						</Button>
-					) }
+					<Button
+						variant="secondary"
+						onClick={ addItem }
+						style={ { marginTop: '8px', width: '100%', justifyContent: 'center' } }
+						__next40pxDefaultSize
+					>
+						{ __( '+ Add item', 'landing-page-blocks' ) }
+					</Button>
 				</PanelBody>
 			</InspectorControls>
 
