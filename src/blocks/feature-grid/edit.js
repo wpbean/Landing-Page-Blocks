@@ -82,6 +82,20 @@ export default function Edit( { attributes, setAttributes } ) {
 		setAttributes( { items: items.filter( ( _, i ) => i !== index ) } );
 	}
 
+	// Strip all inline formatting (e.g. <strong> from pasted text), keeping
+	// line breaks in the description.
+	function clearFormatting( index ) {
+		const strip = ( html = '' ) =>
+			html.replace( /<br\s*\/?>/gi, '\u0000' ).replace( /<[^>]+>/g, '' ).replace( /\u0000/g, '<br>' );
+		setAttributes( {
+			items: items.map( ( it, i ) =>
+				i === index
+					? { ...it, title: strip( it.title ).replace( /<br>/g, ' ' ), description: strip( it.description ) }
+					: it
+			),
+		} );
+	}
+
 	function moveItem( fromIndex, toIndex ) {
 		if ( toIndex < 0 || toIndex >= items.length || toIndex === fromIndex ) return;
 		const next = [ ...items ];
@@ -355,6 +369,16 @@ export default function Edit( { attributes, setAttributes } ) {
 								</BaseControl>
 							) }
 
+							<Button
+								variant="secondary"
+								onClick={ () => clearFormatting( index ) }
+								disabled={ ! /<[^>]+>/.test( `${ item.title }${ item.description }` ) }
+								style={ { marginTop: '16px', width: '100%', justifyContent: 'center' } }
+								__next40pxDefaultSize
+							>
+								{ __( 'Clear title & description formatting', 'landing-page-blocks' ) }
+							</Button>
+
 							{ items.length > 1 && (
 								<Button
 									variant="link"
@@ -521,7 +545,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										className="lpb-feature-grid__title"
 										value={ item.title }
 										onChange={ ( val ) => updateItem( index, 'title', val ) }
-										allowedFormats={ [] }
+										allowedFormats={ [ 'core/bold', 'core/italic' ] }
 										placeholder={ __( 'Feature title', 'landing-page-blocks' ) }
 									/>
 									<RichText
