@@ -373,10 +373,12 @@ export default function Edit( { attributes, setAttributes } ) {
 								variant="secondary"
 								onClick={ () => clearFormatting( index ) }
 								disabled={ ! /<[^>]+>/.test( `${ item.title }${ item.description }` ) }
-								style={ { marginTop: '16px', width: '100%', justifyContent: 'center' } }
+								label={ __( 'Remove bold, italic and links from the title and description', 'landing-page-blocks' ) }
+								showTooltip
+								style={ { marginTop: '16px', width: '100%', justifyContent: 'center', whiteSpace: 'normal', height: 'auto', minHeight: '40px' } }
 								__next40pxDefaultSize
 							>
-								{ __( 'Clear title & description formatting', 'landing-page-blocks' ) }
+								{ __( 'Clear formatting', 'landing-page-blocks' ) }
 							</Button>
 
 							{ items.length > 1 && (
