@@ -1,4 +1,6 @@
+import { useState, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import { decodeEntities } from '@wordpress/html-entities';
 import {
 	useBlockProps,
 	RichText,
@@ -17,9 +19,24 @@ import {
 	TextControl,
 } from '@wordpress/components';
 
-import { buildSectionStyle, SHADOW_MAP } from './utils';
+import { buildSectionStyle } from './utils';
+
+const DragGripIcon = () => (
+	<svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<circle cx="2.5" cy="3"  r="1.5" />
+		<circle cx="7.5" cy="3"  r="1.5" />
+		<circle cx="2.5" cy="8"  r="1.5" />
+		<circle cx="7.5" cy="8"  r="1.5" />
+		<circle cx="2.5" cy="13" r="1.5" />
+		<circle cx="7.5" cy="13" r="1.5" />
+	</svg>
+);
 
 export default function Edit( { attributes, setAttributes } ) {
+	const [ dragIndex,     setDragIndex     ] = useState( null );
+	const [ dragOverIndex, setDragOverIndex ] = useState( null );
+	const listRef = useRef( null );
+
 	const {
 		sectionId,
 		sectionTitleShow, sectionTitle, sectionTitleColor,
@@ -63,6 +80,87 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	function removeItem( index ) {
 		setAttributes( { items: items.filter( ( _, i ) => i !== index ) } );
+	}
+
+	function moveItem( fromIndex, toIndex ) {
+		if ( toIndex < 0 || toIndex >= items.length || toIndex === fromIndex ) return;
+		const next = [ ...items ];
+		const [ moved ] = next.splice( fromIndex, 1 );
+		next.splice( toIndex, 0, moved );
+		setAttributes( { items: next } );
+	}
+
+	// ── Drag & drop via pointer events ──────────────────────────────────────────
+	// HTML5 drag API conflicts with Gutenberg's own block-drag system, so we use
+	// pointer capture on the grip handle instead (same approach as Icon Tabs).
+	function handleGripPointerDown( e, fromIndex ) {
+		if ( e.button !== 0 ) return;
+		e.preventDefault();
+		e.stopPropagation();
+
+		// React nullifies e.currentTarget after the handler returns.
+		const handle = e.currentTarget;
+		handle.setPointerCapture( e.pointerId );
+
+		setDragIndex( fromIndex );
+		setDragOverIndex( fromIndex );
+
+		function getHoveredIndex( clientY ) {
+			const list = listRef.current;
+			if ( ! list ) return null;
+			const rows = [ ...list.querySelectorAll( ':scope > .lpb-fg-sortable__row' ) ];
+			if ( ! rows.length ) return null;
+			for ( let i = 0; i < rows.length; i++ ) {
+				const r = rows[ i ].getBoundingClientRect();
+				if ( clientY >= r.top && clientY <= r.bottom ) return i;
+			}
+			// Above the first / below the last row → clamp to ends.
+			if ( clientY < rows[ 0 ].getBoundingClientRect().top ) return 0;
+			return rows.length - 1;
+		}
+
+		function onPointerMove( moveEvt ) {
+			const over = getHoveredIndex( moveEvt.clientY );
+			if ( over !== null ) setDragOverIndex( over );
+		}
+
+		function finish( endEvt, commit ) {
+			if ( handle.hasPointerCapture( endEvt.pointerId ) ) {
+				handle.releasePointerCapture( endEvt.pointerId );
+			}
+			handle.removeEventListener( 'pointermove',   onPointerMove );
+			handle.removeEventListener( 'pointerup',     onPointerUp );
+			handle.removeEventListener( 'pointercancel', onPointerCancel );
+
+			if ( commit ) {
+				const toIndex = getHoveredIndex( endEvt.clientY );
+				if ( toIndex !== null ) moveItem( fromIndex, toIndex );
+			}
+
+			setDragIndex( null );
+			setDragOverIndex( null );
+		}
+
+		function onPointerUp( upEvt )         { finish( upEvt, true ); }
+		function onPointerCancel( cancelEvt ) { finish( cancelEvt, false ); }
+
+		handle.addEventListener( 'pointermove',   onPointerMove );
+		handle.addEventListener( 'pointerup',     onPointerUp );
+		handle.addEventListener( 'pointercancel', onPointerCancel );
+	}
+
+	// Keyboard fallback: focus the grip and use ↑ / ↓.
+	function handleGripKeyDown( e, index ) {
+		if ( e.key === 'ArrowUp' || e.key === 'ArrowDown' ) {
+			e.preventDefault();
+			const to = e.key === 'ArrowUp' ? index - 1 : index + 1;
+			moveItem( index, to );
+			// Keep focus on the moved item's grip after re-render.
+			window.requestAnimationFrame( () => {
+				const grips = listRef.current?.querySelectorAll( '.lpb-fg-sortable__handle' );
+				grips?.[ Math.max( 0, Math.min( to, items.length - 1 ) ) ]?.focus();
+			} );
+		}
 	}
 
 	const blockProps = useBlockProps( {
@@ -133,12 +231,36 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Feature Items', 'landing-page-blocks' ) } initialOpen={ false }>
+					<div
+						ref={ listRef }
+						className={ `lpb-fg-sortable${ dragIndex !== null ? ' is-reordering' : '' }` }
+					>
 					{ items.map( ( item, index ) => (
-						<PanelBody
+						<div
 							key={ item.id || index }
+							className={ [
+								'lpb-fg-sortable__row',
+								dragIndex === index ? 'is-dragging' : '',
+								dragIndex !== null && dragOverIndex === index && dragIndex < index ? 'is-drop-after' : '',
+								dragIndex !== null && dragOverIndex === index && dragIndex > index ? 'is-drop-before' : '',
+							].filter( Boolean ).join( ' ' ) }
+						>
+						<span
+							className="lpb-fg-sortable__handle"
+							role="button"
+							tabIndex={ 0 }
+							aria-label={ `${ __( 'Reorder item', 'landing-page-blocks' ) } ${ index + 1 }. ${ __( 'Drag, or use the up and down arrow keys.', 'landing-page-blocks' ) }` }
+							title={ __( 'Drag to reorder', 'landing-page-blocks' ) }
+							onPointerDown={ ( e ) => handleGripPointerDown( e, index ) }
+							onKeyDown={ ( e ) => handleGripKeyDown( e, index ) }
+						>
+							<DragGripIcon />
+						</span>
+						<PanelBody
+							className="lpb-fg-sortable__panel"
 							title={ `${ __( 'Item', 'landing-page-blocks' ) } ${ index + 1 }${
 								item.title
-									? ` — ${ item.title.replace( /<[^>]+>/g, '' ).slice( 0, 20 ) }`
+									? ` — ${ decodeEntities( item.title.replace( /<[^>]+>/g, '' ) ).slice( 0, 20 ) }`
 									: ''
 							}` }
 							initialOpen={ false }
@@ -244,7 +366,9 @@ export default function Edit( { attributes, setAttributes } ) {
 								</Button>
 							) }
 						</PanelBody>
+						</div>
 					) ) }
+					</div>
 
 					{ items.length < 12 && (
 						<Button
