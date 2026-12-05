@@ -201,6 +201,36 @@
 		}
 	}
 
+	// ── Editor-only: add / bulk-add actions ──────────────────────────────
+	&__check-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 4px;
+	}
+
+	&__check-bulk {
+		margin-top: 12px;
+		padding: 16px;
+		background: #ffffff;
+		border-radius: 8px;
+		box-shadow:
+			0 0 0 1px #00000014 inset,
+			0 2px 2px #0000000a,
+			0 8px 8px -8px #0000000a;
+
+		textarea {
+			font-size: 14px;
+			line-height: 20px;
+		}
+	}
+
+	&__check-bulk-actions {
+		display: flex;
+		gap: 8px;
+		margin-top: 12px;
+	}
+
 	// ── Editor-only: inline add button ───────────────────────────────────
 	&__check-add {
 		display: inline-flex;

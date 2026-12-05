@@ -19,9 +19,13 @@ import {
 	Popover,
 	GradientPicker,
 	TextControl,
+	TextareaControl,
+	Button,
 } from '@wordpress/components';
 
 import { buildSectionStyle, buildContainerBg } from './utils';
+
+const MAX_CHECK_ITEMS = 20;
 
 function ImageUploadPlaceholderIcon() {
 	return (
@@ -113,6 +117,38 @@ export default function Edit( { attributes, setAttributes } ) {
 	}
 	function removeCheckItem( index ) {
 		setAttributes( { checkItems: checkItems.filter( ( _, i ) => i !== index ) } );
+	}
+
+	// ── Bulk add: one item per line; strips leading bullets / numbering ──
+	const [ isBulkOpen, setIsBulkOpen ] = useState( false );
+	const [ bulkText, setBulkText ]     = useState( '' );
+
+	function parseBulkLines( text ) {
+		return text
+			.split( /\r?\n/ )
+			.map( ( line ) =>
+				line
+					.replace( /^\s*(?:[-*+•·▪◦–—✓✔☐☑]|\d+[.)]|\[[ xX]?\])\s*/, '' )
+					.trim()
+			)
+			.filter( Boolean )
+			.map( ( line ) =>
+				line.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' )
+			);
+	}
+	function applyBulkItems( replace ) {
+		const lines = parseBulkLines( bulkText );
+		if ( ! lines.length ) {
+			return;
+		}
+		const base  = replace ? [] : checkItems;
+		const stamp = Date.now();
+		const added = lines
+			.slice( 0, Math.max( 0, MAX_CHECK_ITEMS - base.length ) )
+			.map( ( text, i ) => ( { id: `ci-${ stamp }-${ i }`, text } ) );
+		setAttributes( { checkItems: [ ...base, ...added ] } );
+		setBulkText( '' );
+		setIsBulkOpen( false );
 	}
 
 	const containerStyle = {
@@ -545,14 +581,54 @@ export default function Edit( { attributes, setAttributes } ) {
 												) ) }
 											</ul>
 										) }
-										{ checkItems.length < 20 && (
+										<div className="lpb-feature-callout__check-actions">
+											{ checkItems.length < MAX_CHECK_ITEMS && (
+												<button
+													className="lpb-feature-callout__check-add"
+													onClick={ addCheckItem }
+													type="button"
+												>
+													+ { __( 'Add item', 'landing-page-blocks' ) }
+												</button>
+											) }
 											<button
 												className="lpb-feature-callout__check-add"
-												onClick={ addCheckItem }
+												onClick={ () => setIsBulkOpen( ! isBulkOpen ) }
 												type="button"
+												aria-expanded={ isBulkOpen }
 											>
-												+ { __( 'Add item', 'landing-page-blocks' ) }
+												{ isBulkOpen
+													? __( 'Close bulk add', 'landing-page-blocks' )
+													: __( 'Bulk add', 'landing-page-blocks' ) }
 											</button>
+										</div>
+										{ isBulkOpen && (
+											<div className="lpb-feature-callout__check-bulk">
+												<TextareaControl
+													label={ __( 'Paste items — one per line', 'landing-page-blocks' ) }
+													help={ __( 'Bullets and numbering ("•", "-", "1.") are removed automatically. Max 20 items.', 'landing-page-blocks' ) }
+													value={ bulkText }
+													onChange={ setBulkText }
+													rows={ 6 }
+													__nextHasNoMarginBottom
+												/>
+												<div className="lpb-feature-callout__check-bulk-actions">
+													<Button
+														variant="primary"
+														onClick={ () => applyBulkItems( false ) }
+														disabled={ ! parseBulkLines( bulkText ).length || checkItems.length >= MAX_CHECK_ITEMS }
+													>
+														{ __( 'Add to list', 'landing-page-blocks' ) }
+													</Button>
+													<Button
+														variant="secondary"
+														onClick={ () => applyBulkItems( true ) }
+														disabled={ ! parseBulkLines( bulkText ).length }
+													>
+														{ __( 'Replace all', 'landing-page-blocks' ) }
+													</Button>
+												</div>
+											</div>
 										) }
 									</>
 								) }
