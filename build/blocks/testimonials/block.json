@@ -178,6 +178,10 @@
       "type": "number",
       "default": 100
     },
+    "wporgMaxLength": {
+      "type": "number",
+      "default": 0
+    },
     "wporgCount": {
       "type": "number",
       "default": 6
