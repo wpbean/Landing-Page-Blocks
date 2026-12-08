@@ -207,11 +207,12 @@ export default function Edit( { attributes, setAttributes } ) {
 			} );
 
 			const rows = ( data?.pricing || [] )
-				.filter( ( r ) => r.enabled !== false )
+				.filter( ( r ) => ! r.is_hidden )
+				.filter( ( r ) => ! r.currency || ! freemiusCurrency || r.currency.toLowerCase() === freemiusCurrency.toLowerCase() )
 				.sort( ( a, b ) => {
 					if ( a.licenses === null ) return 1;
 					if ( b.licenses === null ) return -1;
-					return a.licenses - b.licenses;
+					return Number( a.licenses ) - Number( b.licenses );
 				} );
 
 			if ( ! rows.length ) {
@@ -231,7 +232,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			const updatedPlans = rows.slice( 0, 4 ).map( ( row, i ) => {
 				const existing = plans[ i ] || {};
-				const lic = row.licenses;
+				const lic = row.licenses === null ? null : Number( row.licenses );
 				// Always derive name and features from live API data so
 				// re-fetching corrects any stale values from a previous fetch.
 				return {

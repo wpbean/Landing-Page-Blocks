@@ -228,11 +228,10 @@ function lpb_fetch_freemius_pricing( WP_REST_Request $request )
 		);
 	}
 
-	$cache_key = 'lpb_fs_pricing_' . md5( $plugin_id . '_' . $plan_id );
-	$cached    = get_transient( $cache_key );
-	if ( false !== $cached ) {
-		return rest_ensure_response( $cached );
-	}
+	// No caching: this endpoint is only hit by an explicit "Fetch" click in the
+	// editor, so it must always reflect the live Freemius pricing. (A previous
+	// 1-hour transient served stale results after tiers were added.)
+	delete_transient( 'lpb_fs_pricing_' . md5( $plugin_id . '_' . $plan_id ) );
 
 	$api_url  = "https://api.freemius.com/v1/products/{$plugin_id}/plans/{$plan_id}/pricing.json";
 	$response = wp_remote_get(
@@ -264,10 +263,6 @@ function lpb_fetch_freemius_pricing( WP_REST_Request $request )
 	$data = json_decode( $body, true );
 	if ( JSON_ERROR_NONE !== json_last_error() ) {
 		return new WP_Error( 'parse_error', 'Invalid JSON from Freemius API', array( 'status' => 500 ) );
-	}
-
-	if ( isset( $data['pricing'] ) ) {
-		set_transient( $cache_key, $data, HOUR_IN_SECONDS );
 	}
 
 	return rest_ensure_response( $data );
