@@ -99,6 +99,7 @@
 		"wporgSlug":      { "type": "string", "default": "" },
 		"wporgMinRating": { "type": "number", "default": 5 },
 		"wporgMinLength": { "type": "number", "default": 100 },
+		"wporgMaxLength": { "type": "number", "default": 0 },
 		"wporgCount":     { "type": "number", "default": 6 },
 		"wporgOrder":     { "type": "string", "default": "newest" },
 

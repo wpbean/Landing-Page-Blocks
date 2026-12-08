@@ -6,9 +6,12 @@ import {
 	TextControl,
 	SelectControl,
 	RangeControl,
+	BaseControl,
 	Button,
 	Notice,
 	Spinner,
+	Flex,
+	FlexBlock,
 } from '@wordpress/components';
 
 const MAX_ITEMS = 12;
@@ -22,7 +25,10 @@ function escapeHtml( str ) {
 
 // Usernames get an @ (matching the card style); display names with spaces do not.
 function formatAuthor( author ) {
-	return ! author || /\s/.test( author ) ? author || '' : `@${ author }`;
+	if ( ! author ) {
+		return '';
+	}
+	return /\s/.test( author ) ? author : `@${ author }`;
 }
 
 function reviewToItem( review, index ) {
@@ -31,18 +37,26 @@ function reviewToItem( review, index ) {
 		id: `t-wporg-${ Date.now() }-${ index }`,
 		rating: review.rating,
 		quote: `"${ body }"`,
-		authorName: review.author ? `@${ review.author }` : '',
+		authorName: formatAuthor( review.author ),
 		authorSource: 'WordPress.org',
 		avatarUrl: '',
 		avatarId: 0,
 	};
 }
 
+// Parses a number field: empty or invalid means "no value" (0).
+function toLength( val ) {
+	const n = parseInt( val, 10 );
+	return Number.isFinite( n ) && n > 0 ? n : 0;
+}
+
+const noticeStyle = { margin: '12px 0 0' };
+
 /**
- * Sidebar panel: fetch a plugin's reviews from WordPress.org, filter them
- * (rating, minimum length, count, order) and add the matches as items.
- * Fetched reviews live in component state only; the filter settings are
- * block attributes so they are remembered for the next import.
+ * Sidebar panel: fetch a plugin's reviews from WordPress.org page by page,
+ * filter them (rating, length range, count, order), skip any you don't want
+ * and add the rest as items. Fetched reviews live in component state only;
+ * the filter settings are block attributes so they are remembered.
  *
  * @param {Object}   props               Component props.
  * @param {Object}   props.attributes    Block attributes.
@@ -54,21 +68,32 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 		wporgSlug,
 		wporgMinRating,
 		wporgMinLength,
+		wporgMaxLength,
 		wporgCount,
 		wporgOrder,
 	} = attributes;
 
 	const [ reviews, setReviews ] = useState( null );
-	const [ fetchedRating, setFetchedRating ] = useState( null );
+	const [ fetched, setFetched ] = useState( {
+		slug: '',
+		rating: null,
+		page: 0,
+		hasMore: false,
+	} );
+	// Links of reviews skipped by hand, and of reviews already added as items.
 	const [ skipped, setSkipped ] = useState( [] );
+	const [ added, setAdded ] = useState( [] );
 	const [ status, setStatus ] = useState( {
 		loading: false,
 		error: null,
 		notice: null,
 	} );
 
-	async function fetchReviews() {
-		if ( ! wporgSlug.trim() ) {
+	async function loadPage( page ) {
+		const slug = page === 1 ? wporgSlug.trim() : fetched.slug;
+		const rating = page === 1 ? wporgMinRating : fetched.rating;
+
+		if ( ! slug ) {
 			setStatus( {
 				loading: false,
 				error: __(
@@ -79,29 +104,64 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 			} );
 			return;
 		}
-		setStatus( { loading: true, error: null, notice: null } );
+
+		setStatus( {
+			loading: true,
+			loadingPage: page,
+			error: null,
+			notice: null,
+		} );
 		try {
 			const data = await apiFetch( {
 				path: `/lpb/v1/wporg-reviews?slug=${ encodeURIComponent(
-					wporgSlug.trim()
-				) }&min_rating=${ wporgMinRating }`,
+					slug
+				) }&min_rating=${ rating }&page=${ page }`,
 			} );
-			setReviews( data?.reviews || [] );
-			setFetchedRating( wporgMinRating );
-			setSkipped( [] );
-			if ( data?.slug && data.slug !== wporgSlug ) {
-				setAttributes( { wporgSlug: data.slug } );
+			const incoming = data?.reviews || [];
+
+			if ( page === 1 ) {
+				setReviews( incoming );
+				setSkipped( [] );
+				setAdded( [] );
+				if ( data?.slug && data.slug !== wporgSlug ) {
+					setAttributes( { wporgSlug: data.slug } );
+				}
+			} else {
+				setReviews( ( prev ) => {
+					const known = new Set( prev.map( ( r ) => r.link ) );
+					return [
+						...prev,
+						...incoming.filter( ( r ) => ! known.has( r.link ) ),
+					];
+				} );
 			}
-			setStatus( {
-				loading: false,
-				error: data?.reviews?.length
-					? null
-					: __(
-							'No reviews found. Check the plugin slug.',
-							'landing-page-blocks'
-					  ),
-				notice: null,
+
+			setFetched( {
+				slug: data?.slug || slug,
+				rating,
+				page,
+				hasMore: !! data?.has_more,
 			} );
+
+			let error = null;
+			if ( page === 1 && ! incoming.length ) {
+				error = __(
+					'No reviews found. Check the plugin slug.',
+					'landing-page-blocks'
+				);
+			}
+			const notice =
+				page > 1
+					? sprintf(
+							/* translators: %d: number of reviews loaded */
+							__(
+								'Loaded %d more reviews.',
+								'landing-page-blocks'
+							),
+							incoming.length
+					  )
+					: null;
+			setStatus( { loading: false, error, notice } );
 		} catch ( err ) {
 			setStatus( {
 				loading: false,
@@ -120,29 +180,36 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 		return reviews
 			.filter( ( r ) => r.rating >= wporgMinRating )
 			.filter( ( r ) => r.length >= wporgMinLength )
+			.filter( ( r ) => ! wporgMaxLength || r.length <= wporgMaxLength )
 			.sort( ( a, b ) =>
 				wporgOrder === 'oldest'
 					? a.timestamp - b.timestamp
 					: b.timestamp - a.timestamp
 			);
-	}, [ reviews, wporgMinRating, wporgMinLength, wporgOrder ] );
+	}, [
+		reviews,
+		wporgMinRating,
+		wporgMinLength,
+		wporgMaxLength,
+		wporgOrder,
+	] );
 
-	const selected = matched
-		.filter( ( r ) => ! skipped.includes( r.link ) )
-		.slice( 0, wporgCount );
+	const available = matched.filter(
+		( r ) => ! skipped.includes( r.link ) && ! added.includes( r.link )
+	);
+	const selected = available.slice( 0, wporgCount );
 
 	// Lowering the rating below what was fetched needs a refetch: the
-	// lower-star feeds were never requested.
+	// lower-star lists were never requested.
 	const needsRefetch =
-		reviews && fetchedRating !== null && wporgMinRating < fetchedRating;
+		reviews && fetched.rating !== null && wporgMinRating < fetched.rating;
+	const rangeInvalid = wporgMaxLength > 0 && wporgMaxLength < wporgMinLength;
 
 	function addItems( mode ) {
 		const base = mode === 'replace' ? [] : items;
 		const room = MAX_ITEMS - base.length;
-		const toAdd = selected
-			.slice( 0, Math.max( 0, room ) )
-			.map( reviewToItem );
-		if ( ! toAdd.length ) {
+		const picked = selected.slice( 0, Math.max( 0, room ) );
+		if ( ! picked.length ) {
 			setStatus( {
 				...status,
 				notice: null,
@@ -153,14 +220,24 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 			} );
 			return;
 		}
-		setAttributes( { items: [ ...base, ...toAdd ] } );
+		setAttributes( {
+			items: [ ...base, ...picked.map( reviewToItem ) ],
+		} );
+		const pickedLinks = picked.map( ( r ) => r.link );
+		setAdded(
+			mode === 'replace' ? pickedLinks : [ ...added, ...pickedLinks ]
+		);
 		setStatus( {
 			loading: false,
 			error: null,
 			notice: sprintf(
-				/* translators: %d: number of reviews added */
-				__( 'Added %d reviews.', 'landing-page-blocks' ),
-				toAdd.length
+				/* translators: 1: number of reviews added, 2: total items in the block */
+				__(
+					'Added %1$d reviews. The block now has %2$d items.',
+					'landing-page-blocks'
+				),
+				picked.length,
+				base.length + picked.length
 			),
 		} );
 	}
@@ -209,20 +286,72 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 				__nextHasNoMarginBottom
 			/>
 
-			<RangeControl
+			<BaseControl
+				id="lpb-wporg-length"
 				label={ __(
-					'Minimum review length (characters)',
+					'Review length (characters)',
 					'landing-page-blocks'
 				) }
-				value={ wporgMinLength }
-				onChange={ ( val ) =>
-					setAttributes( { wporgMinLength: val ?? 0 } )
-				}
-				min={ 0 }
-				max={ 600 }
-				step={ 10 }
+				help={ __(
+					'Leave Max empty for no upper limit.',
+					'landing-page-blocks'
+				) }
 				__nextHasNoMarginBottom
-			/>
+			>
+				<Flex align="flex-start">
+					<FlexBlock>
+						<TextControl
+							label={ __( 'Min', 'landing-page-blocks' ) }
+							type="number"
+							min={ 0 }
+							step={ 10 }
+							value={
+								wporgMinLength ? String( wporgMinLength ) : ''
+							}
+							placeholder="0"
+							onChange={ ( val ) =>
+								setAttributes( {
+									wporgMinLength: toLength( val ),
+								} )
+							}
+							__nextHasNoMarginBottom
+						/>
+					</FlexBlock>
+					<FlexBlock>
+						<TextControl
+							label={ __( 'Max', 'landing-page-blocks' ) }
+							type="number"
+							min={ 0 }
+							step={ 10 }
+							value={
+								wporgMaxLength ? String( wporgMaxLength ) : ''
+							}
+							placeholder={ __(
+								'No limit',
+								'landing-page-blocks'
+							) }
+							onChange={ ( val ) =>
+								setAttributes( {
+									wporgMaxLength: toLength( val ),
+								} )
+							}
+							__nextHasNoMarginBottom
+						/>
+					</FlexBlock>
+				</Flex>
+			</BaseControl>
+			{ rangeInvalid && (
+				<Notice
+					status="warning"
+					isDismissible={ false }
+					style={ noticeStyle }
+				>
+					{ __(
+						'Max length is smaller than min length, so nothing can match.',
+						'landing-page-blocks'
+					) }
+				</Notice>
+			) }
 
 			<RangeControl
 				label={ __( 'Number of reviews', 'landing-page-blocks' ) }
@@ -254,7 +383,7 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 
 			<Button
 				variant="secondary"
-				onClick={ fetchReviews }
+				onClick={ () => loadPage( 1 ) }
 				disabled={ status.loading }
 				style={ {
 					width: '100%',
@@ -263,9 +392,9 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 				} }
 				__next40pxDefaultSize
 			>
-				{ status.loading && <Spinner /> }
+				{ status.loading && status.loadingPage === 1 && <Spinner /> }
 				{ reviews
-					? __( 'Refetch reviews', 'landing-page-blocks' )
+					? __( 'Start over (refetch)', 'landing-page-blocks' )
 					: __( 'Fetch reviews', 'landing-page-blocks' ) }
 			</Button>
 
@@ -273,7 +402,7 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 				<Notice
 					status="error"
 					isDismissible={ false }
-					style={ { margin: '12px 0 0' } }
+					style={ noticeStyle }
 				>
 					{ status.error }
 				</Notice>
@@ -282,7 +411,7 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 				<Notice
 					status="success"
 					isDismissible={ false }
-					style={ { margin: '12px 0 0' } }
+					style={ noticeStyle }
 				>
 					{ status.notice }
 				</Notice>
@@ -291,10 +420,10 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 				<Notice
 					status="warning"
 					isDismissible={ false }
-					style={ { margin: '12px 0 0' } }
+					style={ noticeStyle }
 				>
 					{ __(
-						'Refetch to include lower-rated reviews.',
+						'Start over to include lower-rated reviews.',
 						'landing-page-blocks'
 					) }
 				</Notice>
@@ -304,13 +433,14 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 				<div style={ { marginTop: '16px' } }>
 					<p style={ { margin: '0 0 8px', color: '#4d4d4d' } }>
 						{ sprintf(
-							/* translators: 1: matching reviews, 2: fetched reviews, 3: reviews selected */
+							/* translators: 1: matching reviews, 2: loaded reviews, 3: pages loaded, 4: reviews selected */
 							__(
-								'%1$d of %2$d fetched reviews match. %3$d selected:',
+								'%1$d of %2$d loaded reviews match (%3$d pages). Next %4$d:',
 								'landing-page-blocks'
 							),
 							matched.length,
 							reviews.length,
+							fetched.page,
 							selected.length
 						) }
 					</p>
@@ -335,9 +465,11 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 									marginBottom: '4px',
 								} }
 							>
-								<strong>{ `${ '★'.repeat(
-									r.rating
-								) } ${ formatAuthor( r.author ) }` }</strong>
+								<strong>
+									{ `${ '★'.repeat(
+										r.rating
+									) } ${ formatAuthor( r.author ) }` }
+								</strong>
 								<span
 									style={ {
 										color: '#888888',
@@ -379,6 +511,20 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 						</div>
 					) ) }
 
+					{ selected.length < wporgCount && (
+						<p style={ { margin: '0 0 8px', color: '#888888' } }>
+							{ fetched.hasMore
+								? __(
+										'Not enough matches yet. Load more reviews to find more.',
+										'landing-page-blocks'
+								  )
+								: __(
+										'No more reviews on WordPress.org for these filters.',
+										'landing-page-blocks'
+								  ) }
+						</p>
+					) }
+
 					{ skipped.length > 0 && (
 						<Button
 							variant="link"
@@ -396,24 +542,59 @@ export default function WporgImportPanel( { attributes, setAttributes } ) {
 						</Button>
 					) }
 
+					{ fetched.hasMore && (
+						<Button
+							variant="secondary"
+							onClick={ () => loadPage( fetched.page + 1 ) }
+							disabled={ status.loading }
+							style={ {
+								width: '100%',
+								justifyContent: 'center',
+								marginBottom: '8px',
+							} }
+							__next40pxDefaultSize
+						>
+							{ status.loading && status.loadingPage > 1 && (
+								<Spinner />
+							) }
+							{ status.loading && status.loadingPage > 1
+								? __(
+										'Loading… (older pages take a few seconds)',
+										'landing-page-blocks'
+								  )
+								: __(
+										'Load more reviews',
+										'landing-page-blocks'
+								  ) }
+						</Button>
+					) }
+
 					{ selected.length > 0 && (
 						<div style={ { display: 'flex', gap: '8px' } }>
 							<Button
 								variant="primary"
-								onClick={ () => addItems( 'replace' ) }
-								__next40pxDefaultSize
-							>
-								{ __( 'Replace items', 'landing-page-blocks' ) }
-							</Button>
-							<Button
-								variant="secondary"
 								onClick={ () => addItems( 'append' ) }
 								disabled={ items.length >= MAX_ITEMS }
 								__next40pxDefaultSize
 							>
 								{ __( 'Append', 'landing-page-blocks' ) }
 							</Button>
+							<Button
+								variant="secondary"
+								onClick={ () => addItems( 'replace' ) }
+								__next40pxDefaultSize
+							>
+								{ __( 'Replace items', 'landing-page-blocks' ) }
+							</Button>
 						</div>
+					) }
+					{ items.length >= MAX_ITEMS && (
+						<p style={ { margin: '8px 0 0', color: '#888888' } }>
+							{ __(
+								'The block has 12 items, the maximum. Remove some to append more.',
+								'landing-page-blocks'
+							) }
+						</p>
 					) }
 				</div>
 			) }
