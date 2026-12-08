@@ -18,6 +18,7 @@ import {
 } from '@wordpress/components';
 
 import { buildSectionStyle, SHADOW_MAP } from './utils';
+import WporgImportPanel from './wporg-import';
 
 function StarRow( { rating, onChange } ) {
 	return (
@@ -258,6 +259,8 @@ export default function Edit( { attributes, setAttributes } ) {
 						</Button>
 					) }
 				</PanelBody>
+
+				<WporgImportPanel attributes={ attributes } setAttributes={ setAttributes } />
 
 				<PanelBody title={ __( 'CTA Button', 'landing-page-blocks' ) } initialOpen={ false }>
 					<ToggleControl

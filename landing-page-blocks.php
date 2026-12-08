@@ -19,6 +19,7 @@ if (! defined('ABSPATH')) {
 }
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/freemius-settings.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/wporg-reviews.php';
 
 /**
  * Register all blocks found in the build directory.
