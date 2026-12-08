@@ -32,6 +32,10 @@
       "type": "string",
       "default": "#171717"
     },
+    "sectionTitleWeight": {
+      "type": "string",
+      "default": "bold"
+    },
     "sectionDescShow": {
       "type": "boolean",
       "default": false
