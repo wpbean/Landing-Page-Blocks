@@ -496,7 +496,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									className="lpb-icon-tabs__heading"
 									value={ sectionTitle }
 									onChange={ ( val ) => setAttributes( { sectionTitle: val } ) }
-									allowedFormats={ [] }
+									allowedFormats={ [ 'core/bold', 'core/italic' ] }
 									placeholder={ __( 'Section title.', 'landing-page-blocks' ) }
 									style={ { color: sectionTitleColor } }
 								/>
