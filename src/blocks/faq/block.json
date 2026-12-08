@@ -13,6 +13,7 @@
 		"sectionTitleShow":  { "type": "boolean", "default": false },
 		"sectionTitle":      { "type": "string",  "default": "Frequently Asked Questions." },
 		"sectionTitleColor": { "type": "string",  "default": "#171717" },
+		"sectionTitleWeight": { "type": "string", "default": "bold" },
 		"sectionDescShow":   { "type": "boolean", "default": false },
 		"sectionDesc":       { "type": "string",  "default": "Do you have a question? See the list below for our most frequently asked questions." },
 		"sectionDescColor":  { "type": "string",  "default": "#4d4d4d" },

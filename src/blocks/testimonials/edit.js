@@ -40,7 +40,7 @@ function StarRow( { rating, onChange } ) {
 export default function Edit( { attributes, setAttributes } ) {
 	const {
 		sectionId,
-		sectionTitleShow, sectionTitle, sectionTitleColor,
+		sectionTitleShow, sectionTitle, sectionTitleColor, sectionTitleWeight,
 		sectionDescShow, sectionDesc, sectionDescColor,
 		sectionBgColor,
 		paddingTop, paddingBottom, paddingLeft, paddingRight,
@@ -325,6 +325,16 @@ export default function Edit( { attributes, setAttributes } ) {
 								onChange={ ( val ) => setAttributes( { sectionTitleColor: val || '#171717' } ) }
 							/>
 						</BaseControl>
+						<SelectControl
+							label={ __( 'Title weight', 'landing-page-blocks' ) }
+							value={ sectionTitleWeight }
+							options={ [
+								{ label: __( 'Bold', 'landing-page-blocks' ),   value: 'bold' },
+								{ label: __( 'Normal', 'landing-page-blocks' ), value: 'normal' },
+							] }
+							onChange={ ( val ) => setAttributes( { sectionTitleWeight: val } ) }
+							__nextHasNoMarginBottom
+						/>
 						{ sectionDescShow && (
 							<BaseControl label={ __( 'Description colour', 'landing-page-blocks' ) } __nextHasNoMarginBottom>
 								<ColorPalette
@@ -435,7 +445,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								onChange={ ( val ) => setAttributes( { sectionTitle: val } ) }
 								allowedFormats={ [] }
 								placeholder={ __( 'Section title.', 'landing-page-blocks' ) }
-								style={ { color: sectionTitleColor } }
+								style={ { color: sectionTitleColor, ...( sectionTitleWeight === 'normal' && { fontWeight: 400 } ) } }
 							/>
 							{ sectionDescShow && (
 								<RichText

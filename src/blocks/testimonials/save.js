@@ -11,7 +11,7 @@ function buildRel( newTab, nofollow ) {
 export default function save( { attributes } ) {
 	const {
 		sectionId,
-		sectionTitleShow, sectionTitle, sectionTitleColor,
+		sectionTitleShow, sectionTitle, sectionTitleColor, sectionTitleWeight,
 		sectionDescShow, sectionDesc, sectionDescColor,
 		items,
 		ctaShow, ctaSize, ctaText, ctaUrl, ctaNewTab, ctaNofollow, ctaArrow,
@@ -34,7 +34,7 @@ export default function save( { attributes } ) {
 							tagName="h2"
 							className="lpb-testimonials__heading"
 							value={ sectionTitle }
-							style={ { color: sectionTitleColor } }
+							style={ { color: sectionTitleColor, ...( sectionTitleWeight === 'normal' && { fontWeight: 400 } ) } }
 						/>
 						{ sectionDescShow && (
 							<RichText.Content

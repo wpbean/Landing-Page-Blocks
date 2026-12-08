@@ -13,6 +13,7 @@
 		"sectionTitleShow":  { "type": "boolean", "default": false },
 		"sectionTitle":      { "type": "string",  "default": "What our users are saying." },
 		"sectionTitleColor": { "type": "string",  "default": "#171717" },
+		"sectionTitleWeight": { "type": "string", "default": "bold" },
 		"sectionDescShow":   { "type": "boolean", "default": false },
 		"sectionDesc":       { "type": "string",  "default": "Real feedback from people who use our product every day." },
 		"sectionDescColor":  { "type": "string",  "default": "#4d4d4d" },
